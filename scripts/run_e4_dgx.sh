@@ -340,7 +340,9 @@ PY
       python -u "$EXTRACT" --encoder uni2h \
         --svs_dir "${SVS_ROOTS[@]}" --reference_dir "$REF" --out_dir "$OUT" \
         --uni2h_dir "$MODEL" --slide_list "$COHORT" --coords_dir "${COORDS_DIRS[@]}" --num_gpus 1 --max_slides 2 \
-        2>&1 | grep -E 'REFUSED|ERR|OK\]|EMPTY|SKIP|UNI2-h|DONE|SVS found' || true
+        > "$NB/e4_trial.log" 2>&1
+      log "    trial exit $? -- last lines of $NB/e4_trial.log:"
+      grep -v -E '^\s*$|Warning|warn\(' "$NB/e4_trial.log" | tail -25
       after=$(n_extracted)
       if [ "$after" -ge 2 ]; then
         log "ok  trial wrote $after slide(s) with matching tile counts"
