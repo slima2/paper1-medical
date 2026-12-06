@@ -21,13 +21,17 @@
 # published table and the GPU days would be wasted.
 #
 # HOW THE TILES ARE REPRODUCED. No tile was ever written to disk: each
-# data/slides/<id>/ holds the .svs and the three .npy, and the published
-# embeddings were computed from the WSI directly. extract_embeddings_multi.py
-# re-tiles the .svs with the enumeration of the original extractor verbatim
-# (level 0, 224 px, range(0,h,224) x range(0,w,224), background rule
-# (mean(RGB)>0.9).mean()>0.9), which is encoder-independent, so the kept
-# subsequence is identical by construction. It still asserts the count against
-# pattern_probs.npy and refuses to write a slide that disagrees.
+# data/slides/<id>/ holds the three .npy (and, for the frozen sections, the
+# .svs), and the published embeddings were computed from the WSI directly.
+# pattern_probs.npy was built by prepare_benchmark_inputs.py from the per-tile
+# CSVs of the original inference (<slide>_tiles_224_v2.csv), row for row in
+# file order, and those CSVs carry the (x, y) of every kept tile. They are the
+# manifest: extract_embeddings_multi.py --coords_dir reads exactly those
+# regions of the .svs in that order, with no discard rule, so count and order
+# agree by construction. It still asserts the count against pattern_probs.npy
+# and refuses to write a slide that disagrees. (Re-tiling with the background
+# rule alone keeps ~0.5-2% more tiles, because the original inference also ran
+# tile-level blur/pen/artefact checks; that is what the first trial showed.)
 set -uo pipefail
 log(){ echo "[e4] $(date '+%F %T') $*"; }
 die(){ log "FATAL $*"; exit 1; }
@@ -60,6 +64,13 @@ SVS_ROOTS=("$REF/slides")
 [ -d "$GDC_SVS" ] && SVS_ROOTS+=("$GDC_SVS")
 for d in ${EXTRA_SVS:-}; do [ -d "$d" ] && SVS_ROOTS+=("$d"); done
 SVS_MAP="$NB/e4_svs_paths.tsv"      # slide_id <tab> path, written by preflight
+# The tile manifest. pattern_probs.npy was written by prepare_benchmark_inputs.py
+# from the per-tile CSVs of the original inference, row for row and in file
+# order; those CSVs carry the (x, y) of every kept tile. Extraction reads
+# exactly those regions in that order, so count and order agree by
+# construction (a plain background rule keeps a few more tiles, because the
+# original inference also ran tile-level blur/pen/artefact checks).
+COORDS="${COORDS:-/home/rapids/notebooks/slima/outputs/inference_results_v2_ctranspath_fast}"
 
 # Helpers may live next to this script, in luad_controls/ (the DGX layout),
 # or under scripts/; find them rather than assuming.
@@ -236,6 +247,44 @@ PY
       || { log "EXPECTED $N_SLIDES slides in the cohort, derived $n"; bad=1; }
   fi
 
+  log "--- tile manifest (the per-tile CSVs that pattern_probs.npy was built from)"
+  if [ -d "$COORDS" ] && [ -s "$COHORT" ]; then
+    python - "$COORDS" "$REF" "$COHORT" <<'PY' || bad=1
+import sys, pathlib, numpy as np, pandas as pd
+coords, ref, cohort = (pathlib.Path(a) for a in sys.argv[1:4])
+ids = [l.strip() for l in cohort.read_text().splitlines() if l.strip()]
+csvs = sorted(coords.glob("*_tiles_*.csv"))
+print(f"[e4] {len(csvs)} per-tile CSVs under {coords}")
+if not csvs:
+    sys.exit(1)
+sizes = sorted({c.name.split("_tiles_")[1].split("_")[0].split(".")[0] for c in csvs})
+print(f"[e4] tile sizes in file names: {sizes}")
+missing, nocols, mismatch, ok = [], [], [], 0
+for i, s in enumerate(ids):
+    hits = sorted(coords.glob(f"{s}_tiles_*_v*.csv")) or sorted(coords.glob(f"{s}_tiles_*.csv"))
+    if not hits:
+        missing.append(s); continue
+    df = pd.read_csv(hits[0])
+    if i == 0:
+        print(f"[e4] columns: {list(df.columns)}")
+        print(df.head(3).to_string())
+    if not {"x", "y"} <= set(df.columns):
+        nocols.append(hits[0].name); continue
+    n = int(np.load(ref/"slides"/s/"pattern_probs.npy", mmap_mode="r").shape[0])
+    if len(df) != n:
+        mismatch.append((s, len(df), n)); continue
+    ok += 1
+print(f"[e4] cohort slides with a manifest whose rows equal pattern_probs: {ok}/{len(ids)}")
+if missing:  print(f"[e4] {len(missing)} without a CSV, e.g. {missing[:3]}")
+if nocols:   print(f"[e4] {len(nocols)} CSVs without x/y columns, e.g. {nocols[:2]}")
+if mismatch: print(f"[e4] {len(mismatch)} row-count mismatches, e.g. {mismatch[:3]}")
+sys.exit(0 if ok == len(ids) else 1)
+PY
+  else
+    log "MISSING manifest dir $COORDS (set COORDS=/path/to/inference_results_v2_ctranspath_fast)"
+    bad=1
+  fi
+
   log "--- trial extraction (two slides on GPU; proves the tiling reproduces the counts)"
   if [ "$bad" -eq 0 ]; then
     local before after
@@ -245,7 +294,7 @@ PY
     else
       python -u "$EXTRACT" --encoder uni2h \
         --svs_dir "${SVS_ROOTS[@]}" --reference_dir "$REF" --out_dir "$OUT" \
-        --uni2h_dir "$MODEL" --slide_list "$COHORT" --num_gpus 1 --max_slides 2 \
+        --uni2h_dir "$MODEL" --slide_list "$COHORT" --coords_dir "$COORDS" --num_gpus 1 --max_slides 2 \
         2>&1 | grep -E 'REFUSED|ERR|OK\]|EMPTY|SKIP|UNI2-h|DONE|SVS found' || true
       after=$(n_extracted)
       if [ "$after" -ge 2 ]; then
@@ -274,7 +323,7 @@ run(){
     log "extracting UNI2-h features -> $OUT (${NUM_GPUS:-all} GPU(s))"
     python -u "$EXTRACT" --encoder uni2h \
       --svs_dir "${SVS_ROOTS[@]}" --reference_dir "$REF" --out_dir "$OUT" \
-      --uni2h_dir "$MODEL" --slide_list "$COHORT" \
+      --uni2h_dir "$MODEL" --slide_list "$COHORT" --coords_dir "$COORDS" \
       ${NUM_GPUS:+--num_gpus "$NUM_GPUS"}
     local n; n=$(n_extracted)
     [ "$n" -eq "$N_SLIDES" ] \

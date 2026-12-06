@@ -21,21 +21,30 @@ WHY THE TILE ORDER IS SAFE
 --------------------------
 The benchmark pairs the two channels by row index with no key, so a different
 tile enumeration would silently misalign every tile's vocabulary vector with
-another tile's embedding. That risk is avoided rather than checked here,
-because the enumeration is reproduced exactly:
+another tile's embedding.
+
+Preferred mode, --coords_dir: pattern_probs.npy was written by
+prepare_benchmark_inputs.py from the per-tile CSV of the original inference
+(<slide>_tiles_224_v2.csv), row for row and in file order. Those CSVs carry
+the (x, y) of every kept tile, so they ARE the manifest: this script reads
+exactly those regions, in that order, with no discard rule at all. Count and
+order then agree by construction. (The original inference also applied
+tile-level blur/pen/artefact checks, which is why a plain background rule
+keeps a few more tiles than pattern_probs.npy has rows.)
+
+Fallback mode, grid: without a CSV the enumeration of extract_embeddings.py is
+reproduced verbatim,
 
     coords = [(x, y) for y in range(0, h, 224) for x in range(0, w, 224)]
 
-with shuffle=False, and the background test is a pure function of the RGB tile
+with shuffle=False and the background test (arr.mean(axis=2) > 0.9).mean() > 0.9.
+That reproduces the count only for slides where no extra tile-level check
+fired.
 
-    (arr.mean(axis=2) > 0.9).mean() > 0.9
-
-which is independent of the encoder. The kept subsequence is therefore
-identical across all three arms by construction. The count is still asserted
-against pattern_probs.npy, and unlike the original this script REFUSES to write
-a mismatched slide: the benchmark does not skip such slides as the original
-comment assumes, it truncates to the shorter array and trains on misaligned
-channels.
+In both modes the count is asserted against pattern_probs.npy and this script
+REFUSES to write a mismatched slide: the benchmark does not skip such slides as
+the original comment assumes, it truncates to the shorter array and trains on
+misaligned channels.
 
 Usage
 -----
@@ -239,12 +248,13 @@ def build_encoder(name: str, args, device: torch.device):
 
 class SlideTileDataset(Dataset):
     def __init__(self, slide_path, coords, tile_size=224, bg_thr=0.9,
-                 in_channels=3):
+                 in_channels=3, filter_bg=True):
         self.slide_path = slide_path
         self.coords = coords
         self.tile_size = tile_size
         self.bg_thr = bg_thr
         self.in_channels = in_channels
+        self.filter_bg = filter_bg      # False in --coords_dir mode: the manifest decides
         self._slide = None
 
     def __len__(self):
@@ -259,9 +269,9 @@ class SlideTileDataset(Dataset):
         ).convert("RGB")
         arr = np.asarray(tile, dtype=np.float32) / 255.0
 
-        # The discard rule. Independent of the encoder, so the kept
-        # subsequence is identical across arms.
-        if (arr.mean(axis=2) > 0.9).mean() > self.bg_thr:
+        # The discard rule (grid mode only). Independent of the encoder, so
+        # the kept subsequence is identical across arms.
+        if self.filter_bg and (arr.mean(axis=2) > 0.9).mean() > self.bg_thr:
             return torch.empty(0), x, y, False
 
         chw = ((arr - MEANS) / STDS).transpose(2, 0, 1)
@@ -284,9 +294,28 @@ def _collate(batch):
             [xs[i] for i in idx], [ys[i] for i in idx], len(idx))
 
 
+def manifest_csv(coords_dir: Path, slide_id: str):
+    """The per-tile CSV of the original inference for one slide, or None."""
+    hits = sorted(coords_dir.glob(f"{slide_id}_tiles_*_v*.csv")) or \
+           sorted(coords_dir.glob(f"{slide_id}_tiles_*.csv"))
+    return hits[0] if hits else None
+
+
+def load_manifest(csv_path: Path):
+    """(x, y) of every kept tile in file order. Returns (coords, tile_size)."""
+    import pandas as pd
+    df = pd.read_csv(csv_path, usecols=lambda c: c in ("x", "y"))
+    if not {"x", "y"} <= set(df.columns):
+        raise ValueError(f"{csv_path.name} has no x/y columns")
+    coords = list(zip(df["x"].astype(int).tolist(), df["y"].astype(int).tolist()))
+    m = csv_path.name.split("_tiles_")[1].split("_")[0].split(".")[0]
+    return coords, (int(m) if m.isdigit() else TILE_SIZE)
+
+
 @torch.no_grad()
 def extract_slide(svs_path: Path, model, device, in_ch: int, embed: int,
-                  reference_dir: Path, out_dir: Path) -> str:
+                  reference_dir: Path, out_dir: Path,
+                  coords_dir: Path | None = None) -> str:
     slide_id = svs_path.stem
     ref_dir = reference_dir / "slides" / slide_id
     out_slide = out_dir / "slides" / slide_id
@@ -306,11 +335,31 @@ def extract_slide(svs_path: Path, model, device, in_ch: int, embed: int,
     except Exception as exc:
         return f"[ERR] {slide_id}: {exc}"
 
-    coords = [(x, y)
-              for y in range(0, h, TILE_SIZE)
-              for x in range(0, w, TILE_SIZE)]
-    ds = SlideTileDataset(str(svs_path), coords, TILE_SIZE,
-                          BACKGROUND_THRESHOLD, in_ch)
+    csv_path = manifest_csv(coords_dir, slide_id) if coords_dir else None
+    if csv_path is not None:
+        # manifest mode: exactly the tiles of the original inference, in order
+        try:
+            coords, tile = load_manifest(csv_path)
+        except Exception as exc:
+            return f"[ERR] {slide_id}: manifest {csv_path.name}: {exc}"
+        if len(coords) != n_probs:
+            return (f"[REFUSED] {slide_id}: manifest has {len(coords)} tiles vs "
+                    f"{n_probs} pattern rows ({csv_path.name}). Not written.")
+        if tile != TILE_SIZE:
+            return (f"[REFUSED] {slide_id}: manifest tile size {tile} != {TILE_SIZE}; "
+                    f"the published channel was computed on {TILE_SIZE}-px tiles.")
+        ds = SlideTileDataset(str(svs_path), coords, tile,
+                              BACKGROUND_THRESHOLD, in_ch, filter_bg=False)
+        mode = f"manifest {csv_path.name}"
+    else:
+        if coords_dir is not None:
+            return f"[REFUSED] {slide_id}: no manifest CSV in {coords_dir}. Not written."
+        coords = [(x, y)
+                  for y in range(0, h, TILE_SIZE)
+                  for x in range(0, w, TILE_SIZE)]
+        ds = SlideTileDataset(str(svs_path), coords, TILE_SIZE,
+                              BACKGROUND_THRESHOLD, in_ch)
+        mode = "grid"
     loader = DataLoader(ds, batch_size=BATCH_SIZE, shuffle=False,
                         num_workers=NUM_WORKERS, pin_memory=True,
                         prefetch_factor=PREFETCH_FACTOR,
@@ -344,7 +393,7 @@ def extract_slide(svs_path: Path, model, device, in_ch: int, embed: int,
     tmp = emb_out.with_suffix(".npy.tmp")
     np.save(tmp, emb)
     os.replace(tmp, emb_out)
-    return f"[OK] {slide_id}: {emb.shape[0]} x {emb.shape[1]}, {elapsed:.0f}s"
+    return f"[OK] {slide_id}: {emb.shape[0]} x {emb.shape[1]}, {elapsed:.0f}s ({mode})"
 
 
 def gpu_worker(gpu_id: int, svs_files: list, args):
@@ -356,7 +405,8 @@ def gpu_worker(gpu_id: int, svs_files: list, args):
           f"slides={len(svs_files)}\n")
     for i, svs in enumerate(svs_files, 1):
         msg = extract_slide(svs, model, device, in_ch, embed,
-                            Path(args.reference_dir), Path(args.out_dir))
+                            Path(args.reference_dir), Path(args.out_dir),
+                            Path(args.coords_dir) if args.coords_dir else None)
         print(f"  [GPU {gpu_id}] ({i}/{len(svs_files)}) {msg}")
         sys.stdout.flush()
 
@@ -379,6 +429,11 @@ def main():
                             "ablation_study_v16_optuna/best_fuzzyarcloss_v2.pth")
     ap.add_argument("--uni2h_dir",
                     default="/home/rapids/notebooks/slima/models/uni2-h")
+    ap.add_argument("--coords_dir", default=None,
+                    help="directory of the per-tile CSVs of the original "
+                         "inference (<slide>_tiles_224_v2.csv, x/y columns). "
+                         "When given, exactly those tiles are read in file "
+                         "order and the grid/background rule is not used.")
     ap.add_argument("--num_gpus", type=int, default=None)
     ap.add_argument("--max_slides", type=int, default=None)
     ap.add_argument("--slide_list", default=None,
