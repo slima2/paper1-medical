@@ -15,33 +15,34 @@
 
 Computational pathology has converged on a single output for mutation
 prediction, a probability per gene, and on two assumptions: that it is
-comparable across genes, and that improvement on the
-cohort mean is the figure of merit. Our results challenge both. One
+comparable across genes, and that improvement on the cohort mean is the
+figure of merit. Our results challenge both. One
 cohort, encoder and backbone yield qualitatively different gene-level
 behaviour: an encoder-ceiling null, a label-space mismatch and an
 estimation floor are three failures a leaderboard reports as one
 mediocre number, calling for three different remedies. The
 Conclusive/Inconclusive flag is therefore not cosmetic: the cohort
-metric does not translate uniformly into per-slide actionability, so
-downstream clinical use must be gene-conditional.
+metric does not translate uniformly into per-slide actionability, and
+clinical use must be gene-conditional.
 
 Reading the results this way also changes what counts as the
 contribution. The pattern-informed channel does not win the cohort-mean
 benchmark, and with the fusion signs disagreeing across seeds neither
 magnitude nor direction can be defended (\cref{tab:luad_contrasts}). The
-one contrast that survives says what the vocabulary omits, not what
-fusion adds. An instrument that reports this, rather than the largest
-cell of the table, is the result; the alternative reading, in which
-the $0.03$ gain of \fcmil{} over \piabmil{} on \textit{STK11} is a
-finding, is exactly the kind of claim the audited literature makes at
-the same effect size and that the bootstrap here shows to be
-unsupported.
+contrasts that survive say what the vocabulary omits and, in one cell,
+what the Choquet head destroys; none says what
+fusion adds. Reporting this rather than the largest
+cell of the table is the result; the alternative reading, in which
+the $0.025$ gain of \fcmil{} over \piabmil{} on \textit{KEAP1} is a
+finding, is the claim the audited literature makes at this effect size
+and the bootstrap does not support.
 
 What pattern-informed aggregation wins is not accuracy but the argument
-with the pathologist. A model that names a positive
-lepidic\,$\times$\,solid interaction invites a textbook reply about the
-invasive-mucinous proxy, and the conditional test then settles whether
-the reply holds (\cref{tab:kras_coactivation}). A model that returns
+with the pathologist. A model that names a pattern pair on KRAS can be
+held to the textbook reply about the invasive-mucinous proxy, and it
+fails that check twice: the predicted pair takes a negative index, and
+the pair selected changes with the protocol
+(\cref{tab:kras_interactions}). A model that returns
 KEAP1 at chance on both channels is transparent about what the slide
 cannot answer, and points the next investigation toward NRF2
 immunostaining, not another loss function.\cite{rudin2019stop}
@@ -57,20 +58,19 @@ synergistic atom, lose elsewhere, and---binding
 hardest---win \emph{where the named pattern pair co-activates}, not
 on average. That last commitment is the one the cohort could test, and
 on KRAS it returned empty; a taxonomy whose predictions cannot fail
-would not be worth porting. The objection this must answer is that the regimes restate
-what is already known: that KEAP1 acts through a biochemical axis, that
-STK11 acts through the immune microenvironment. Recovering those is
-\emph{calibration}, and an instrument earns trust
-by returning the known answer where the answer is known. The predictive
+would not be worth porting. That the regimes recover what is already
+known of KEAP1 (a biochemical axis) and STK11 (the immune
+microenvironment) is \emph{calibration}: an instrument earns trust by
+returning the known answer where it is known. The predictive
 content lies where prior knowledge does not reach: the additive sub-form
 (ii-a) is an empty cell of \cref{eq:pid} in LUAD, nameable because the
 lattice enumerates it and not because a case was observed; its
 completeness rests on the algebra, not on any cohort. What the framework
 predicts is not the mutation but which remedy will move it.
 
-That changes how the field decides what to build next. Under a cohort
+Under a cohort
 mean, ``what should we add?'' has one answer for every gene, usually
-more parameters or more slides. Under \cref{eq:pid} it is
+more parameters or more slides; under \cref{eq:pid} it is
 atom-conditional: a redundant atom binds on the encoder, a synergistic
 one on the aggregator's hypothesis space, an empty vocabulary-side atom
 on the \emph{source vocabulary}, and a non-empty but unestimable one on
@@ -78,19 +78,17 @@ the \emph{cohort}.
 
 The sharper consequence is that untranslatability becomes a
 first-class, actionable result---provided it is asserted at the level
-where it was established, the qualification the framework most
-tempts one to skip. The
+where it was established. The
 verdict thresholds a mean \auroc{}, a property of the cohort and of no
 slide, so reading a low mean as ``this mutation cannot be seen in this
 tissue'' is a level error, and a consequential one, because it discards
 exactly the cases where the morphology does speak.
 Untranslatability proper is the narrower claim
-that the source-side atoms are empty at the level being discussed. When a
+that the source-side atoms are empty at the level being discussed; when a
 gene meets it, the principled output is not a low probability presented
-as a confident call, but the statement that the mutation cannot be said
+as a confident call but the statement that the mutation cannot be said
 in morphological words, and---from the single-channel conditions---why.
-The operational rule
-is restrictive: an Inconclusive gene licenses no
+An Inconclusive gene licenses no
 diagnostic use, not a hedged call and not a ranked shortlist, until the
 deficit the decomposition names is repaired.
 
@@ -101,51 +99,59 @@ target in any cohort here. The taxonomy is a partition of
 it, and the rule states what would: \piabmil{}$-$B2 excluding zero with
 \fcmil{}$\approx$\piabmil{} for the additive sub-form, or an
 \fcmil{}$-$\piabmil{} contrast concentrating in the co-activation
-stratum for the non-additive one. Until a cohort supplies that
-observation, (ii) is the instrument's one untested prediction, and the
-accurate description of the taxonomy is two regimes observed and one
-specified. A $63$-subject glioma pilot with expert-scored VASARI points
-towards (ii-a) for 1p/19q---concat fusion $+0.14$ over the encoder
-(\cref{tab:glioma_domainb})---but its fold spread ($\pm0.21$) and a sex
-control returning a fusion gain of comparable size make it an
-illustration of where the cell would be filled, not an observation that
-fills it. The second is scarcity, and it is the condition the
+stratum for the non-additive one. That the rule returns those
+readings when the atoms are present is measured, not assumed: planted
+into the real LUAD features at $n=444$, both sub-forms are read on
+five seeds of five (Supplementary Note~7). Until a real cohort
+supplies them, (ii) is the instrument's one unfilled cell: two regimes
+observed, one specified and detectable. A $63$-subject glioma pilot with expert-scored VASARI
+points towards (ii-a) for 1p/19q---concat fusion $+0.14$ over the
+encoder (\cref{tab:glioma_domainb})---but its fold spread ($\pm0.21$)
+and a sex control returning a fusion gain of comparable size make it
+an illustration, not an observation. The second is scarcity, the condition the
 instrument is built for rather than a limitation it suffers. All
-primary numbers are cross-validation on a single retrospective cohort
-that the one external cohort we score does not reproduce off-the-shelf;
+primary numbers are cross-validation on a single retrospective cohort;
 at $458$ slides from $444$ patients TCGA-LUAD is one to two orders of
 magnitude smaller than the proprietary cohorts of the foundation-scale
 line, and every public histology-to-genotype cohort is of that order.
-At that size the design resolves $0.04$--$0.11$ \auroc{} per target, and
+At that size the design resolves $0.04$--$0.10$ \auroc{} per target, and
 detecting a $0.03$ aggregator gain, mid-range for this literature,
 would need roughly $9{,}000$ patients patient-preserved and $13{,}400$
 site-preserved (\cref{tab:design_power}). No single institution holds
-that, which makes interaction-level mechanistic claims
-multi-institutional by construction; what a single-institution cohort
-can honestly report is the number itself, and that is what the
-instrument returns where a cohort mean would return a false assignment.
+that, so interaction-level mechanistic claims are multi-institutional
+by construction; what one cohort can report is the number itself,
+which the instrument returns.
 The encoder bounds the numbers too, and we measured that rather than
 assuming it: a permutation null returns chance and tumour-versus-normal
 $0.98$ while \textit{TP53} stops at $0.67$, so the pipeline is
-calibrated but its ceiling is low, and a stronger encoder could move
-genes between regimes. Structural portability and the stability of a
+calibrated but its ceiling is low. We did not replace \ctranspath{}
+with a newer encoder such as UNI or
+Virchow\cite{chen2024uni,vorontsov2024virchow} because no LUAD read
+turns on the level of B2: a stronger encoder raises that level, and
+could carry \textit{TP53} across the Conclusive threshold, but the
+regime rule reads interval widths, which at $444$ patients are
+$0.04$--$0.10$ whatever the encoder (Methods). The swap is a declared
+next step and could move genes between regimes. Structural
+portability and the stability of a
 given gene's assignment are therefore different claims: because the
 atoms and the verdict are population expectations, an assignment is a
 property of the triple (vocabulary, encoder, cohort) rather than of the
 gene, and calling one near-intrinsic would need cross-cohort concordance
 a single-cohort study cannot supply.
 
-Three things are established here, one is a design argument, and two
+Four things are established here, one is a design argument, and two
 are open. Established: that the four-condition protocol with its
 noise-aware rule returns a reading on every target it is given, across
 three vocabularies and three encoders with nothing in common---certifying
 equivalence where a cohort is large enough (the electrocardiogram) and,
 under the scarcity of every public cohort, returning a warranted
 null with the sample size that would resolve it, in place of an
-assignment; that the synergy signature is falsifiable and survived its
-one available test by returning empty; and that a predictor's collapse
-under cohort transfer can be localised to the transported decision
-function rather than to the tissue. The design argument is that the
+assignment; that a learned fusion head degrades whichever channel
+carries the signal, in LUAD and in mirror image on PTB-XL, a caution
+for every reported fusion gain; that the synergy signature is
+falsifiable and survived its one available test by returning empty; and
+that a predictor's collapse under cohort transfer can be localised to
+the transported decision function rather than to the tissue. The design argument is that the
 vocabulary the verdict is stated in is what would let a pathologist
 contest it; the per-slide tooling released with the code (Methods) is
 not evaluated here and no claim about reader behaviour is made. Open
@@ -157,13 +163,12 @@ contrast is wider than the margin, which more patients would resolve and
 for which it returns the number (Methods, \cref{eq:design_n,eq:equivalence_n}),
 and a target whose every condition sits at chance, which no cohort size
 would change. A cohort-size recommendation is attached to a contrast,
-never to a target's \auroc{}; that is what reading regimes instead of
-scores buys. The actionable conclusion is therefore not that this
+never to a target's \auroc{}. The conclusion is therefore not that this
 predictor outperforms the published competition---it does not, and is
 not expected to at this cohort size---but that cross-domain medical
 prediction should be reported with per-target Conclusive/Inconclusive
 flags, and that a taxonomy grounded in a partial information
 decomposition is a more rigorous scaffold for cross-paper comparison
-than the cohort average now in use. Being a decomposition rather than a
-naming convention, it applies unchanged to any task pairing an expert
-ontology with a learned encoder.
+than the cohort average. Being a decomposition rather than a naming
+convention, it applies unchanged to any task pairing an expert ontology
+with a learned encoder.

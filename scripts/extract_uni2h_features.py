@@ -83,8 +83,26 @@ def find_tiles(tiles_root: Path, slide_id: str) -> list[Path]:
     )
 
 
+def reference_slides(args: argparse.Namespace) -> list[Path]:
+    """Slide dirs under <reference>/slides, restricted to --slide-list if given.
+
+    <reference>/slides is the whole inventory (~687 dirs); the published
+    cohort is the 458 the runner keeps. Extracting the rest wastes GPU time
+    and, worse, makes the assembled cohort differ from the published one.
+    """
+    dirs = sorted(p for p in (args.reference / "slides").iterdir() if p.is_dir())
+    if args.slide_list:
+        keep = {l.strip() for l in args.slide_list.read_text().splitlines() if l.strip()}
+        dirs = [d for d in dirs if d.name in keep]
+        missing = keep - {d.name for d in dirs}
+        if missing:
+            print(f"WARNING {len(missing)} listed slides have no dir under "
+                  f"{args.reference}/slides, e.g. {sorted(missing)[:3]}")
+    return dirs
+
+
 def discover(args: argparse.Namespace) -> int:
-    ref_slides = sorted((args.reference / "slides").iterdir())
+    ref_slides = reference_slides(args)
     print(f"reference cohort: {len(ref_slides)} slides under {args.reference}")
     if not ref_slides:
         print("  nothing found; is --reference the directory containing slides/ ?")
@@ -168,7 +186,7 @@ def extract(args: argparse.Namespace) -> int:
     from PIL import Image
 
     model, transform, device = build_model(args)
-    ref_slides = sorted((args.reference / "slides").iterdir())
+    ref_slides = reference_slides(args)
     (args.out / "slides").mkdir(parents=True, exist_ok=True)
 
     done = skipped = failed = 0
@@ -230,6 +248,9 @@ def main() -> int:
                    help="existing cohort dir containing slides/ and labels.csv")
     p.add_argument("--tiles-root", type=Path, required=True,
                    help="directory with one subdirectory of tile images per slide")
+    p.add_argument("--slide-list", type=Path,
+                   help="txt with one slide_id per line; restrict to these "
+                        "(the published 458, written by run_e4_dgx.sh preflight)")
     p.add_argument("--out", type=Path, help="output cohort dir (not for --discover)")
     p.add_argument("--model-dir", type=Path,
                    default=Path("/home/rapids/notebooks/slima/models/uni2-h"))

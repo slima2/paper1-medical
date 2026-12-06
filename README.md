@@ -11,7 +11,7 @@ lives in a separate repository, <https://github.com/slima2/lchai>.
 | Path | Contents |
 |---|---|
 | `main_SR.tex`, `preamble_SR.tex`, `sections/*_SR.tex` | Article (Introduction, Results, Discussion, Methods, Data and Code availability, back matter) |
-| `supplementary_SR.tex`, `sections/09_supplementary_SR.tex` | Supplementary Information (Figures S1–S10, Tables S1–S19, Notes 1–5) |
+| `supplementary_SR.tex`, `sections/09_supplementary_SR.tex` | Supplementary Information (Figures S1–S10, Tables S1–S22, Notes 1–7) |
 | `tables/` | Every display table of the article and the SI as a standalone `.tex` |
 | `figures/` | Figure files used by the two documents, plus the `gen_*.py` scripts that generate the schematic figures |
 | `shared/references.bib` | Bibliography |
@@ -37,7 +37,21 @@ retraining.
   over five seeds (42–46) and patients. The `.md` files are the same tables
   rendered for reading.
 - `{glioma_mgmt,ecg}_results_seed*.json`: per-seed fold means and SDs behind
-  Supplementary Tables S17 and S18.
+  Supplementary Tables S18 and S20.
+- `luad_pooled_oof_aurocs_by_seed.csv`: pooled out-of-fold AUROC per
+  protocol x seed x gene x condition for the LUAD arm (the level numbers of
+  Table 1 and the verdict of Methods, eq. "conclusive verdict").
+  `luad_hierarchical_contrasts_fusionv2_superseded.csv` is the earlier
+  fusion-head run kept for the record (Supplementary Note 7).
+- `p1_semisynthetic_reads_v3heads.csv` (and `_v2heads`, `_v3heads_zeroinit`):
+  the semi-synthetic LUAD benchmark (Supplementary Note 7, Table S22):
+  regime read per configuration x cohort size x seed, with the four
+  contrasts and their intervals. `p1_ground_truth_*.json` record the
+  injected atoms; `p1_runner_sha256.txt` the runner hashes.
+- `ecg_p2_bootstrap_{aurocs,contrasts}.csv`,
+  `ecg_p2_interaction_validation.csv`, `luad_interaction_stability.csv`:
+  the PTB-XL equivalence certification and the interaction-stability
+  checks on both domains (Supplementary Note 6, Tables S7 and S21).
 
 ## Scripts (`scripts/`)
 
@@ -54,9 +68,22 @@ the five-seed protocol end to end. Bootstraps: `bootstrap_crossdomain_contrasts.
 (cross-domain arms), `make_contrasts_table.py` (renders Table 2 from
 `data/luad_hierarchical_contrasts.csv`). Controls and audits:
 `build_tumor_control.py`, `verify_controls.py`, `threshold_sensitivity.py`,
-`literature_power_audit.py`, `audit_*.py`. Synthetic validation of the regime
-rule (not reported in the article): `synthetic_pid_cohort.py`,
-`run_synthetic_pid_benchmark.py`. Credentials are never stored in the
+`literature_power_audit.py`, `audit_*.py`. LUAD fusion heads and their
+validation: `pattern_informed_abmil_benchmark_v3.py` (the runner with the
+calibrated fusion heads), `make_runner_v3.py` (derives it from the v2 runner
+on the DGX), `run_fusion_v3_luad.sh` (re-trains the two fusion columns with
+the published folds), `semisynthetic_luad_cohort.py`,
+`run_semisynthetic_benchmark.py`, `run_p1_dgx.sh` (semi-synthetic benchmark,
+Note 7), `run_ecg_p2_ablation.py`, `summarise_p2_interactions.py`,
+`run_p2_dgx.sh` (PTB-XL equivalence certification, Note 6),
+`luad_interaction_stability.py`, `late_fusion_oof.py`, `merge_fusion_tree.py`,
+`readjudicate_vs_best_arm.py`. Table renderers: `make_mutation_luad_table.py`,
+`make_kras_interactions_table.py`, `make_p1_semisynthetic_table.py`,
+`make_p2_ablation_table.py`. Pending encoder ablation (UNI2-h, not yet run):
+`extract_uni2h_features.py`, `run_e4_dgx.sh`, `readjudicate_e4.py`.
+Synthetic validation of the regime rule (not reported in the article):
+`synthetic_pid_cohort.py`, `run_synthetic_pid_benchmark.py`. Credentials
+are never stored in the
 repository: copy `env.sh.example` to `env.sh` and export the variables it
 lists.
 

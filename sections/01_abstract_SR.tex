@@ -5,26 +5,27 @@
 % journal. The Communications Medicine abstract is 01_abstract_CM.tex.
 \begin{abstract}
 \noindent
-Medical machine learning increasingly asks one kind of data to report on
+Medical machine learning asks one kind of data to report on
 something it does not directly measure: a tissue section on a tumour's
 mutations, a brain scan on its molecular markers, an electrocardiogram
-on a patient's physiology. Such predictors are judged by one
-cohort-average accuracy per target, a number that cannot say whether
-the target is reachable at all, or what to change if not. Here we report per-target \emph{translatability} instead.
-Pairing an expert vocabulary of the source data with an unconstrained
-learned encoder gives two sources of evidence about each target, and
-the four ways two sources can share information define three
-regimes---encoder saturation, complementarity and
+on a patient's physiology. Such predictors are judged by a single
+cohort-average accuracy per target, which cannot say whether the target
+is reachable at all, or what to change if not. Here we report
+per-target \emph{translatability} instead. An expert vocabulary of the
+source data and an unconstrained encoder give two sources of evidence
+about each target, and the ways two sources can share information
+define three regimes---encoder saturation, complementarity and
 out-of-ontology---each with a different remedy. Regimes are read from
-the direction of contrasts between four retrained models, adjudicated
-by a hierarchical bootstrap, and issued as a Conclusive/Inconclusive
-verdict at the level at which it was established. On 444 lung
-adenocarcinoma patients, the scarcity typical of public cohorts, the
-instrument resolves one contrast, declines to assign any regime, and
-reports the cohort size that could. The
-same protocol runs unchanged on glioma MRI, declining MGMT at full
-power, on the electrocardiogram, and across cohorts, where it turns
-Inconclusive rather than confidently wrong.
+contrasts between four retrained models.
+The instrument is validated in both directions: it recovers
+complementarity planted into real lung adenocarcinoma features at the
+same cohort size, and certifies its absence on 18,869
+electrocardiograms, where equivalence resolves where the power
+calculation predicts. Applied to 444 lung adenocarcinoma patients it
+resolves what the vocabulary omits and one fusion loss, assigns no
+regime, and reports the cohort size that could. In both modalities a
+learned fusion head degrades the dominant channel. Across cohorts it
+turns Inconclusive rather than confidently wrong.
 \end{abstract}
 
 \paragraph{Keywords.}

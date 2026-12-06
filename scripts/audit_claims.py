@@ -1,12 +1,24 @@
 """Check each numeric sentence in Results against Table 1 as printed.
 
-Table 1 (tables/tab_mutation_luad.tex) is transcribed below exactly as it is
-typeset. Every assertion the prose makes about it is then re-derived from the
-transcription, so a mismatch means the prose and the table disagree, not that
-someone misread one of them.
+Table 1 (tables/tab_mutation_luad.tex) is rebuilt below from the two files
+scripts/make_mutation_luad_table.py typesets it from, rounded to the three
+decimals it prints. Every assertion the prose makes about it is then
+re-derived, so a mismatch means the prose and the table disagree, not that
+someone misread one of them. The values were transcribed by hand until the
+fusion heads were retrained, at which point the audit was checking the
+superseded table against a copy of itself.
 """
 
 from __future__ import annotations
+
+import re
+from pathlib import Path
+
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parent.parent
+AUROC = ROOT / "data" / "luad_pooled_oof_aurocs_by_seed.csv"
+CONTRASTS = ROOT / "data" / "luad_hierarchical_contrasts.csv"
 
 GENES = ["TP53", "EGFR", "STK11", "KEAP1", "KRAS", "RBM10"]
 
@@ -14,45 +26,35 @@ GENES = ["TP53", "EGFR", "STK11", "KEAP1", "KRAS", "RBM10"]
 N_POS = {"TP53": 220, "EGFR": 67, "STK11": 58,
          "KEAP1": 79, "KRAS": 124, "RBM10": 30}
 
-# (mean, SD) per condition, exactly as typeset.
-PATIENT = {
-    "B2": {"TP53": (.661, .033), "EGFR": (.582, .060), "STK11": (.591, .019),
-           "KEAP1": (.488, .029), "KRAS": (.517, .026), "RBM10": (.536, .047)},
-    "B3": {"TP53": (.579, .029), "EGFR": (.480, .023), "STK11": (.499, .017),
-           "KEAP1": (.485, .038), "KRAS": (.486, .031), "RBM10": (.490, .037)},
-    "PI": {"TP53": (.658, .020), "EGFR": (.580, .046), "STK11": (.578, .050),
-           "KEAP1": (.446, .032), "KRAS": (.516, .025), "RBM10": (.552, .027)},
-    "FC": {"TP53": (.646, .031), "EGFR": (.567, .060), "STK11": (.608, .021),
-           "KEAP1": (.460, .020), "KRAS": (.506, .019), "RBM10": (.528, .038)},
-}
-SITE = {
-    "B2": {"TP53": (.640, .024), "EGFR": (.584, .038), "STK11": (.605, .019),
-           "KEAP1": (.482, .021), "KRAS": (.507, .028), "RBM10": (.525, .055)},
-    "B3": {"TP53": (.561, .032), "EGFR": (.485, .052), "STK11": (.523, .044),
-           "KEAP1": (.488, .059), "KRAS": (.475, .039), "RBM10": (.517, .045)},
-    "PI": {"TP53": (.630, .043), "EGFR": (.576, .050), "STK11": (.593, .024),
-           "KEAP1": (.472, .019), "KRAS": (.502, .045), "RBM10": (.512, .057)},
-    "FC": {"TP53": (.636, .026), "EGFR": (.557, .040), "STK11": (.597, .056),
-           "KEAP1": (.471, .015), "KRAS": (.501, .023), "RBM10": (.511, .071)},
-}
 
-# B3-B2 point and interval, and whether the table typesets it bold.
-B3B2_PATIENT = {
-    "TP53":  (-.082, (-.134, -.027), True),
-    "EGFR":  (-.102, (-.178, -.030), True),
-    "STK11": (-.092, (-.170, -.021), True),
-    "KEAP1": (-.003, (-.076, +.070), False),
-    "KRAS":  (-.031, (-.094, +.024), False),
-    "RBM10": (-.046, (-.161, +.073), False),
-}
-B3B2_SITE = {
-    "TP53":  (-.079, (-.131, -.024), True),
-    "EGFR":  (-.099, (-.174, -.019), True),
-    "STK11": (-.083, (-.181, +.001), False),
-    "KEAP1": (+.006, (-.067, +.093), False),
-    "KRAS":  (-.032, (-.093, +.035), False),
-    "RBM10": (-.007, (-.103, +.108), False),
-}
+def _levels(protocol: str) -> dict:
+    df = pd.read_csv(AUROC)
+    df = df[df.protocol == protocol]
+    g = df.groupby(["gene", "condition"])["pooled_oof_auroc"]
+    mean, sd = g.mean().round(3), g.std(ddof=1).round(3)
+    return {c: {gene: (mean[gene, c], sd[gene, c]) for gene in GENES}
+            for c in ["B2", "B3", "PI", "FC"]}
+
+
+def _b3b2(protocol: str) -> dict:
+    df = pd.read_csv(CONTRASTS)
+    df = df[(df.protocol == protocol) & (df.contrast == "B3-B2")]
+    df = df.set_index("gene")
+    out = {}
+    for gene in GENES:
+        r = df.loc[gene]
+        lo, hi = round(r.ci_lo, 3), round(r.ci_hi, 3)
+        out[gene] = (round(r.point, 3), (lo, hi), lo > 0 or hi < 0)
+    return out
+
+
+PATIENT, SITE = _levels("patient"), _levels("site")
+B3B2_PATIENT, B3B2_SITE = _b3b2("patient"), _b3b2("site")
+
+# The one fusion contrast that resolves, and it resolves against fusion.
+_con = pd.read_csv(CONTRASTS)
+FC_B2_EGFR = _con[(_con.protocol == "patient") & (_con.gene == "EGFR") &
+                  (_con.contrast == "FC-B2")].iloc[0]
 
 CONCLUSIVE_THRESHOLD = 0.70  # Methods, eq:conclusive_verdict
 
@@ -112,11 +114,21 @@ check("'EGFR at 0.582 sits marginally BELOW the 0.588 the demographic "
       f"-> diferencia {EGFR_B2 - SEX_CONTROL:+.3f}")
 
 # --- RESULTS L89-91 -------------------------------------------------------
-check("'fusion moves the AUROC by <=0.02 in point estimate' (TP53 y EGFR)",
-      all(abs(PATIENT[c][g][0] - PATIENT["B2"][g][0]) <= .02
-          for g in ("TP53", "EGFR") for c in ("PI", "FC")),
-      "; ".join(f"{g} {c}-B2={PATIENT[c][g][0] - PATIENT['B2'][g][0]:+.3f}"
-                for g in ("TP53", "EGFR") for c in ("PI", "FC")))
+check("'on TP53 fusion moves the AUROC by <=0.01 under BOTH protocols'",
+      all(abs(t[c]["TP53"][0] - t["B2"]["TP53"][0]) <= .01
+          for t in (PATIENT, SITE) for c in ("PI", "FC")),
+      "; ".join(f"{n} {c}-B2={t[c]['TP53'][0] - t['B2']['TP53'][0]:+.3f}"
+                for n, t in (("paciente", PATIENT), ("sitio", SITE))
+                for c in ("PI", "FC")))
+
+check("'EGFR fails the read: FC sits 0.062 below B2, interval excluding "
+      "zero, five seeds negative'",
+      FC_B2_EGFR.ci_hi < 0 and abs(round(FC_B2_EGFR.point, 3) + .062) < 1e-9
+      and FC_B2_EGFR.positive_seeds == 0,
+      f"FC-B2 = {FC_B2_EGFR.point:+.3f} "
+      f"[{FC_B2_EGFR.ci_lo:+.3f}, {FC_B2_EGFR.ci_hi:+.3f}], "
+      f"semillas positivas {FC_B2_EGFR.positive_seeds}/"
+      f"{FC_B2_EGFR.n_seeds}")
 
 check("'the pattern channel alone falls 0.082 and 0.102 below the embedding'",
       abs(B3B2_PATIENT["TP53"][0] + .082) < 1e-9
@@ -124,9 +136,9 @@ check("'the pattern channel alone falls 0.082 and 0.102 below the embedding'",
       f"TP53 {B3B2_PATIENT['TP53'][0]}, EGFR {B3B2_PATIENT['EGFR'][0]}")
 
 # --- RESULTS L141-152 -----------------------------------------------------
-check("'STK11 (best 0.608)'", abs(best("STK11", PATIENT)[1] - .608) < 1e-9,
+check("'STK11 (best 0.591)'", abs(best("STK11", PATIENT)[1] - .591) < 1e-9,
       f"mejor paciente = {best('STK11', PATIENT)}")
-check("'RBM10 (best 0.552)'", abs(best("RBM10", PATIENT)[1] - .552) < 1e-9,
+check("'RBM10 (best 0.542)'", abs(best("RBM10", PATIENT)[1] - .542) < 1e-9,
       f"mejor paciente = {best('RBM10', PATIENT)}")
 check("'STK11 B3 falling 0.092 below B2'",
       abs(B3B2_PATIENT["STK11"][0] + .092) < 1e-9,
@@ -146,16 +158,16 @@ check("'KEAP1: both channels at or below 0.49 under both protocols'",
 
 sds = [PATIENT[c]["RBM10"][1] for c in PATIENT] + \
       [SITE[c]["RBM10"][1] for c in SITE]
-check("'RBM10 across-seed spread of +-0.027 to +-0.071'",
-      abs(min(sds) - .027) < 1e-9 and abs(max(sds) - .071) < 1e-9,
+check("'RBM10 across-seed spread of +-0.031 to +-0.055'",
+      abs(min(sds) - .031) < 1e-9 and abs(max(sds) - .055) < 1e-9,
       f"rango observado {min(sds):.3f}-{max(sds):.3f}")
 
 check("'RBM10 pattern does not exceed embedding (0.490 against 0.536)'",
       PATIENT["B3"]["RBM10"][0] == .490 and PATIENT["B2"]["RBM10"][0] == .536,
       f"B3={PATIENT['B3']['RBM10'][0]}, B2={PATIENT['B2']['RBM10'][0]}")
 
-check("'FC-MIL scores 0.506 on KRAS'",
-      PATIENT["FC"]["KRAS"][0] == .506, f"{PATIENT['FC']['KRAS'][0]}")
+check("'FC-MIL scores 0.505 on KRAS'",
+      PATIENT["FC"]["KRAS"][0] == .505, f"{PATIENT['FC']['KRAS'][0]}")
 
 # --- verdicto Conclusive contra el criterio de Metodos --------------------
 conclusive = [g for g in GENES
@@ -172,6 +184,68 @@ check(f"la banda Conclusive de LUAD esta vacia (criterio: mean AUROC "
 # --- unidades -------------------------------------------------------------
 check("'1,200 gene-condition-fold units'",
       5 * 2 * 6 * 4 * 5 == 1200, f"5x2x6x4x5 = {5 * 2 * 6 * 4 * 5}")
+
+# --- medida de Choquet de KRAS -------------------------------------------
+# El manuscrito citaba indices de la tirada anterior junto a AUROC de la
+# actual, y nada lo detectaba porque el valor vivia solo en el .tex. Estas
+# cuatro comprobaciones leen la medida publicada.
+_INT = pd.read_csv(ROOT / "data" / "luad_interaction_stability.csv")
+_KRAS = _INT[_INT.gene == "KRAS"]
+_EXPECTED = _KRAS[_KRAS.pair.str.contains("lepidic")
+                  & _KRAS.pair.str.contains("solid")].set_index("protocol")
+_TOP = {p: _KRAS[_KRAS.protocol == p].sort_values("mean_index").iloc[-1]
+        for p in ("patient", "site")}
+
+check("'the fitted measure gives the predicted pair a NEGATIVE index "
+      "under both protocols, -0.053 and -0.039'",
+      abs(round(_EXPECTED.loc["patient"].mean_index, 3) + .053) < 1e-9
+      and abs(round(_EXPECTED.loc["site"].mean_index, 3) + .039) < 1e-9,
+      f"lepidic x solid: paciente {_EXPECTED.loc['patient'].mean_index:+.4f}, "
+      f"sitio {_EXPECTED.loc['site'].mean_index:+.4f}")
+
+check("'all five seeds agreeing' sobre el par esperado",
+      bool(_EXPECTED["unanimous"].all()),
+      "; ".join(f"{p} {int(_EXPECTED.loc[p].sign_agreement)}/"
+                f"{int(_EXPECTED.loc[p].n_seeds)}" for p in _EXPECTED.index))
+
+check("'the pair it does select changes with the protocol' (criterio ii-b)",
+      _TOP["patient"].pair != _TOP["site"].pair,
+      f"mayor I_jk positivo: paciente '{_TOP['patient'].pair}' "
+      f"{_TOP['patient'].mean_index:+.3f}, sitio '{_TOP['site'].pair}' "
+      f"{_TOP['site'].mean_index:+.3f}")
+
+_UNA = int(_INT.unanimous.sum())
+check("Metodos: 'the five seeds agree on the sign in 162 of 180 (90%)'",
+      _UNA == 162 and len(_INT) == 180,
+      f"{_UNA} de {len(_INT)} celdas gen x protocolo x par "
+      f"({_UNA / len(_INT):.0%})")
+
+# El barrido sigue los \input del build SR en vez de confiar en el sufijo
+# _SR del nombre: tab_ecg_domainc.tex no lo lleva y si entra en el PDF.
+def _sr_sources(seed=("main_SR.tex", "supplementary_SR.tex")) -> list[Path]:
+    seen, stack = {}, [ROOT / s for s in seed]
+    while stack:
+        p = stack.pop()
+        if not p.exists() or p in seen:
+            continue
+        seen[p] = text = p.read_text(encoding="utf-8")
+        for m in re.finditer(r"\\(?:input|include)\{([^}]+)\}", text):
+            ref = m.group(1)
+            stack.append(ROOT / (ref if ref.endswith(".tex") else ref + ".tex"))
+    return list(seen)
+
+
+# El +0.032 de PI-B2 en el brazo de glioma es legitimo, asi que el barrido
+# busca el modo de fallo concreto: un valor del indice en la misma linea que
+# el par que lo nombra.
+_SRC = _sr_sources()
+_stale = [f"{p.name}:{i}" for p in _SRC
+          for i, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1)
+          if ("lepidic" in line or "lep}" in line) and "0.032" in line]
+check("ningun indice de la medida anterior sobrevive en el build SR",
+      not _stale,
+      f"{len(_SRC)} ficheros .tex en el build; lineas con un par de "
+      f"patrones y el valor antiguo: {_stale if _stale else 'ninguna'}")
 
 # --- n_+ de RBM10: suelo de estimacion ------------------------------------
 ESTIMATION_FLOOR = 32  # Methods: umbral fijo de positivos

@@ -28,23 +28,24 @@ from matplotlib.patches import FancyBboxPatch
 
 # tab_mutation_luad.tex, panel a (patient-preserved): B2, B3, PI, FC
 GENES = {
-    "TP53":  dict(b2=.661, b3=.579, pi=.658, fc=.646, npos=220, best=".661 B2"),
-    "EGFR":  dict(b2=.582, b3=.480, pi=.580, fc=.567, npos=67,  best=".582 B2"),
-    "STK11": dict(b2=.591, b3=.499, pi=.578, fc=.608, npos=58,  best=".608 FC"),
-    "KEAP1": dict(b2=.488, b3=.485, pi=.446, fc=.460, npos=79,  best=".488 B2"),
-    "KRAS":  dict(b2=.517, b3=.486, pi=.516, fc=.506, npos=124, best=".517 B2"),
-    "RBM10": dict(b2=.536, b3=.490, pi=.552, fc=.528, npos=30,  best=".552 PI"),
+    "TP53":  dict(b2=.661, b3=.579, pi=.657, fc=.652, npos=220, best=".661 B2"),
+    "EGFR":  dict(b2=.582, b3=.480, pi=.562, fc=.519, npos=67,  best=".582 B2"),
+    "STK11": dict(b2=.591, b3=.498, pi=.586, fc=.586, npos=58,  best=".591 B2"),
+    "KEAP1": dict(b2=.488, b3=.485, pi=.458, fc=.483, npos=79,  best=".488 B2"),
+    "KRAS":  dict(b2=.517, b3=.486, pi=.511, fc=.505, npos=124, best=".517 B2"),
+    "RBM10": dict(b2=.536, b3=.490, pi=.541, fc=.542, npos=30,  best=".542 FC"),
 }
 
-# 03_results_CM.tex, verbatim, so a reader can audit the mapping:
+# 03_results_SR.tex, verbatim, so a reader can audit the mapping:
 REGIME_SOURCE = """
-(i)   "The embedding-only baseline B2 reaches 0.661 and 0.582 ... fusion moves
-       the AUROC by <=0.02 ... the pattern channel alone falls 0.082 and 0.102
-       below the embedding."  -> TP53, EGFR, directional (no equivalence).
+(i)   "On TP53 fusion moves the AUROC by <=0.01 in point estimate ... the
+       pattern channel alone falls 0.082 and 0.102 below the embedding."
+       -> TP53, directional (no equivalence). "EGFR fails the read outright"
+       -> FC resolves 0.062 BELOW B2, so (i) is contradicted, not directional.
 (ii)  "We leave (ii-b) unpopulated."  -> empty; KRAS tested and not supported.
 (iii) "STK11 ... is a label-space mismatch"; "KEAP1 is a stronger null than the
        regime allows ... invisible not merely to the vocabulary but to the
-       encoder"; "RBM10 (best 0.552) is a collapse to prior at n+ = 30."
+       encoder"; "RBM10 (best 0.542) is a collapse to prior at n+ = 30."
 """
 
 GREEN, AMBER, RED, GREY = "#2e7d52", "#c98010", "#c0392b", "#9aa0a6"
@@ -154,9 +155,10 @@ def gene_box(x0, x1, name, edge, fk, note, dashed=False, parent=None):
 
 
 gene_box(2.5, 13.5, "TP53", GREEN, "green", "directional,\nnot adjudicated")
-gene_box(15.5, 26.5, "EGFR", GREEN, "green", "directional,\nnot adjudicated")
-for cx in (8.0, 21.0):
-    elbow(cx, 56.5, 14.5, 73.0, GREEN)
+gene_box(15.5, 26.5, "EGFR", AMBER, "amber",
+         "read contradicted:\nFC $-$0.062 below B2,\ninterval excludes zero")
+elbow(8.0, 56.5, 14.5, 73.0, GREEN)
+elbow(21.0, 56.5, 14.5, 73.0, AMBER)
 
 gene_box(44.0, 55.5, "KRAS", GREY, "grey",
          "conditional test on\nterciles: high$-$low\n"
@@ -183,8 +185,8 @@ txt(16.25, 21.4, "the box was populated before the\ncohort was corrected",
 box(33.0, 97.5, 19.5, 30.0, "#3c4043", "#f1f3f4")
 txt(65.25, 27.6, "Inconclusive   (AUROC $<$ 0.70)", size=8.5, weight="bold",
     color="#3c4043")
-txt(65.25, 24.4, "TP53 (.661)    EGFR (.582)    STK11 (.608)    "
-                 "RBM10 (.552)    KRAS (.517)    KEAP1 (.488)",
+txt(65.25, 24.4, "TP53 (.661)    STK11 (.591)    EGFR (.582)    "
+                 "RBM10 (.542)    KRAS (.517)    KEAP1 (.488)",
     size=8.2, color="#202124")
 txt(65.25, 21.4, "all six targets, under both split protocols", size=6.8,
     color="#5f6368", style="italic")
@@ -194,10 +196,11 @@ txt(50, 14.0,
     "Values are pooled out-of-fold AUROC, mean over five seeds "
     "(tab_mutation_luad, patient-preserved panel). B2 = ABMIL on embeddings; "
     "B3 = ABMIL on patterns;\nPI = concat fusion; FC = 2-additive Choquet. "
-    "The only contrasts that resolve are B3$-$B2 on TP53, EGFR and STK11; "
-    "no fusion contrast resolves on any gene,\nand no equivalence is "
-    "established at the $\\pm$0.02 margin the regime reads require, so every "
-    "assignment above is directional.",
+    "The contrasts that resolve are B3$-$B2 on TP53, EGFR and STK11, and "
+    "FC$-$B2 on EGFR, which is negative;\nno other fusion contrast resolves, "
+    "and no equivalence is established at the $\\pm$0.02 margin the regime "
+    "reads require, so every assignment above\nis directional except EGFR, "
+    "whose (i) read the resolved FC loss contradicts.",
     size=6.9, color="#5f6368")
 
 fig.savefig("figures/signal_tree.png", bbox_inches="tight", facecolor="white")

@@ -37,7 +37,10 @@ EXTRA = ["main_SR.bbl", "supplementary_SR.bbl", "main_SR.aux",
          "data/glioma_mgmt_bootstrap_aurocs.csv",
          "data/glioma_mgmt_bootstrap_contrasts.csv",
          "data/ecg_bootstrap_aurocs.csv",
-         "data/ecg_bootstrap_contrasts.csv"]
+         "data/ecg_bootstrap_contrasts.csv",
+         "data/ecg_p2_bootstrap_aurocs.csv",
+         "data/ecg_p2_bootstrap_contrasts.csv",
+         "data/ecg_p2_interaction_validation.csv"]
 
 
 def inputs_from_fls(job: str) -> set[str]:

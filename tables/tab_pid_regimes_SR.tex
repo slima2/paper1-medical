@@ -15,24 +15,29 @@
 \midrule
 \textit{TP53}  & (i)   & $\Ired$
   & Pattern channel is a no-op on top of the embedding:
-    $\auroc$ $.661\!\to\!.658$ (PI) and $.646$ (FC)
+    $\auroc$ $.661\!\to\!.657$ (PI) and $.652$ (FC)
   & Stronger encoder; the vocabulary is not the deficit \\
-\textit{EGFR}  & (i)   & $\Ired$
-  & Same signature: $.582\!\to\!.580$ (PI), $.567$ (FC)
-  & Stronger encoder; the vocabulary is not the deficit \\
+\textit{EGFR}  & (i) \emph{contradicted} & $\Ired$
+  & Encoder leads, but fusion does not match it: $.582\!\to\!.562$
+    (PI) and $.519$ (FC), the latter an interval excluding zero
+    ($-.062$ $[-.117,-.003]$, five seeds negative)
+  & Aggregator discards encoder signal; no equivalence read is
+    available \\
 \midrule
 \textit{KRAS}  & (ii-b) \emph{not} supported & $\Isyn$ untested
-  & Capacity learns $I(\text{lep}\!\times\!\text{sol})={+}0.032$, but
-    FC $.506$ sits \emph{below} PI $.516$ unconditionally and the
-    FC${-}$PI contrast does not concentrate where the pair
-    co-activates (\cref{tab:kras_coactivation})
+  & Capacity gives the predicted pair a \emph{negative}
+    $I(\text{lep}\!\times\!\text{sol})={-}.053$, selects a different
+    pair under each protocol (\cref{tab:kras_interactions}), and
+    FC $.505$ sits \emph{below} PI $.511$ unconditionally; the
+    FC${-}$PI contrast does not concentrate where the predicted pair
+    co-activates either (\cref{tab:kras_coactivation})
   & Cohort about $10\times$ larger before the conditional test can
     resolve (\cref{tab:design_power}) \\
 \midrule
 \textit{STK11} & (iii) & $\Iuni{\mathbf{E}}$
   & Pattern-only B3 falls $.092$ below B2, interval excluding zero;
-    concat fusion loses ($.591\!\to\!.578$) and only the Choquet head
-    edges up ($.608$), within a fold's spread
+    neither fusion head recovers it, both sitting at $.586$ against
+    B2 $.591$, within a fold's spread
   & Micro-environment channels (TIL, budding, tumour--stroma ratio) \\
 \textit{KEAP1} & (iii) & $\Iuni{\mathbf{E}}$
   & Every condition at or below $.49$ under both protocols: both
@@ -40,7 +45,7 @@
   & RNA-seq; NRF2 immunostaining \\
 \textit{RBM10} & (iii) & Atoms not estimable
   & Pattern-only B3 ($.490$) does \emph{not} exceed embedding-only B2
-    ($.536$); across-seed SD reaches $\pm.071$ at $n_+\!=\!30$,
+    ($.536$); across-seed SD reaches $\pm.055$ at $n_+\!=\!30$,
     swamping every contrast
   & Cohort size before any new channel \\
 \bottomrule
@@ -77,12 +82,13 @@ Every regime in this column is the \emph{pre-registered expectation} against
 which the adjudication was run, not an established assignment: no LUAD cell
 establishes equivalence at the $\pm0.02$ margin, so all six remain unresolved
 (\cref{tab:threshold_sensitivity}). \textit{KEAP1} carries the sharpest
-qualification. Under the patient-preserved protocol its gating contrasts are
-$\mathrm{PI}-\mathrm{B2}\!=\!-0.042$ and $\mathrm{FC}-\mathrm{B2}\!=\!-0.028$,
-both beyond the margin in the direction of fusion \emph{costing} accuracy
-rather than being a no-op, so equivalence there is unattainable at any cohort
-size and the (iii) read on that protocol rests on the single-channel
-evidence alone---both B2 and B3 at chance. This is the one boundary at
+qualification. Under the patient-preserved protocol its binding gating
+contrast is $\mathrm{PI}-\mathrm{B2}\!=\!-0.030$ $[-0.081,+0.024]$, a point
+estimate beyond the margin in the direction of fusion \emph{costing}
+accuracy rather than being a no-op, so equivalence there is unattainable at
+any cohort size (\emph{never} in \cref{tab:threshold_sensitivity}c) and
+the (iii) read on that protocol rests on the single-channel evidence
+alone---both B2 and B3 at chance. This is the one boundary at
 which the per-slide read-outs are load-bearing rather than illustrative
 (Methods), and for \textit{KEAP1} it is corroborated from outside the
 model by the biochemical rather than morphological character of the

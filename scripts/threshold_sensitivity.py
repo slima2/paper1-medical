@@ -53,28 +53,24 @@ PUBLISHED_GAINS = {
     "tissue stratification (vs. none)": 0.008,
 }
 
-# --- tab_mutation_luad.tex, pooled OOF AUROC per condition ------------------
-AUROC = {
-    "patient": {
-        #          B2     B3     PI     FC
-        "TP53":  (0.661, 0.579, 0.658, 0.646),
-        "EGFR":  (0.582, 0.480, 0.580, 0.567),
-        "STK11": (0.591, 0.499, 0.578, 0.608),
-        "KEAP1": (0.488, 0.485, 0.446, 0.460),
-        "KRAS":  (0.517, 0.486, 0.516, 0.506),
-        "RBM10": (0.536, 0.490, 0.552, 0.528),
-    },
-    "site": {
-        "TP53":  (0.640, 0.561, 0.630, 0.636),
-        "EGFR":  (0.584, 0.485, 0.576, 0.557),
-        "STK11": (0.605, 0.523, 0.593, 0.597),
-        "KEAP1": (0.482, 0.488, 0.472, 0.471),
-        "KRAS":  (0.507, 0.475, 0.502, 0.501),
-        "RBM10": (0.525, 0.517, 0.512, 0.511),
-    },
-}
-
 GENES = ["TP53", "EGFR", "STK11", "KEAP1", "KRAS", "RBM10"]
+
+# Pooled OOF AUROC per condition, from the same file tab_mutation_luad.tex is
+# typeset from, rounded to the three decimals it prints. Hardcoded until the
+# fusion heads were retrained, which left PI and FC stale here.
+AUROC_CSV = (Path(__file__).resolve().parent.parent / "data" /
+             "luad_pooled_oof_aurocs_by_seed.csv")
+
+
+def _auroc() -> dict:
+    df = pd.read_csv(AUROC_CSV)
+    m = df.groupby(["protocol", "gene", "condition"])["pooled_oof_auroc"].mean()
+    return {p: {g: tuple(round(m[p, g, c], 3) for c in ("B2", "B3", "PI", "FC"))
+                for g in GENES}
+            for p in ("patient", "site")}
+
+
+AUROC = _auroc()
 PROTOCOLS = ["patient", "site"]
 CUT_GRID = [0.60, 0.65, 0.70, 0.75]
 MARGIN_GRID = [0.01, 0.02, 0.03, 0.05]

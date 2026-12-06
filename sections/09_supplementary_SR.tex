@@ -20,12 +20,14 @@
 \crefalias{figure}{suppfigure}
 \crefalias{table}{supptable}
 
-\noindent\textbf{Contents.} Supplementary Figs.~S1--S10; Supplementary
-Tables~S1--S19; Supplementary Notes~1--5 (extended protocol for the two
+\noindent\textbf{Contents.} Supplementary Figs.~S1--S9; Supplementary
+Tables~S1--S22; Supplementary Notes~1--7 (extended protocol for the two
 additional modalities, including the glioma pilot and the MGMT
 full-power null; position against the published mutation-prediction
 literature; relation to prior information-decomposition work; levels
-of analysis and the scope of a verdict; extended limitations). Equation, figure and table numbers
+of analysis and the scope of a verdict; extended limitations; the
+ontology ablation on PTB-XL; the semi-synthetic regime-recovery
+benchmark on the LUAD features). Equation, figure and table numbers
 without the S prefix refer to the main article.
 
 \clearpage
@@ -42,10 +44,13 @@ without the S prefix refer to the main article.
   three regimes of \cref{eq:pid} as a decision tree over the four
   training conditions.} Each read is directional: it follows the sign of
   the deciding contrast, and none is established, because no fusion
-  contrast excludes zero or falls inside the $\pm0.02$ equivalence
-  margin (Table~2). Regime~(i), encoder saturation (\textit{TP53},
-  \textit{EGFR}): the embedding already carries what the vocabulary
-  names. Regime~(ii), complementarity: its additive sub-form (ii-a) is
+  contrast falls inside the $\pm0.02$ equivalence margin (Table~2).
+  Regime~(i), encoder saturation (\textit{TP53}): the embedding already
+  carries what the vocabulary names. \textit{EGFR} shows the same
+  directional signature but is excluded from the read, the one fusion
+  contrast in the table that resolves being \fcmil{}$-$B2 on that gene,
+  $0.062$ below the encoder with an interval excluding zero.
+  Regime~(ii), complementarity: its additive sub-form (ii-a) is
   empty in LUAD, and its non-additive sub-form (ii-b), tested on
   \textit{KRAS} by the conditional co-activation contrast, returns
   empty (\cref{tab:kras_coactivation}). Regime~(iii), out-of-ontology
@@ -62,22 +67,23 @@ without the S prefix refer to the main article.
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\linewidth]{kras_lepidic_solid_proxy}
-  \caption{\textbf{The pattern pair the Choquet head selects for KRAS,
-  and the textbook morphology it stands for.} Left, the three
+  \caption{\textbf{The pattern pair the literature predicts for KRAS,
+  and what the fitted measure does with it.} Left, the three
   components of a KRAS-driven invasive mucinous adenocarcinoma slide
   (a tumour-cell layer growing along alveoli, dense sheet-like masses,
   extracellular mucin). Right, what the $6$-d ANORAK vector retains of
   it: lepidic and solid light up together, and the mucin has no
-  pattern. The positive interaction
-  $I(\text{lepidic}\!\times\!\text{solid})\!=\!{+}0.032$ the
-  $2$-additive measure learns on \textit{KRAS} is the aggregator paying
-  for that co-occurrence, the histological proxy for invasive mucinous
-  adenocarcinoma, the KRAS-enriched
-  subtype.\cite{rekhtman2013krassolid} The index is a
-  parameter of the fitted measure shared by every slide; whether it buys
-  accuracy where the pair co-activates is the conditional test of
-  \cref{tab:kras_coactivation}, which returns empty at this cohort size.
-  The full Choquet read-out is \cref{fig:choquet_kras}.}
+  pattern. This is the histological proxy for invasive mucinous
+  adenocarcinoma, the KRAS-enriched subtype,\cite{rekhtman2013krassolid}
+  and therefore the pair a synergy claim on KRAS would have to name. The
+  $2$-additive measure does not name it: it assigns the pair a
+  \emph{negative} index under both cross-validation protocols, $-0.053$
+  and $-0.039$ with all five seeds agreeing in sign, and the pair it does
+  select differs between the two
+  (\cref{tab:kras_interactions}). The figure is retained because the
+  morphological premise is what the conditional test of
+  \cref{tab:kras_coactivation} stratifies on, independently of the
+  measure; that test returns empty at this cohort size.}
   \label{fig:kras_lepidic_solid_proxy}
 \end{figure}
 
@@ -150,24 +156,6 @@ probabilities from the ANORAK-trained classifier remain disjoint until the
 classifier head, which is what makes the decomposition of
 \cref{eq:pid} well posed as a statement about two sources.}
 \label{fig:two_channels}
-\end{figure}
-
-% --- Supplementary Fig. 7 ---
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\linewidth]{choquet_kras_55_7815}
-\caption{\textbf{Full Choquet read-out for KRAS, rendered on slide
-TCGA-55-7815.} The six singleton values $\phi_k$ and all
-$15$ pairwise interaction indices $I_{jk}$ learned by the $2$-additive
-fuzzy measure, from which the lepidic\,$\times$\,solid interaction of
-$+0.032$ reported in the main text is read. These are parameters of the
-fitted measure and are shared by every slide the model scores; the
-figure is titled by slide because that is the interface the read-out is
-served through, not because the values are estimated per slide. The
-conditional test of whether this interaction buys accuracy where the
-pair co-activates is \cref{tab:kras_coactivation}, and it is
-unresolved.}
-\label{fig:choquet_kras}
 \end{figure}
 
 % --- Supplementary Fig. 8 ---
@@ -303,16 +291,49 @@ Bertschinger convention.\cite{bertschinger2014unique}}
 \begin{table}[htbp]
 \centering
 \input{tables/tab_kras_coactivation}
-\caption{\textbf{The conditional test of regime~(ii-b) on KRAS.} The
-Choquet head is credited with recovering a lepidic$\,\times\,$solid
-synergy, which predicts that its advantage over additive fusion should
-concentrate where the two patterns co-occur. Cutting the cohort by a
-model-independent measure of that co-occurrence does not reproduce the
-prediction: the contrast is flat across strata and the high${-}$low
-difference disagrees in sign between the two protocols. The stratifying variable is
-itself associated with KRAS, so what fails is the aggregator step, not
-the morphological premise.}
+\caption{\textbf{The conditional test of regime~(ii-b) on KRAS.} If a
+lepidic$\,\times\,$solid synergy were driving the Choquet head, its
+advantage over additive fusion would concentrate where the two patterns
+co-occur. We stratify on that co-occurrence even though the fitted
+measure does not name the pair (\cref{tab:kras_interactions}), because
+it is the hypothesis the pathology literature makes and the one a reader
+would want tested. Cutting the cohort by a model-independent measure of
+the co-occurrence does not reproduce the prediction: the contrast is
+flat across strata and the high${-}$low difference disagrees in sign
+between the two protocols. The stratifying variable is itself associated
+with KRAS, so what fails is the aggregator step, not the morphological
+premise.}
 \label{tab:kras_coactivation}
+\end{table}
+
+% --- Supplementary Table: the full KRAS measure (replaces the earlier
+% single-protocol rendering of the same object as a figure) ---
+\begin{table}[htbp]
+\centering
+\input{tables/tab_kras_interactions}
+\caption{\textbf{The full $2$-additive measure learned on KRAS, under
+both cross-validation protocols and across the five seeds.} All $15$
+pairwise interaction indices, which are parameters of the fitted measure
+and shared by every slide the model scores rather than estimated per
+case. Two columns carry the reading. \emph{Seeds} is how many of the
+five agree on the sign, and it establishes that what follows is not
+sampling noise. The pair in italics is the one the pathology
+literature predicts for KRAS, lepidic$\,\times\,$solid: the measure
+gives it a negative index, that is redundancy rather than synergy, and
+unanimously so under both protocols. The pairs marked $\dagger$ are the
+largest positive index under each protocol, which is what the (ii-b)
+criterion of Methods selects, and they are not the same pair. Note how
+little separates them: under the patient-preserved protocol the two sit
+at ${+}.113$ and ${+}.110$, a gap far inside the across-seed SD of
+$.037$, so which one the criterion returns is itself arbitrary. An
+interpretability read-out that names a different morphological
+hypothesis depending on how the folds were drawn does not support a
+structural claim, which is why the KRAS synergy cell is reported empty
+on the premise and not only on the conditional contrast of
+\cref{tab:kras_coactivation}. Reproduced by
+\texttt{scripts/make\_kras\_interactions\_table.py} from the published
+run.}
+\label{tab:kras_interactions}
 \end{table}
 
 % --- Supplementary Table 7 ---
@@ -399,9 +420,12 @@ equivalence margin that gates regimes~(i) and~(iii) are the only two
 parameters in the framework that are set rather than estimated. Both are swept
 here. No LUAD target is Conclusive at any cut at or above $0.65$ except
 \textit{TP53} on one protocol, and no regime read changes over
-$\delta\!\in\!\{.01,.02,.03\}$. At this cohort size the binding constraint is
-interval width rather than the margin: the median cell would need
-$\sim\!14{,}000$ patients before equivalence could be certified at $\pm.02$.}
+$\delta\!\in\!\{.01,.02\}$; the one cell that would become equivalent at
+$\delta=.03$ and the second at $.05$ are both \textit{TP53}, at margins
+above what the audited literature reports as a real gain. At this cohort
+size the binding constraint is interval width rather than the margin: the
+median cell would need $\sim\!10{,}000$ patients before equivalence could
+be certified at $\pm.02$.}
 \label{tab:threshold_sensitivity}
 \end{table}
 
@@ -472,8 +496,10 @@ directional reads at a cohort size that cannot adjudicate a regime
 model-side signature that evidences each atom in LUAD.} Every regime in
 the table is the pre-registered expectation against which the
 adjudication of Table~2 was run, not an established assignment: no
-fusion contrast excludes zero and none establishes equivalence at the
-$\pm0.02$ margin, so all six genes remain unresolved. The table is
+fusion contrast excludes zero in the direction of a gain (the one that
+resolves, \fcmil{}$-$B2 on \textit{EGFR}, is a loss) and none
+establishes equivalence at the $\pm0.02$ margin, so all six genes
+remain unresolved. The table is
 retained because the \emph{implied remedy} column is what the
 decomposition adds over a cohort-mean \auroc{}, and because it separates
 the three states one Inconclusive label conflates (empty, unestimable,
@@ -489,6 +515,72 @@ unconverted).}
 directional-criterion discussion, condensed into panel~(b) of
 \cref{tab:crossdomain_merged}.}
 \label{tab:ecg_domainc}
+\end{table}
+
+% --- Supplementary Table: the PTB-XL ontology ablation (Note 6) ---
+\begin{table}[htbp]
+\centering
+\input{tables/tab_p2_ablation}
+\caption{\textbf{Withholding a diagnostic family from the source
+vocabulary, on a cohort where the instrument resolves.} Supplementary
+Note~6. Three families, each run with its statement columns zeroed
+(\emph{ablated}: the test) and intact (\emph{full}: a positive control
+whose label is by construction a function of the vocabulary), five
+seeds, $21{,}799$ records from $18{,}869$ patients, the same protocol
+as panel~(b) of \cref{tab:crossdomain_merged}. \textbf{a}, the B3
+column is bold where the vocabulary beats the encoder, which happens in
+five of the six conditions and is the situation LUAD never presents. The
+last two columns are the same decider taken against the encoder alone
+and against the better of the two single channels: the first declares
+additive complementarity twice, the second withdraws both, because the
+fusion arm trails the vocabulary it was supposed to complement. Interval
+half-widths of $0.003$ to $0.006$ put the $\pm0.02$ equivalence margin
+within reach here, which is the regime the design calculation of
+\cref{tab:design_power} predicts above roughly $10{,}000$ patients.
+\textbf{b}, the interpretability check the withheld family makes
+possible. Two of the three positive controls name their own family in
+seven of eight of their strongest pairs; no ablated arm names a
+statement that was removed. The bold zeros are the finding: in no
+positive control does a single pair survive all five seeds, while the
+hardest ablated condition reproduces all eight, so the fitted measure is
+identified where the task is hard and under-determined where the
+vocabulary saturates. Reproduced by
+\texttt{scripts/make\_p2\_ablation\_table.py}.}
+\label{tab:p2_ablation}
+\end{table}
+
+% --- Supplementary Table: the semi-synthetic LUAD benchmark (Note 7) ---
+\begin{table}[htbp]
+\centering
+\input{tables/tab_p1_semisynthetic}
+\caption{\textbf{Does the rule read regime~(ii) on these features, at
+this $n$, when it is there?} Supplementary Note~7. The real tile
+embeddings and pattern probabilities of the $458$-slide, $444$-patient
+cohort are kept and the label is replaced by one generated from a known
+atom configuration; the four conditions are then trained and
+adjudicated exactly as in \cref{tab:luad_contrasts}. \textbf{a}, pooled
+out-of-fold \auroc{} (mean over seeds) and, per seed, the read the rule
+returns against $\max(\mathrm{B2},\mathrm{B3})$; bold marks the read the
+construction calls for. For the three configurations with no
+complementary atom the correct answer at $n=444$ is \emph{no read},
+because the equivalence gate of Methods is out of reach at this size,
+and a (ii) there is a false positive. The original heads read the
+additive configuration on two seeds of five and the synergistic one on
+none; the corrected heads read both on every seed, and B2 and B3,
+which the correction does not touch, reproduce to three decimals. The
+intermediate row records the first correction, whose Choquet head
+started at zero and therefore passed no gradient to the fuzzy measure.
+\textbf{b}, half-width of the per-seed patient bootstrap interval on
+the two regime-(ii) configurations as the cohort is subsampled; the
+last column is the value the $n^{-1/2}$ rescaling of Methods predicts
+from the smallest size. \textbf{c}, the two fusion-versus-encoder
+contrasts of \cref{tab:luad_contrasts} on the real labels under both
+head versions, hierarchical bootstrap over seeds and patients; bold
+marks an interval excluding zero. Under the original heads no fusion
+contrast resolves; under the corrected heads one does, and it is a
+loss. Reproduced by
+\texttt{scripts/make\_p1\_semisynthetic\_table.py}.}
+\label{tab:p1_semisynthetic}
 \end{table}
 
 \FloatBarrier
@@ -527,8 +619,8 @@ $\mathrm{B3}\!=\!0.50$) while their concatenation recovers it
 rather than of a synergistic one, which points towards sub-form~(ii-a).
 At $n\!\sim\!63$ the learned Choquet pair interactions shrink to
 $\lvert I_{jk}\rvert\!\lesssim\!0.005$, so the non-additive read is not
-available, and the fold-to-fold spread (SD up to $0.14$) exceeds every
-contrast the regime rule would read. Both reads are therefore
+available, and the across-seed spread (SD up to $0.21$ on the fusion
+arms) exceeds every contrast the regime rule would read. Both reads are therefore
 directional only; the pilot shows the protocol runs on expert-scored
 VASARI, and nothing more is claimed from it.
 
@@ -631,7 +723,7 @@ higher per-gene \auroc{} does not say whether the residual signal lies
 inside the source ontology or outside it, and that is precisely what
 decides whether the next experiment should be a larger cohort, a richer
 vocabulary or a different modality altogether. Two of our genes make the
-point: \textit{KEAP1} at $0.488$ and \textit{RBM10} at $0.552$ would be
+point: \textit{KEAP1} at $0.488$ and \textit{RBM10} at $0.542$ would be
 ranked in that order on any leaderboard, yet the decomposition shows
 their atom structures are opposite and their remedies are opposite. No
 study in \cref{tab:literature_comparison} reports a regime, an estimation floor or a
@@ -795,13 +887,16 @@ estimator of the synergistic atom, and we use the correspondence
 qualitatively and in one direction only; a quantitative bridge between
 the two would be a separate contribution, which nothing claimed here
 depends on. The KRAS result puts a number on how far apart the two
-objects can sit: the index selects the pathologically expected pair
-while the predictive gain it is supposed to signal does not appear
-where that pair co-activates
-(\cref{tab:kras_coactivation}). Reading $I_{jk}$ as evidence of
+objects can sit, and it does so twice over. The pathologically expected
+pair carries a negative index under both protocols, so the measure does
+not even point where the morphology does; the pair it does point to is
+not the same under the two protocols, so it points nowhere stable
+(\cref{tab:kras_interactions}); and the predictive gain the index is
+supposed to signal does not appear where the expected pair co-activates
+either (\cref{tab:kras_coactivation}). Reading $I_{jk}$ as evidence of
 $\Isyn$ without the conditional contrast is therefore not a
 conservative approximation but a distinct claim, and one that failed
-here.
+here at every step that could be checked.
 
 \paragraph{The per-slide tooling is not evaluated.}
 The released per-slide read-outs and the optional narrative layer
@@ -820,16 +915,252 @@ separable at the positive-set sizes available here---splitting
 floor---so we flag it as an untested confound on regime~(iii) rather than
 adjudicating it.
 
-\paragraph{Subgroups and fairness.}
+\paragraph{Subgroups and fairness.}%
+\phantomsection\label{par:subgroups}
 No performance was estimated within sociodemographic subgroups (sex,
 age, ancestry), and no fairness assessment was undertaken; tissue-source
 site enters only as the clustering unit of the site-preserved protocol.
-Two reasons. First, four of six positive sets already sit at or below
-the estimation floor, so any subgroup split would place every stratum
-below it, and a subgroup \auroc{} at that size reports noise rather than
-disparity. Second, the output of this study is a cohort-level
+Two reasons. First, one positive set (\textit{RBM10}, $n_+\!=\!30$)
+already sits at the $n_+\!=\!32$ estimation floor and three more lie
+below $100$ patients, so any subgroup split would place most strata
+below the floor, and a subgroup \auroc{} at that size reports noise
+rather than disparity. Second, the output of this study is a cohort-level
 translatability verdict rather than an individual-level predictor
 proposed for use; a predictor that reached deployment would require the
 subgroup, calibration and fairness audit that TRIPOD+AI asks
 for,\cite{collins2024tripodai} on a cohort sized for it, and nothing
 reported here substitutes for that audit.
+
+% ----------------------------------------------------------------------
+\subsection*{Supplementary Note 6: the ontology ablation, and what a
+cohort with power shows that LUAD cannot}
+\label{note:ontology_ablation}
+% ----------------------------------------------------------------------
+
+Every null in this paper is open to the same reply: the cohort is small,
+so of course nothing resolves. The reply is answerable only on a cohort
+where the instrument demonstrably works. PTB-XL supplies one. This note
+reports an experiment run there for that purpose; it adds no claim about
+LUAD and none of the LUAD numbers depend on it.
+
+\paragraph{Design.} A diagnostic family $F$---myocardial infarction,
+hypertrophy, conduction disturbance---is removed from the $71$-statement
+source vocabulary, and the superclass ``any statement of $F$ present''
+becomes the target. The encoder still sees $F$ in the raw $12$-lead
+signal; the vocabulary has lost it but keeps the statements of the other
+families. Each family is run twice, once with its columns zeroed
+(\emph{ablated}: the test) and once untouched (\emph{full}: a positive
+control in which the label is by construction a function of the
+vocabulary). Six conditions, five seeds, $21{,}799$ records from
+$18{,}869$ patients, the same four training conditions, fold groups and
+hierarchical bootstrap as the electrocardiogram arm of
+\cref{tab:crossdomain_merged} (\cref{tab:p2_ablation}).
+
+\paragraph{The instrument works at this size, and the design calculation
+predicted it.} Interval half-widths here are $0.003$ to $0.006$, so the
+$\pm0.02$ equivalence margin sits well above them and the gate is
+reachable for the first time in this work. That is not a lucky draw: the
+conditional regime test needs between $9{,}000$ and $13{,}400$ patients
+by \cref{tab:design_power}, and PTB-XL has $18{,}869$. The claim that
+the framework is adjudicable but not at LUAD scale is therefore a
+measured property of the design rather than an inference from its own
+null results.
+
+\paragraph{What the ablation shows: complementarity read against the
+weaker arm is not complementarity.} Under a decider that compares the
+additive fusion arm with the encoder alone, two of the three ablated
+conditions declare additive complementarity with intervals excluding
+zero and all five seeds agreeing. Both declarations dissolve when the
+contrast is taken against the stronger single channel, as the
+adjudication rule of Methods requires: the vocabulary arm leads the
+encoder in five of these six conditions, and in all five the fusion arms
+sit \emph{below} it, by $0.026$ to $0.069$
+(\cref{tab:p2_ablation}a). The one condition where the vocabulary is the
+weaker arm, which is the ordinary situation in LUAD, is also the only one
+where the two readings agree, and it declares nothing. The qualification
+that sends the decider to $\max(\mathrm{B2},\mathrm{B3})$ is inert in
+every LUAD cell reported here; this is the cohort that shows why it
+cannot be dropped.
+
+\paragraph{The same failure as LUAD, with the strong channel
+reversed.} The three \emph{full} arms were built so that the vocabulary
+saturates, and it does, at $\auroc\!=\!0.9999$. The fusion arms still
+land $0.056$ to $0.069$ below it, with five seeds of five. In LUAD the
+strong channel is the encoder and the measurable loss is \textit{EGFR}
+(\fcmil{}${-}$B2 $=-0.062$, interval excluding zero); here the strong
+channel is the vocabulary and the loss is its mirror image. A learned
+fusion head degrading whichever channel carries the signal is therefore
+not an artefact of a scarce cohort.
+
+\paragraph{What the interpretability layer recovers, and where it stops.}
+The withheld family's membership is known, so for once the answer L4
+ought to give is known in advance (\cref{tab:p2_ablation}b). Two of the
+three positive controls recover their own family: seven of the eight
+strongest pairs in the conduction-disturbance arm name a conduction
+statement, and seven of eight in the hypertrophy arm name a hypertrophy
+statement. No ablated arm names a statement that was zeroed, so the
+ablation is clean. What the ablated arms reach for instead is the
+form-level signature of the family they lost---abnormal QRS and Q waves
+for infarction, voltage criteria for hypertrophy---which is the
+mechanistically right substitution and the strongest evidence in this
+work that the layer reads structure rather than correlation.
+
+It stops at reproducibility, and the boundary is sharp. Not one pair in
+any of the three positive controls survives all five seeds with a
+consistent sign, while the infarction ablated arm---the hardest
+condition in the experiment---reproduces all eight of its strongest
+pairs with standard deviations of $0.011$ to $0.055$. Where the
+vocabulary saturates, many fuzzy measures fit the label equally well and
+the one that is learned is not identified. This is why Methods reads an
+interaction sign only where the independent fits agree on it, and it is
+the general form of the failure that \cref{tab:kras_interactions}
+records on KRAS.
+
+% ----------------------------------------------------------------------
+\subsection*{Supplementary Note 7: the semi-synthetic benchmark, and
+how the fusion heads were calibrated and validated before the LUAD arm
+was scored}
+\label{note:semisynthetic}
+% ----------------------------------------------------------------------
+
+Note~6 answers one objection to the LUAD null: that the cohort is too
+small for anything to resolve. A second objection remains. Regime~(ii)
+is occupied by no target in any cohort here, and an instrument that
+never returns a reading cannot be told apart from one that cannot. The
+test is to put complementarity into the LUAD data and ask whether the
+rule reads it, at the same $n$, on the same features, under the same
+adjudication. This note reports that test. It also records something
+the test found: with the vocabulary channel entering the fusion heads
+on its raw scale, neither head read it. The architecture---gated
+attention, the $2$-additive Choquet measure, the parameter count---was
+not changed; the scaling of that input and the initialisation of one
+linear head were, and the heads were re-validated here \emph{before}
+the LUAD arm of \cref{tab:mutation_luad_resultssec,tab:luad_contrasts}
+was scored with them.
+
+\paragraph{Design.} Each of the $458$ slides keeps its real \ctranspath{}
+tile embeddings $\mathbf{e}_i$ and its real pattern probabilities
+$\mathbf{p}_i$. The label is discarded and regenerated from a
+configuration whose atoms are known by construction
+(\cref{tab:p1_semisynthetic}a). Three configurations plant no
+complementary atom and leave the features untouched: \emph{none}, a
+label independent of both channels; \emph{(i)}, a label that is a
+function of the embedding's dominant direction, which the pattern
+vector predicts almost exactly ($R^{2}=0.995$ by ridge on the bag
+means), so that the vocabulary is redundant; and \emph{(iii)}, a label
+drawn from an embedding direction orthogonal to the subspace that
+predicts the pattern vector, so that the vocabulary has no atom. Two
+configurations plant the regime the LUAD cohort does not show. Because
+at bag level the embedding already predicts the mean pattern vector,
+a unique vocabulary atom cannot be written into the label alone; it is
+written into the features, by mixing the tile probabilities of a
+\emph{carrier} subset of patients---$70\%$ of positives and $5\%$ of
+negatives---towards the two patterns with the lowest mean probability
+in the cohort, lepidic and cribriform, in $20\%$ of tiles, with the
+embeddings left intact. \emph{(ii-a)} adds that carrier
+signal to the embedding-side label; \emph{(ii-b)} makes the label a
+function of the conjunction $\min(\text{lepidic},\text{cribriform})$,
+which an additive head cannot express. Prevalence is held near $0.3$
+and the carrier design has an analytic ceiling of $\auroc\!=\!0.825$.
+The four conditions, the nested cross-validation, the per-seed patient
+bootstrap and the adjudication against $\max(\mathrm{B2},\mathrm{B3})$
+are the published code path, five seeds at $n=444$, and the two
+regime-(ii) configurations are additionally subsampled to $n=150$ and
+$300$ on three seeds. A parameter-free diagnostic, the fold-wise rank
+average of the B2 and B3 out-of-fold scores (late fusion, LF), is
+carried alongside as an upper reference for what an additive
+combination could read.
+
+\paragraph{What the first run found: the heads, not the rule.} Under
+the heads as first built, the additive configuration put the
+complementarity plainly in the features---LF $0.869$ against B3
+$0.817$ and B2 $0.757$---yet the concat head read $0.792$, below the
+vocabulary arm alone, and the Choquet head $0.746$, level with the
+encoder. The rule returned (ii-a) on two seeds of five. On the
+synergistic configuration the Choquet head returned $0.499$, chance,
+on a planted conjunction whose carrier ceiling is $0.825$; the rule
+returned (ii-b) on no seed. The cause was located in the heads and not
+in the data. In the concat head the six pattern dimensions entered in
+their raw $[0,1]$ scale next to a $512$-d embedding, so the rare
+patterns, whose range is an order of magnitude narrower, carried
+almost no weight. In the Choquet head the integral was taken over the
+raw bag-mean simplex, whose coordinates are not commensurable---the
+patterns differ in baseline by more than an order of magnitude---so the
+integral's internal sort was owned by the high-baseline patterns, and
+its six outputs then entered a $262$-d projection beside a $256$-d
+normalised embedding whose branch over-fitted and stopped training
+before the pattern branch had weight.
+These are reading failures of the aggregator, and had they stood, the
+empty cell in LUAD could not have been attributed to the data.
+
+\paragraph{The calibration, validated here first.} Two changes, both
+to how the vocabulary channel enters the fusion heads and neither to
+the architecture: the attention module, the fuzzy measure, the
+parameter count, B2, B3 and every other line of the runner are
+unchanged, and the Methods description of the heads is of the
+calibrated form. They are the scaling steps any practitioner applies
+when a six-dimensional input in $[0,1]$ is placed beside a $512$-d
+embedding, and nothing more. In the concat head the pattern dimensions are
+standardised with the mean and standard deviation of the fit tiles of
+the fold. In the Choquet head the integral is taken over cohort-
+calibrated memberships $\mu_k=\mathrm{ECDF}_k(\bar p_k)$ estimated on
+the fit bags of the fold, so that the six criteria share a scale and
+the $2$-additive measure, Shapley values and interaction indices are
+the same objects on commensurable inputs; and the six contributions
+enter the logit through their own linear head added to the
+embedding-branch logit, so that the embedding branch is exactly B2 and
+$\fcmil{}-\mathrm{B2}$ is literally the Choquet term. A first version
+initialised that head at zero, which validated the concat head (the
+additive configuration read on all five seeds) but not the Choquet
+head: with a zero output weight the gradient reaching the fuzzy measure
+is identically zero, so a measure that starts additive can never grow
+the interaction that reads $\min(a,b)$. The head is therefore
+initialised at one with its bias set to centre the pattern logit, and
+measure and head train at ten times the base learning rate. Under the
+corrected heads the rule reads (ii-a) on five seeds of five and (ii-b)
+on five of five (\cref{tab:p1_semisynthetic}a): on the additive
+configuration \piabmil{} reaches $0.864$, above B3 and at the level of
+the LF reference; on the synergistic one \fcmil{} reaches $0.655$ with
+B2 and \piabmil{} at chance, which is the signature the regime
+predicts, and on the additive configuration \fcmil{} rises to $0.822$
+without inventing a synergy. B2 and B3 reproduce the first run to
+three decimals, as they must, since the correction does not touch them.
+
+\paragraph{The LUAD null, re-scored with heads that read.} Only then
+were the two fusion columns of the LUAD arm retrained, with the
+corrected runner and the identical outer and inner folds and seeds, so
+that the published B2 and B3 arms are reused rather than recomputed.
+\Cref{tab:p1_semisynthetic}c sets the two fusion-versus-encoder
+contrasts side by side under both head versions. No reading changes.
+Under the original heads no fusion contrast excluded zero; under the
+corrected heads exactly one does, $\fcmil{}-\mathrm{B2}$ on
+\textit{EGFR} patient-preserved at $-0.062$, and it is a loss. The
+absence of regime~(ii) in LUAD is therefore established with heads that
+demonstrably read both of its sub-forms on these same features at this
+same $n$; it is a property of the data, not of the reader.
+
+\paragraph{The half-widths rescale as the design calculation says.}
+Subsampling the two regime-(ii) configurations gives mean contrast
+half-widths of $0.085$, $0.066$ and $0.051$ at $n=150$, $300$ and
+$444$; the $n^{-1/2}$ rescaling that \cref{eq:design_n,eq:equivalence_n}
+assume predicts $0.060$ and $0.049$ from the smallest size
+(\cref{tab:p1_semisynthetic}b). The design calculation of
+\cref{tab:design_power} is thus confirmed on the real feature
+covariance rather than on a normal approximation.
+
+\paragraph{What this benchmark does and does not license.} It licenses
+the statement that the rule, with the heads reported in this paper,
+detects additive and synergistic complementarity at $n=444$ on the LUAD
+features when the planted effect is of the size used here (carrier
+ceiling $0.825$; a fusion gain over the encoder of $0.11$ in the
+additive and $0.14$ in the synergistic configuration). It does not give
+the smallest detectable effect, which a sweep of the injection strength
+would, and the three null configurations were run under the original
+heads only. On those, with a single seed's patient bootstrap, the rule
+returned a false (ii) in three of fifteen seed-level units, near the
+nominal rate but a reminder that a one-seed interval omits training
+variance; this is one reason every contrast in the main text is
+adjudicated by a hierarchical bootstrap over seeds and patients rather
+than by the per-seed interval used here. The runner hashes of both head
+versions are released with the data
+(\texttt{data/p1\_runner\_sha256.txt}).

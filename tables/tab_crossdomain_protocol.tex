@@ -51,7 +51,7 @@ Regime (i) saturation
   & TP53, EGFR
   & IDH ($\auroc\!\approx\!0.88$\cite{chang2018radiogenomics};
     v1 pilot $0.90$)
-  & \textbf{Sex} ($0.90$) and \textbf{age}$\,\geq\!65$ ($0.84$), both
+  & \textbf{Sex} ($0.89$) and \textbf{age}$\,\geq\!65$ ($0.83$), both
     measured (\cref{tab:ecg_domainc}); NT-proBNP
     ($\auroc\!\approx\!0.78$) as reported by\cite{xiao2025anyecglab},
     not run here \\
@@ -66,7 +66,7 @@ Regime (ii) complementarity
 Regime (iii) out-of-ontology
   & STK11, KEAP1 (RBM10: estimation floor)
   & \textbf{MGMT} (full BraTS cohort $n\!=\!577$: every condition at chance,
-    $\auroc\!\approx\!0.53$--$0.56$, Inconclusive; matches the published
+    $\auroc\!\approx\!0.52$--$0.55$, Inconclusive; matches the published
     $0.50$--$0.56$)\cite{kim2022mgmtvalidation,robinet2023mgmt,saeed2023mgmt}
   & Not populated by the two measured targets; troponin~I
     ($\auroc<0.55$) and $16$ of $108$ targets as reported
@@ -81,12 +81,12 @@ Falsification test
     larger cohort
   & Non-additive aggregator wins only where a statement pair interacts:
     on sex and age no pair does
-    ($\lvert\mathrm{FC}\!-\!\mathrm{PI}\rvert\!\leq\!0.002$) and both
+    ($\lvert\mathrm{FC}\!-\!\mathrm{PI}\rvert\!\leq\!0.003$) and both
     stay in regime~(i) \\
 Access
   & GDC, public
   & TCIA/IDC $+$ BraTS 2021, public
-  & PhysioNet, open (PTB-XL, PTB-XL+, MIMIC-IV-ECG) \\
+  & PhysioNet, open (PTB-XL, PTB-XL+) \\
 \bottomrule
 \end{tabularx}
 \begin{flushleft}\footnotesize

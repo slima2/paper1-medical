@@ -1,0 +1,41 @@
+{
+  "config": "S",
+  "mechanism": "injection",
+  "atoms_by_construction": {
+    "R": 0,
+    "U_P": 0,
+    "U_E": 0,
+    "S": 1
+  },
+  "expected_regime": "(ii-b) pattern-pair synergy: B2 ~ B3 ~ PI ~ chance, FC > PI, FC-PI concentrated in the high co-activation stratum",
+  "n_patients": 444,
+  "n_slides": 458,
+  "beta": 1.5,
+  "intercept": NaN,
+  "inject_shift": 0.6,
+  "witness_rate": 0.2,
+  "inject_patterns": [
+    "lepidic",
+    "cribriform"
+  ],
+  "penetrance": 0.7,
+  "false_carrier": 0.05,
+  "carrier_auroc_design": 0.825,
+  "prevalence_target": 0.3,
+  "prevalence": 0.26126126126126126,
+  "seed": 0,
+  "data_dir": "/home/rapids/notebooks/slima/data",
+  "slide_list": "/home/rapids/notebooks/slima/paper1_nature/luad_controls/luad_cohort_slides.txt",
+  "require_label": "TP53",
+  "latent_diagnostics": {
+    "ridge_alpha_P_to_H": 21.54434690031882,
+    "r2_P_to_H": 0.45559576259938295,
+    "ridge_alpha_H_to_P": 21.54434690031882,
+    "r2_H_to_P": 0.9954739026264396,
+    "e_principal_axis": 0,
+    "e_variance_share": 0.2955690809825761,
+    "corr_e_r": 0.011599416037434111,
+    "corr_e_g": 0.3212684879903708
+  },
+  "gene_column": "SEMI"
+}

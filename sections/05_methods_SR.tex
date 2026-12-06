@@ -173,18 +173,32 @@ original design.
 \paragraph{PI-ABMIL.}
 Gated attention\cite{ilse2018attention} computes
 $\alpha_i = \softmax(\mathbf{v}^\top \tanh(\mathbf{W}_a
-[\mathbf{e}_i;\mathbf{p}_i]) \odot \sigmoid(\mathbf{W}_b
-[\mathbf{e}_i;\mathbf{p}_i]))$, and the slide representation is
-$\mathbf{z} = \sum_i \alpha_i [\mathbf{e}_i;\mathbf{p}_i]$
-followed by a linear gene head.
-Hidden dim $128$, two-layer attention; $\approx 199{,}553$
+[\mathbf{e}_i;\tilde{\mathbf{p}}_i]) \odot \sigmoid(\mathbf{W}_b
+[\mathbf{e}_i;\tilde{\mathbf{p}}_i]))$, and the slide representation is
+$\mathbf{z} = \sum_i \alpha_i [\mathbf{e}_i;\tilde{\mathbf{p}}_i]$
+followed by a linear gene head, where $\tilde{\mathbf{p}}_i$ is the
+pattern vector standardised dimension-wise with the mean and standard
+deviation of the fit tiles of the fold (never the early-stopping or
+test tiles). Without that step the six pattern dimensions enter in
+their raw $[0,1]$ scale beside a $512$-d embedding and the head does
+not read them; the semi-synthetic benchmark of Supplementary Note~7
+found this and the rescaling, which leaves the architecture untouched,
+was validated there before the LUAD arm
+was scored. Hidden dim $128$, two-layer attention; $\approx 199{,}553$
 parameters total.
 
 \paragraph{FC-MIL (2-additive fuzzy Choquet).}
-The slide-level pattern vector $\mathbf{P}\in\Delta^5$ is
-aggregated by a differentiable
-$2$-additive Choquet
-integral~\cite{grabisch1996application}.
+The slide-level pattern vector $\mathbf{P}\in\Delta^5$ is first mapped
+to cohort-calibrated memberships
+$\mu_k=\mathrm{ECDF}_k(P_k)$, the empirical distribution function of
+pattern $k$'s bag mean estimated on the fit bags of the fold, and the
+membership vector $\boldsymbol{\mu}\in[0,1]^6$ is aggregated by a
+differentiable $2$-additive Choquet
+integral~\cite{grabisch1996application}. The calibration is what makes
+the six criteria commensurable: the raw bag means differ in baseline by
+more than an order of magnitude across patterns, and a Choquet integral
+over them is sorted by baseline rather than by evidence
+(Supplementary Note~7).
 A general fuzzy measure over $n\!=\!6$ patterns would require
 $2^{n}\!-\!2\!=\!62$ parameters; the 2-additive approximation
 reduces this to $6 + \binom{6}{2}\!=\!21$ parameters, fully
@@ -208,20 +222,30 @@ $\mathcal{R}_\text{mono} =
 \sum_{A\subseteq B}\max(0,\,g(A)\!-\!g(B))$
 sampled by Monte Carlo at every batch.
 
-For a slide-level fuzzy pattern probability vector
-$\mathbf{P}\in\Delta^{5}$ sorted in ascending order
-$P_{(1)}\!\leq\!P_{(2)}\!\leq\!\cdots\!\leq\!P_{(6)}$, the discrete
+For the membership vector sorted in ascending order
+$\mu_{(1)}\!\leq\!\mu_{(2)}\!\leq\!\cdots\!\leq\!\mu_{(6)}$, the discrete
 Choquet integral is
 \begin{equation}
-C_g(\mathbf{P}) \;=\; \sum_{k=1}^{6}
-\bigl[P_{(k)}-P_{(k-1)}\bigr]\, g\!\left(A_{(k)}\right),
+C_g(\boldsymbol{\mu}) \;=\; \sum_{k=1}^{6}
+\bigl[\mu_{(k)}-\mu_{(k-1)}\bigr]\, g\!\left(A_{(k)}\right),
 \quad A_{(k)} \!=\! \{(k),\ldots,(6)\},
 \label{eq:choquet_integral}
 \end{equation}
-with $P_{(0)}\!:=\!0$.
-The output $\mathbf{c}_s\in\mathbb{R}^{6}$ is concatenated with the
-gated-attention embedding $\mathbf{z}_\mathrm{attn}\in\mathbb{R}^{256}$
-and projected to the per-gene prediction.
+with $\mu_{(0)}\!:=\!0$.
+The six per-pattern contributions $\mathbf{c}_s\in\mathbb{R}^{6}$ enter
+the gene logit through their own linear head, added to the logit of a
+gated-attention branch on the embeddings that is architecturally
+identical to B2: $\ell = \ell_{\mathrm{B2}}(\mathbf{z}_\mathrm{attn}) +
+\mathbf{w}^\top\mathbf{c}_s + b$. The head is initialised at
+$\mathbf{w}=\mathbf{1}$ with $b$ set to centre the pattern logit, and
+the fuzzy measure and the head train at ten times the base learning
+rate. Two consequences follow. $\fcmil{}-\mathrm{B2}$ is literally the
+contribution of the Choquet term, since the embedding branch is B2. And
+the head must not start at zero: with $\mathbf{w}=\mathbf{0}$ the
+gradient reaching the fuzzy measure is identically zero, so a measure
+initialised additive can never grow the interaction that reads a
+conjunction (Supplementary Note~7, where the zero-initialised form is
+recorded and the one used here was validated).
 \fcmil{} is the architectural primitive that exposes
 pattern--pattern interactions as the $15$ scalars $I_{jk}$ for
 direct clinical inspection at inference time.
@@ -332,6 +356,40 @@ $I(\mathbf{P},\mathbf{E};Y)$ is bounded by \cref{eq:modality_ceiling}
 rather than by $I(\mathbf{E};Y)$, and the gap between the two is the
 room in which regime~(ii) lives.
 
+\paragraph{Why the encoder level does not decide a read.}
+A reader of computational pathology will ask why the encoder is
+\ctranspath{} rather than a more recent foundation model, and why a
+cohort of $444$ patients, the standard public LUAD cohort, is called
+scarce. The two questions have one answer. Every regime read in this
+paper is a statement about a \emph{contrast} between conditions that
+share the encoder---$\mathrm{PI}-\max(\mathrm{B2},\mathrm{B3})$,
+$\mathrm{FC}-\mathrm{PI}$, $\mathrm{B3}-\mathrm{B2}$---and what decides
+it is whether the interval around that contrast excludes zero or sits
+inside $\pm0.02$. That interval's half-width is set by the number of
+patients and positives through
+\cref{eq:design_n,eq:equivalence_n}; at $n\!=\!444$ the mean
+half-width of a gene's three deciding contrasts runs from $0.04$
+(\textit{TP53}) to $0.10$ (\textit{RBM10}; \cref{tab:luad_contrasts}),
+and it does not depend on the level from which the contrast is taken. A stronger encoder raises the
+level of B2 and, through the Conclusive threshold of
+\cref{eq:conclusive_verdict}, could change which genes are declared
+Conclusive; it cannot narrow a contrast interval, because the
+between-seed and between-patient variance that sets the width is a
+property of the cohort, not of the representation. The encoder is
+therefore held fixed, and it is \ctranspath{} because the two channels
+must be deterministic functions of the same slide for
+\cref{eq:modality_ceiling} to hold and \ctranspath{} is the encoder the
+pattern classifier and the released tooling were built on. \emph{Scarce}
+is, correspondingly, a statement about resolution rather than about the
+field: $444$ patients is one to two orders of magnitude below the
+$9{,}000$--$13{,}400$ that \cref{tab:design_power} gives for resolving
+a mid-range aggregator gain, and every public histology-to-genotype
+cohort is of that order. Re-running the four conditions under a
+stronger encoder is a declared next step: it would move
+\cref{tab:mutation_luad_resultssec}, and could move a gene across the
+Conclusive threshold, without changing how any contrast in
+\cref{tab:luad_contrasts} is adjudicated.
+
 \paragraph{Correspondence with the Choquet interaction index.}
 For a $2$-additive fuzzy measure, \cref{eq:fuzzy_measure} assigns
 the pair $\{j,k\}$ a value that exceeds the sum of its singletons
@@ -411,15 +469,31 @@ atom or from the magnitude of any \auroc{}.
 
 \emph{The noise-aware rule.} Each regime is a claim about one deciding
 contrast, so it is that contrast whose uncertainty has to carry the
-claim. We resample patients with replacement from the pooled out-of-fold
-predictions, recompute every condition's \auroc{} on each draw, and take
-the $2.5$th and $97.5$th percentiles of the contrast as its interval.
-Resampling rather than retraining is what makes the replicate count
-affordable; it quantifies sampling noise in the contrast, which is the
-quantity the regime read depends on, and not training-time variance.
+claim. We resample hierarchically from the pooled out-of-fold
+predictions---seeds with replacement, then patients with replacement
+within each drawn seed, clustered by site under the site-preserved
+protocol---recompute every condition's \auroc{} on each draw, and take
+the $2.5$th and $97.5$th percentiles of the contrast as its interval
+($2{,}000$ draws). Resampling rather than retraining is what makes the
+replicate count affordable; the seed level carries the training-time
+variance between the five retrainings and the patient level the
+sampling noise, and the contrast's interval carries both, which is the
+quantity the regime read depends on.
 Complementarity is then asserted only if its deciding contrast excludes
-zero---$\mathrm{PI}-\mathrm{B2}$ for the additive sub-form,
-$\mathrm{FC}-\mathrm{PI}$ for the non-additive one. Regimes~(i)
+zero---$\piabmil{}-\max(\mathrm{B2},\mathrm{B3})$ for the additive
+sub-form, $\mathrm{FC}-\piabmil{}$ for the non-additive one. Referring
+the additive decider to the stronger single channel, which is what the
+level-based assignment below already does, is not a formality: where the
+vocabulary is the stronger arm a fusion head can clear B2 while trailing
+B3, and a decider that never looks at B3 reads that as complementarity
+when the honest read is that fusion loses to the better channel. The
+distinction is inert in everything reported here---B2 leads B3 in
+fourteen of the fifteen cells, and in the exception
+(\textit{KEAP1} site-preserved, $\mathrm{B3}-\mathrm{B2}=+0.006$ with an
+interval spanning zero) both fusion arms trail both channels---so no
+interval or verdict in this paper turns on it. We state it because the
+rule is meant to transfer, and a cohort whose vocabulary outperforms its
+encoder is the case in which the unqualified form misfires. Regimes~(i)
 and~(iii) make the opposite claim, that \emph{no} contrast is meaningful,
 so neither is a residual category: both require the two fusion-versus-encoder
 intervals, $\mathrm{PI}-\mathrm{B2}$ and $\mathrm{FC}-\mathrm{B2}$, to fall
@@ -434,19 +508,27 @@ in \cref{tab:literature_power_audit} average $0.0216$, so $\pm0.02$ is the
 effect size this literature typically claims for an aggregator change;
 declaring equivalence at that margin is declaring that a fusion arm does not
 deliver what the field says such a change delivers. Sweeping
-$\delta\!\in\!\{0.01,0.02,0.03\}$ leaves every LUAD regime read unchanged; at
-$\delta\!=\!0.05$ two of the twelve cells would become equivalent, but that
-margin exceeds the largest gain in the entire audited literature ($0.046$), so
-it would certify as equivalent a difference larger than any this field has
-claimed (\cref{tab:threshold_sensitivity}). What binds at this cohort size is
+$\delta\!\in\!\{0.01,0.02\}$ leaves every LUAD regime read unchanged; one of
+the twelve cells would become equivalent at $\delta\!=\!0.03$ and a second at
+$\delta\!=\!0.05$, both the same gene, but those margins sit above the median
+and the largest aggregator gain in the audited literature respectively, so
+either would certify as equivalent a difference this field reports as real
+(\cref{tab:threshold_sensitivity}). What binds at this cohort size is
 interval width rather than the margin: the median cell would need roughly
-$14{,}000$ patients before equivalence could be certified at $\pm0.02$, which
+$10{,}000$ patients before equivalence could be certified at $\pm0.02$, which
 is the same order as the conditional regime test
 (\cref{tab:design_power}). The framework is therefore adjudicable, but not at
 this $n$, and we state that as a design property rather than leaving it for
 the reader to infer from null results. A comparison meeting neither
 condition returns no regime, which is what every LUAD target and the
-CPTAC transfer do (\cref{tab:luad_contrasts}). One read is taken from
+CPTAC transfer do (\cref{tab:luad_contrasts}). That the rule does
+return a regime when one is present at this $n$ and on these
+features---(ii-a) and (ii-b) on five seeds of five each when planted
+into the real LUAD embeddings and pattern probabilities---is shown in
+Supplementary Note~7 (\cref{tab:p1_semisynthetic}), which also
+records that the input scaling of the fusion heads was calibrated and
+validated there, with the architecture unchanged, before the LUAD arm
+was scored with them. One read is taken from
 levels rather than contrasts: when every condition, the encoder alone
 included, has an interval whose upper bound lies below the Conclusive
 threshold, no reader of the modality in the design reaches the target,
@@ -456,10 +538,26 @@ equivalence does not gate (glioma MGMT, \cref{tab:crossdomain_merged}).
 This is the rule referred
 to as noise-aware throughout, and it is what stops a difference smaller
 than the fold-to-fold spread from being promoted to a structural claim.
-The learned interaction indices $I_{jk}$ are exempt: they are parameters
-of the fitted measure rather than differences between \auroc{}s, so their
-sign is read directly, against a floor set by the smallest $|I_{jk}|$
-the $L_1$ prior leaves non-zero.
+The learned interaction indices $I_{jk}$ are not gated by it, because they
+are parameters of the fitted measure rather than differences between
+\auroc{}s: resampling patients says nothing about them. That exempts them
+from this particular test and not from evidence. A sign is read only where
+the independent fits agree on it, against a floor set by the smallest
+$|I_{jk}|$ the $L_1$ prior leaves non-zero, and no regime claim in this
+work rests on an index alone: the pair an index names must also be the
+same pair across protocols and must still earn the conditional contrast
+of (ii-b). Both requirements bind. Across the $180$ gene,
+protocol and pair combinations of the LUAD run the five seeds agree on
+the sign in $162$ ($90\%$), so the indices are reproducible at this
+cohort size; but on KRAS the pair the criterion selects is not the same
+under the two protocols, which is why that read is reported as failing
+on its premise (\cref{tab:kras_interactions}). Reproducibility is also
+conditional on the task being hard. The ontology ablation of
+Supplementary Note~6 fits the same measure at $n\!=\!18{,}869$ and finds
+that where the vocabulary channel saturates no pair reproduces across
+seeds at all, while the hardest condition there reproduces every one of
+them: the measure is under-determined exactly where it fits best, so an
+index earns least trust where the model is most accurate.
 
 \emph{Sample-size calculation.} Every cohort size quoted in this paper
 comes from one of two closed forms, both anchored on the hierarchical
@@ -500,9 +598,9 @@ n_{\mathrm{eq}} \;=\; n_0\left(\frac{h_{n_0}}{\delta-|\hat d|}\right)^{2},
 \label{eq:equivalence_n}
 \end{equation}
 evaluated on the binding of the two gating contrasts. For \textit{TP53}
-patient-preserved the binding contrast is $\mathrm{FC}-\mathrm{B2}$,
-$-0.015$ $[-0.042,+0.010]$, so $h_{444}\!=\!0.026$ and
-$n_{\mathrm{eq}}\!=\!444\,(0.026/0.005)^2\approx12{,}600$; where
+patient-preserved the binding contrast is $\mathrm{PI}-\mathrm{B2}$,
+$-0.004$ $[-0.044,+0.030]$, so $h_{444}\!=\!0.037$ and
+$n_{\mathrm{eq}}\!=\!444\,(0.037/0.016)^2\approx2{,}400$; where
 $|\hat d|\ge\delta$ no cohort certifies equivalence and the cell is marked
 \emph{never}.
 
@@ -556,11 +654,14 @@ head losing what a non-additive head keeps is the signature a
 synergistic atom predicts, so gating (ii) on \piabmil{} alone would
 exclude exactly the case the sub-form exists to name; the criterion is
 stated this way for that reason and not because any gene here exhibits
-it. KRAS, the one gene whose learned index names a pair
-($I(\text{lepidic}\!\times\!\text{solid})\!=\!+0.032$), fails the
-criterion on both counts: the conditional contrast is unresolved
+it. KRAS, the gene the sub-form was tested on, fails the criterion
+before either contrast is read: the pair the rule selects is not the
+same under the two protocols, and the pair the pathology predicts
+carries a negative index under both
+(\cref{tab:kras_interactions}). It then fails on both counts as well:
+the conditional contrast is unresolved
 (\cref{tab:kras_coactivation}), and the unconditional ordering is
-$\mathrm{FC}\!=\!0.506$ below $\mathrm{PI}\!=\!0.516$, both within a
+$\mathrm{FC}\!=\!0.505$ below $\mathrm{PI}\!=\!0.511$, both within a
 fold's spread of $\mathrm{B2}\!=\!0.517$. The regime axis remains
 orthogonal to the Conclusive/Inconclusive verdict
 (\cref{eq:conclusive_verdict}), which is the sole magnitude test.
@@ -649,7 +750,7 @@ both computed from the same H\&E slide, so every case carries both. The
 sampling-noise bound behind the directional policy is concrete: any
 numerical atom would have to be built from the outputs of the two
 single-channel models (B2, encoder only; B3, pattern only), whose
-per-fold \auroc{} varies by $\pm 0.031$ to $\pm 0.081$ across folds
+pooled \auroc{} varies by $\pm 0.017$ to $\pm 0.060$ across seeds
 (\cref{tab:mutation_luad_resultssec}), and the differences to be
 separated are no larger than that.
 
@@ -792,11 +893,12 @@ The cohort-level Conclusive/Inconclusive flag
 (\cref{tab:viz_folds_methods}) is defined as
 \begin{equation}
 \mathrm{Conclusive}(\mathrm{gene}) \iff
-\frac{1}{5}\sum_{f=1}^{5}\auroc_{f}^{(\mathrm{gene})} \;\geq\; 0.70,
+\frac{1}{5}\sum_{s=1}^{5}\auroc_{s}^{(\mathrm{gene})} \;\geq\; 0.70,
 \label{eq:conclusive_verdict}
 \end{equation}
-where $\auroc_f^{(\mathrm{gene})}$ is the held-out AUROC of fold $f$
-under the best MIL aggregator for that gene.
+where $\auroc_s^{(\mathrm{gene})}$ is the pooled out-of-fold AUROC of
+seed $s$ under the best MIL aggregator for that gene, the quantity whose
+across-seed mean and spread \cref{tab:mutation_luad_resultssec} reports.
 The cut is the conventional lower bound of \emph{acceptable discrimination}
 for a fitted model,\cite{hosmer2000applied} and we treat it as a convention
 rather than a derived quantity. It is therefore reported together with its

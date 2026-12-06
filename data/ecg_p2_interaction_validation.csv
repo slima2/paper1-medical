@@ -1,0 +1,7 @@
+family,variant,pairs_scored,pairs_naming_own_family,pairs_naming_form,stable_pairs,stable_pairs_naming_own_family,statement_slots,slots_in_own_family,own_slot_fraction,composition,examples_naming_own,examples_naming_form
+CD,ablated,8,0,4,2,0,16,0,0.0,"{""HYP"": 1, ""MI"": 3, ""NORM"": 1, ""STTC"": 1, ""form"": 4, ""rhythm"": 6}",,ABQRS x IMI; ABQRS x ASMI; SR x VCLVH; ABQRS x AFIB
+CD,full,8,7,1,0,0,16,7,0.4375,"{""CD"": 7, ""NORM"": 3, ""form"": 1, ""rhythm"": 5}",IVCD x SR; LAFB x SR; IRBBB x SR; 1AVB x SR,ABQRS x IVCD
+HYP,ablated,8,0,2,0,0,16,0,0.0,"{""NORM"": 5, ""STTC"": 2, ""form"": 2, ""rhythm"": 7}",,SR x VCLVH; NORM x VCLVH
+HYP,full,8,7,2,0,0,16,7,0.4375,"{""CD"": 3, ""HYP"": 7, ""NORM"": 1, ""form"": 2, ""rhythm"": 3}",LAFB x LAO/LAE; LVH x PVC; LAO/LAE x PVC; LAFB x LVH,LVH x PVC; LAO/LAE x PVC
+MI,ablated,8,0,3,8,0,16,0,0.0,"{""NORM"": 4, ""STTC"": 2, ""form"": 3, ""rhythm"": 7}",,ABQRS x SR; QWAVE x SR; ABQRS x NORM
+MI,full,8,3,3,0,0,16,3,0.1875,"{""MI"": 3, ""NORM"": 3, ""STTC"": 1, ""form"": 3, ""rhythm"": 6}",IMI x SR; ASMI x SR; ABQRS x IMI,ABQRS x NORM; ABQRS x IMI; ABQRS x SR

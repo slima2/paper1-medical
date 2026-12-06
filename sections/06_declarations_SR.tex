@@ -38,22 +38,20 @@ encoder-ceiling test are from the RSNA-MICCAI Brain Tumor Radiogenomic
 Classification challenge
 (\url{https://www.kaggle.com/competitions/rsna-miccai-brain-tumor-radiogenomic-classification}).
 \emph{Domain~C (ECG).}
-PTB-XL v1.0.3 (\url{https://physionet.org/content/ptb-xl/1.0.3/}),
+PTB-XL v1.0.3 (\url{https://physionet.org/content/ptb-xl/1.0.3/}) and
 PTB-XL$+$ v1.0.1
-(\url{https://physionet.org/content/ptb-xl-plus/1.0.1/}) and
-MIMIC-IV-ECG v1.0
-(\url{https://physionet.org/content/mimic-iv-ecg/1.0/}) are
-open-access on PhysioNet; EchoNext
-(\url{https://physionet.org/content/echonext/}) and Symile-MIMIC
-require a signed data use agreement.
+(\url{https://physionet.org/content/ptb-xl-plus/1.0.1/}) are
+open-access on PhysioNet.
 The download and preparation scripts for both domains are released
 with the manuscript source (see Code availability).
 The per-contrast bootstrap output behind \cref{tab:luad_contrasts} and
-the B3$-$B2 rows of \cref{tab:mutation_luad_resultssec}, and the
+the B3$-$B2 rows of \cref{tab:mutation_luad_resultssec}; the
 seed-and-patient bootstrap output behind panels~(a) and~(b) of
-\cref{tab:crossdomain_merged} and behind \cref{tab:crossdomain_contrasts},
-are released as CSV files with the
-manuscript source.
+\cref{tab:crossdomain_merged} and behind \cref{tab:crossdomain_contrasts};
+and the per-seed read-outs behind the ontology ablation
+(\cref{tab:p2_ablation}) and the semi-synthetic benchmark
+(\cref{tab:p1_semisynthetic}), with the runner hashes of both fusion-head
+versions, are released as CSV files with the manuscript source.
 
 \section*{Code availability}
 The complete \lchai{} v2 source code (frontend webapp, FastAPI

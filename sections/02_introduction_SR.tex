@@ -8,24 +8,24 @@
 
 \section*{Introduction}
 
-Medical machine learning asks one modality to report on a
-target it does not directly measure: histology onto
-genotype,\cite{coudray2018classification,kather2020pancancer} MRI onto
-molecular markers,\cite{chang2018radiogenomics} the electrocardiogram onto
-physiological state.\cite{attia2019ecg} Performance on these tasks is
-reported almost universally as one cohort-average \auroc{} per target.
-That number conflates failures that demand opposite responses. A
-target may resist prediction because the information lies \emph{outside}
-the source vocabulary, because it is \emph{unestimable} at the available
-positive-set size, or because it is confined to a \emph{subpopulation}
-and diluted in a cohort average. The first calls for
-a new source channel, the second for more data of the same kind, the third
-for a change in the unit of deployment. A cohort mean renders the three
-indistinguishable, and the cost is on the record: a decade of near-chance
-results for MGMT-promoter methylation from preoperative MRI has
-accumulated as a community-wide defeat rather than a finding, for want
-of a framework in which \emph{not reachable from this modality} is
-reportable.\cite{kim2022mgmtvalidation,robinet2023mgmt,saeed2023mgmt}
+Medical machine learning asks one modality to report on a target it
+does not directly measure: histology on
+genotype,\cite{coudray2018classification,kather2020pancancer} MRI on
+molecular markers,\cite{chang2018radiogenomics} the electrocardiogram on
+physiological state.\cite{attia2019ecg} The result is reported as a
+single cohort-average \auroc{} per target. That number
+hides three different reasons a target can resist prediction. The
+information may lie \emph{outside} the vocabulary of the source
+modality; it may be present but \emph{unestimable} at the available
+number of positives; or it may be confined to a \emph{subpopulation} and
+diluted in the cohort average. Each calls for a different response---a
+new source channel, more data of the same kind, a change in the unit of
+deployment---and a cohort mean cannot tell them apart. The cost is on
+record: a decade of near-chance results for
+MGMT-promoter methylation from preoperative MRI has accumulated as a
+community-wide defeat rather than as a finding, because there is no
+reporting convention in which \emph{not reachable from this modality} is
+a result.\cite{kim2022mgmtvalidation,robinet2023mgmt,saeed2023mgmt}
 
 We propose reporting per-target \emph{translatability} instead, grounded
 in an exhaustive information partition rather than a metaphor. The
@@ -48,9 +48,9 @@ new source channel will move the target.
 
 Two commitments make this more than a relabelling. First, we do not
 estimate the atoms numerically. Direct estimation is intractable on a
-$512$-dimensional source at these cohort sizes, and where attempted
-across cancer cohorts it agreed with downstream performance in
-one modality pair of seven.\cite{zhang2025evaluatingpid} We read each
+$512$-dimensional source at these cohort sizes and, where attempted,
+agreed with downstream performance in one modality pair of
+seven.\cite{zhang2025evaluatingpid} We read each
 regime from the \emph{sign} of contrasts between trained single- and
 dual-channel models, and from the sign of a learned Choquet interaction
 index; a sign that survives a hierarchical bootstrap over seeds and
@@ -70,44 +70,47 @@ noise-aware directional rule that assigns a regime only when the deciding
 contrast survives a hierarchical bootstrap and requires an explicit
 equivalence test, rather than a non-significant difference, before any
 ``no gain'' reading is issued. Every contrast on every target is
-reported with its interval (\cref{tab:luad_contrasts}), so a reader can
-see which signs survive resampling and which do not.
+reported with its interval (\cref{tab:luad_contrasts}).
 \emph{(2)}~A falsifiable model-side signature of synergy: the non-additive
 aggregator must gain on exactly the targets whose named pattern pair
 co-activates, and the one target where this could be tested returned a
 warranted null. \emph{(3)}~Portability of the procedure, not of any
 model: with only the vocabulary and the encoder exchanged, the identical
 protocol and threshold run on glioma MRI, on the electrocardiogram and
-across lung adenocarcinoma cohorts, and the released code and live
-deployment let any group run it on a new source--target pair. What the
-instrument does \emph{not} establish is also stated: no per-target regime
-assignment is reproduced across cohorts here, and the per-slide
-explanation tooling released with the code is not evaluated.
+across lung adenocarcinoma cohorts, and the released code lets any
+group run it on a new source--target pair. What it does \emph{not}
+establish is also stated: no regime assignment is reproduced across
+cohorts, and the released per-slide explanation tooling is not
+evaluated.
 
-Two features of the evidence are structural and are stated at the
-outset because they shape every claim. First, the cohorts are the public
-ones---$444$ genotyped lung adenocarcinoma patients with $30$ to $220$
-positives per gene, $106$ genotyped patients in the external cohort,
-$577$ glioma cases---and at these sizes no aggregator gain of the
-magnitude this literature reports ($0.008$--$0.046$ \auroc{}) is
-resolvable (\cref{tab:design_power}). Scarcity of this kind is the
-normal condition of public histology-to-genotype work, not a defect of
-one study, and the instrument is built for it: where a cohort cannot
-adjudicate, its output is the sample size that could, in place of an
-assignment the data do not license. Where instead the limit is the
-modality rather than the cohort---every condition, the encoder alone
-included, at chance---it says so without asking for more patients,
-because more data narrows the interval around a contrast but does not
-raise the level of a target. Second, the three regimes are a
+Two features of the evidence shape every claim.
+First, the cohorts are the public ones---$444$ genotyped lung
+adenocarcinoma patients with $30$ to $220$ positives per gene, $106$ in
+the external cohort, $577$ glioma cases---and at these sizes no
+aggregator gain of the magnitude this literature reports
+($0.008$--$0.046$ \auroc{}) is resolvable (\cref{tab:design_power}).
+\emph{Scarce} is therefore a statement about resolution, not about the
+cohort everyone uses: $444$ patients is the standard public LUAD cohort,
+and resolving a mid-range gain would take $9{,}000$--$13{,}400$. For
+the same reason the encoder is held fixed rather than replaced by a
+newer foundation model: every LUAD read is decided by the \emph{width}
+of a contrast interval, which shrinks with cohort size, not by the
+\emph{level} of the encoder baseline, which a stronger encoder would
+raise without narrowing anything (Methods). Where a cohort cannot
+adjudicate, the instrument returns the sample size that could; where
+every condition, the encoder alone included, sits at chance, it says so
+without asking for more patients, because more data narrows an interval
+but does not raise a level.
+Second, the three regimes are a
 partition of the ways two sources can share information, not a
 catalogue of observed cases. Regime~(i) is adjudicated by the
 equivalence rule in the electrocardiogram, the one cohort here large
 enough to certify it; the modality-ceiling form of regime~(iii) is read
 in glioma MGMT from every condition sitting at chance, with the verdict
 resolved at full power; regime~(ii), complementarity, is occupied by
-no target in any cohort here. That cell is a prediction with a stated
-observation that would fill it (Methods), and an instrument that
-declines to fill it on $444$ patients is behaving as specified.
+no target in any cohort here. That cell is empty of data, not of
+reach: planted into the real LUAD features at the same $n$, both
+sub-forms are read on every seed (Supplementary Note~7).
 
 We instantiate the instrument in lung adenocarcinoma, where the six ANORAK
 growth patterns\cite{anorak2024} supply the vocabulary and a
@@ -115,22 +118,20 @@ foundation-model encoder\cite{wang2022ctranspath} the
 unconstrained channel. Across \emph{modalities}, the same decomposition
 runs unchanged on glioma MRI with the VASARI
 terminology\cite{gutman2013vasari} and on the electrocardiogram with
-PTB-XL's graded SCP-ECG statements,\cite{wagner2020ptbxl} including a
-full-power encoder-ceiling test on MGMT. Across \emph{cohorts}, the
+PTB-XL's graded SCP-ECG statements.\cite{wagner2020ptbxl} Across \emph{cohorts}, the
 frozen pipeline goes off-the-shelf to CPTAC-LUAD. The first axis shows
-the procedure travels; the second, that what travels is the diagnostic
-rather than a frozen predictor.
+the procedure travels; the second, that what travels is the diagnostic,
+not a frozen predictor.
 
 In brief, on $458$ tumour slides from $444$ TCGA-LUAD patients the
-instrument resolves exactly one contrast---the vocabulary channel alone
-is worse than the encoder alone on \textit{TP53} and \textit{EGFR}---and
+instrument resolves what the vocabulary omits---the vocabulary channel
+alone is worse than the encoder alone on \textit{TP53} and
+\textit{EGFR}---and one fusion loss, the Choquet head falling below
+the encoder on \textit{EGFR}, and
 declines to assign any regime, because the design resolves only
-$0.04$--$0.11$ \auroc{} per target and no deciding contrast clears that;
-the per-gene reads are reported as directional, with the cohort size
-that confirmation would require.
-Controls show that the pipeline is calibrated (permutation null at
-chance, tumour-versus-normal $0.98$) and that its ceiling is low
-(\textit{TP53} $0.67$). The decomposition nonetheless separates kinds of
+$0.04$--$0.10$ \auroc{} per target and no deciding contrast clears that;
+the reads are directional, with the cohort size confirmation would
+require. The decomposition nonetheless separates kinds of
 failure that one cohort-average number conflates: \textit{KEAP1} is at
 chance on both channels, \textit{RBM10} is unestimable at $30$
 positives, and the conditional test of a \textit{KRAS} synergy returns a
