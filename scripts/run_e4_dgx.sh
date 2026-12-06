@@ -51,6 +51,15 @@ SLIDES="${SLIDES:-$LC/luad_cohort_slides.txt}"
 COHORT="$NB/e4_cohort_slides.txt"
 # GPUs for extraction (one worker process per GPU). Default: all visible.
 NUM_GPUS="${NUM_GPUS:-}"
+# Where the .svs live. The frozen-section slides (BS1/TS1) sit inside their
+# data/slides/<id>/ dir; the diagnostic slides (DX1) are in the GDC download
+# that the original extractor read (extract_embeddings.py --svs_dir). Add
+# roots with EXTRA_SVS="/a /b" if preflight still reports missing slides.
+GDC_SVS="/home/rapids/notebooks/slima/TGCA LUAD LUSC/TCGA LUAD LUSC"
+SVS_ROOTS=("$REF/slides")
+[ -d "$GDC_SVS" ] && SVS_ROOTS+=("$GDC_SVS")
+for d in ${EXTRA_SVS:-}; do [ -d "$d" ] && SVS_ROOTS+=("$d"); done
+SVS_MAP="$NB/e4_svs_paths.tsv"      # slide_id <tab> path, written by preflight
 
 # Helpers may live next to this script, in luad_controls/ (the DGX layout),
 # or under scripts/; find them rather than assuming.
@@ -174,9 +183,11 @@ preflight(){
   # $REF/slides holds the whole inventory (687 dirs). The runner scores
   # SLIDES ∩ labels.csv ∩ {dirs with embeddings.npy and pattern_probs.npy}.
   if [ -f "$REF/labels.csv" ] && [ -f "$SLIDES" ]; then
-    python - "$REF" "$SLIDES" "$COHORT" <<'PY' || bad=1
+    log "    .svs roots: ${SVS_ROOTS[*]}"
+    python - "$REF" "$SLIDES" "$COHORT" "$SVS_MAP" "${SVS_ROOTS[@]}" <<'PY' || bad=1
 import sys, pathlib, pandas as pd, numpy as np
-ref, lst, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]), pathlib.Path(sys.argv[3])
+ref, lst, out, svs_map = (pathlib.Path(a) for a in sys.argv[1:5])
+roots = [pathlib.Path(r) for r in sys.argv[5:]]
 allowed = {l.strip() for l in lst.read_text().splitlines() if l.strip()}
 labels = set(pd.read_csv(ref / "labels.csv")["slide_id"].astype(str))
 dirs = {d.name for d in (ref / "slides").iterdir() if d.is_dir()}
@@ -186,12 +197,18 @@ cohort = sorted(allowed & labels & both)
 print(f"[e4] inventory {len(dirs)} dirs | both channels {len(both)} | "
       f"slide list {len(allowed)} | labelled {len(labels)} | cohort {len(cohort)}")
 out.write_text("\n".join(cohort) + "\n")
-# every cohort slide needs its .svs next to the .npy, and the two published
-# channels must already agree row for row (they are the contract)
+# resolve every cohort slide to a .svs across the roots (first root wins)
+lookup = {}
+for r in roots:
+    found = sorted(r.rglob("*.svs"))
+    print(f"[e4] {len(found):>5} .svs under {r}")
+    for p in found:
+        lookup.setdefault(p.stem, p)
+# the two published channels must already agree row for row (the contract)
 no_svs, disagree, rows = [], [], 0
 for s in cohort:
     d = ref / "slides" / s
-    if not (d / f"{s}.svs").exists() and not list(d.glob("*.svs")):
+    if s not in lookup:
         no_svs.append(s)
     e = np.load(d / "embeddings.npy", mmap_mode="r").shape[0]
     p = np.load(d / "pattern_probs.npy", mmap_mode="r").shape[0]
@@ -199,8 +216,16 @@ for s in cohort:
     if e != p:
         disagree.append((s, e, p))
 print(f"[e4] tiles in the cohort: {rows:,} (mean {rows/len(cohort):,.0f} per slide)")
+svs_map.write_text("".join(f"{s}\t{lookup[s]}\n" for s in cohort if s in lookup))
+print(f"[e4] {len(cohort)-len(no_svs)}/{len(cohort)} cohort slides resolved to a .svs")
 if no_svs:
-    print(f"[e4] {len(no_svs)} cohort slides WITHOUT a .svs, e.g. {no_svs[:3]}")
+    kinds = {}
+    for s in no_svs:
+        k = s.split('.')[0].split('-')[-1]; kinds[k] = kinds.get(k, 0) + 1
+    print(f"[e4] {len(no_svs)} cohort slides WITHOUT a .svs (by slide type: {kinds}),")
+    print(f"     e.g. {no_svs[:3]}")
+    print("     Find them with:  find /home/rapids/notebooks/slima -name '" + no_svs[0] + ".svs' 2>/dev/null")
+    print("     then rerun with  EXTRA_SVS=/that/root bash run_e4_dgx.sh preflight")
 if disagree:
     print(f"[e4] {len(disagree)} slides where published embeddings and pattern rows "
           f"differ, e.g. {disagree[:3]}")
@@ -219,7 +244,7 @@ PY
       log "ok  $before cohort slides already extracted in $OUT; trial not needed"
     else
       python -u "$EXTRACT" --encoder uni2h \
-        --svs_dir "$REF/slides" --reference_dir "$REF" --out_dir "$OUT" \
+        --svs_dir "${SVS_ROOTS[@]}" --reference_dir "$REF" --out_dir "$OUT" \
         --uni2h_dir "$MODEL" --slide_list "$COHORT" --num_gpus 1 --max_slides 2 \
         2>&1 | grep -E 'REFUSED|ERR|OK\]|EMPTY|SKIP|UNI2-h|DONE|SVS found' || true
       after=$(n_extracted)
@@ -248,7 +273,7 @@ run(){
   else
     log "extracting UNI2-h features -> $OUT (${NUM_GPUS:-all} GPU(s))"
     python -u "$EXTRACT" --encoder uni2h \
-      --svs_dir "$REF/slides" --reference_dir "$REF" --out_dir "$OUT" \
+      --svs_dir "${SVS_ROOTS[@]}" --reference_dir "$REF" --out_dir "$OUT" \
       --uni2h_dir "$MODEL" --slide_list "$COHORT" \
       ${NUM_GPUS:+--num_gpus "$NUM_GPUS"}
     local n; n=$(n_extracted)

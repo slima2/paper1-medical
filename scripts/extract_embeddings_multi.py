@@ -366,7 +366,9 @@ def main():
         description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--encoder", required=True, choices=sorted(ENCODERS))
-    ap.add_argument("--svs_dir", required=True)
+    ap.add_argument("--svs_dir", required=True, nargs="+",
+                    help="one or more roots searched recursively for *.svs "
+                         "(the first root holding a slide wins)")
     ap.add_argument("--reference_dir", required=True,
                     help="existing data/ dir supplying pattern_probs.npy")
     ap.add_argument("--out_dir", required=True)
@@ -399,8 +401,13 @@ def main():
     out_dir = Path(args.out_dir)
     (out_dir / "slides").mkdir(parents=True, exist_ok=True)
 
-    all_svs = sorted(Path(args.svs_dir).rglob("*.svs"))
-    lookup = {p.stem: p for p in all_svs}
+    lookup = {}
+    for root in args.svs_dir:
+        found = sorted(Path(root).rglob("*.svs"))
+        print(f"  {len(found)} .svs under {root}")
+        for p in found:
+            lookup.setdefault(p.stem, p)
+    all_svs = list(lookup.values())
 
     to_process, missing = [], 0
     for sd in sorted(ref_slides.iterdir()):
