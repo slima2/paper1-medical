@@ -80,7 +80,9 @@ Note 7), `run_ecg_p2_ablation.py`, `summarise_p2_interactions.py`,
 `readjudicate_vs_best_arm.py`. Table renderers: `make_mutation_luad_table.py`,
 `make_kras_interactions_table.py`, `make_p1_semisynthetic_table.py`,
 `make_p2_ablation_table.py`. Pending encoder ablation (UNI2-h, not yet run):
-`extract_uni2h_features.py`, `run_e4_dgx.sh`, `readjudicate_e4.py`.
+`extract_embeddings_multi.py` (re-tiles the WSI with the enumeration of
+`extract_embeddings.py` and refuses any slide whose tile count disagrees with
+`pattern_probs.npy`), `run_e4_dgx.sh`, `readjudicate_e4.py`.
 Synthetic validation of the regime rule (not reported in the article):
 `synthetic_pid_cohort.py`, `run_synthetic_pid_benchmark.py`. Credentials
 are never stored in the
