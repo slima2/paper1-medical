@@ -2,10 +2,10 @@
 # E4: the four conditions again with UNI2-h (1536-d) in place of CTransPath
 # (512-d), to test whether the encoder is the ceiling.
 #
-# Run on the DGX from paper1_nature/ after uploading this file. It does not
-# care whether it and its helpers sit in paper1_nature/ or in a scripts/
-# subdirectory; it resolves everything relative to itself.
-#     bash run_e4_dgx.sh preflight              # minutes, no GPU, do this first
+# Run on the DGX from paper1_nature/ after uploading this file together with
+# extract_embeddings_multi.py. Helpers are resolved relative to this file,
+# paper1_nature/ and paper1_nature/luad_controls/ (where the published run lives).
+#     bash run_e4_dgx.sh preflight              # ~10 min, two slides on GPU
 #     nohup bash run_e4_dgx.sh run > run_e4.log 2>&1 &
 #     tail -f run_e4.log
 #
@@ -19,6 +19,15 @@
 # preflight refuses to proceed unless it can verify each of those, because a
 # UNI2-h number computed with a drifted runner cannot be compared against the
 # published table and the GPU days would be wasted.
+#
+# HOW THE TILES ARE REPRODUCED. No tile was ever written to disk: each
+# data/slides/<id>/ holds the .svs and the three .npy, and the published
+# embeddings were computed from the WSI directly. extract_embeddings_multi.py
+# re-tiles the .svs with the enumeration of the original extractor verbatim
+# (level 0, 224 px, range(0,h,224) x range(0,w,224), background rule
+# (mean(RGB)>0.9).mean()>0.9), which is encoder-independent, so the kept
+# subsequence is identical by construction. It still asserts the count against
+# pattern_probs.npy and refuses to write a slide that disagrees.
 set -uo pipefail
 log(){ echo "[e4] $(date '+%F %T') $*"; }
 die(){ log "FATAL $*"; exit 1; }
@@ -26,18 +35,22 @@ die(){ log "FATAL $*"; exit 1; }
 NB=/home/rapids/notebooks/slima/paper1_nature
 LC=$NB/luad_controls                                   # where the published run lives
 VENV=/home/rapids/notebooks/slima/venvs/luad_controls/bin/activate
-REF=/home/rapids/notebooks/slima/data                  # CTransPath cohort
+REF=/home/rapids/notebooks/slima/data                  # CTransPath cohort (+ the .svs)
 OUT=/home/rapids/notebooks/slima/data_uni2h            # UNI2-h cohort
 MODEL=/home/rapids/notebooks/slima/models/uni2-h
-SLIDES="/home/rapids/notebooks/slima/TGCA MAF/luad_slide_ids_available.txt"
 ROOT="$NB/results_luad_e4_uni2h"
 # A unit of the published v4 run: its run_config.json records the data_dir and
-# slide_list that produced Table 2, which is what REF/SLIDES must equal.
+# slide_list that produced Table 2. SLIDES is taken from there (the published
+# list is luad_controls/luad_cohort_slides.txt, 458 ids; the 505-id
+# luad_slide_ids_available.txt in "TGCA MAF" is NOT the cohort of the paper).
 V4_CONFIG="$LC/results_luad_robustness_v4/patient/seed_42/TP53/run_config.json"
-# The 458 slides the runner actually scores: SLIDES (505 ids) restricted to
-# those with labels and both channels on disk. Derived by preflight, used to
-# restrict extraction to the cohort (the other ~230 dirs are not in the paper).
+SLIDES="${SLIDES:-$LC/luad_cohort_slides.txt}"
+# The slides the runner actually scores: SLIDES restricted to those with
+# labels and both channels on disk. Derived by preflight exactly as the runner
+# derives it; extraction is restricted to it (data/slides holds 687 dirs).
 COHORT="$NB/e4_cohort_slides.txt"
+# GPUs for extraction (one worker process per GPU). Default: all visible.
+NUM_GPUS="${NUM_GPUS:-}"
 
 # Helpers may live next to this script, in luad_controls/ (the DGX layout),
 # or under scripts/; find them rather than assuming.
@@ -51,15 +64,10 @@ find_helper(){
   return 1
 }
 
-# Set TILES before running, or export it in the environment. `preflight`
-# prints the candidates it can find if this is wrong, which is the whole
-# reason the discover step exists.
-TILES="${TILES:-}"
-
 # The runner that produced the published Table 2 (fusion v3, bag mode). If the
 # file on the DGX does not hash to this, stop: see the invariant above.
 RUNNER_SHA=1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8
-EXTRACT=$(find_helper extract_uni2h_features.py            || echo "")
+EXTRACT=$(find_helper extract_embeddings_multi.py          || echo "")
 RUNNER=$(find_helper pattern_informed_abmil_benchmark_v3_record.py || echo "")
 # run_luad_robustness.py is the launcher of the published four-condition run.
 # NOT run_luad_baselines.py: that copy has CONDITIONS cut down to B0/B1.
@@ -80,6 +88,20 @@ else
 fi
 cd "$NB" 2>/dev/null || log "warning: $NB not found, staying in $PWD"
 
+# The published run_config.json is the ground truth for the slide list.
+if [ -f "$V4_CONFIG" ]; then
+  SLIDES=$(python -c 'import json,sys;print(json.load(open(sys.argv[1]))["slide_list"])' "$V4_CONFIG")
+fi
+
+# cohort slides that already have a UNI2-h embeddings.npy
+n_extracted(){
+  local n=0 s
+  while read -r s; do
+    [ -n "$s" ] && [ -f "$OUT/slides/$s/embeddings.npy" ] && n=$((n+1))
+  done < "$COHORT"
+  echo "$n"
+}
+
 
 preflight(){
   local bad=0
@@ -89,26 +111,30 @@ preflight(){
     v="${!n}"
     [ -n "$v" ] && log "ok  $n = $v" || { log "MISSING $n"; bad=1; }
   done
-  [ -n "$EXTRACT" ] || log "     upload extract_uni2h_features.py next to this script"
-  [ -n "$LAUNCHER" ] || log "     run_luad_baselines.py is the v4 launcher; it should"
-  [ -n "$LAUNCHER" ] || log "     already be on the DGX from the published run"
+  [ -n "$EXTRACT" ] || log "     upload extract_embeddings_multi.py next to this script"
 
   log "--- environment"
   python -c "import torch,timm,numpy,pandas;print('torch',torch.__version__,
     'timm',timm.__version__,'cuda',torch.cuda.is_available(),
     'gpus',torch.cuda.device_count())" || { log "MISSING torch/timm"; bad=1; }
+  # tiles are cut from the .svs at extraction time, so openslide is required
+  if python -c "import openslide;print('openslide',openslide.__version__)" 2>/dev/null; then
+    :
+  else
+    log "MISSING openslide in this venv. Install into the venv:"
+    log "     pip install openslide-python openslide-bin"
+    log "     (openslide-bin ships libopenslide; no apt needed)"
+    bad=1
+  fi
 
-  # The architecture is hardcoded in extract_uni2h_features.py (TIMM_KWARGS),
-  # so the .bin on its own is enough: no config.json, no HF licence step.
+  # The architecture is hardcoded in the extractor (build_uni2h), so the .bin
+  # on its own is enough: no config.json, no HF licence step.
   log "--- UNI2-h weights"
   if [ -f "$MODEL/pytorch_model.bin" ]; then
     local sz; sz=$(stat -c%s "$MODEL/pytorch_model.bin")
     log "ok  $MODEL/pytorch_model.bin ($(numfmt --to=iec "$sz" 2>/dev/null || echo "$sz B"))"
-    # ViT-g/14 at embed_dim 1536 is ~1.1 GB in fp16, ~2.2 GB in fp32. Anything
-    # in the kilobytes is a git-lfs pointer, not weights.
     if [ "$sz" -lt 500000000 ]; then
       log "SUSPECT that is far too small for ViT-giant; likely an LFS pointer"
-      log "     head -c 200: $(head -c 200 "$MODEL/pytorch_model.bin" | tr -d '\0')"
       bad=1
     fi
   else
@@ -130,31 +156,23 @@ preflight(){
     fi
   else
     log "cannot verify: pattern_informed_abmil_benchmark_v3_record.py not found."
-    log "     It produced the published Table 2. Without it E4 is not comparable."
     bad=1
   fi
 
-  log "--- reference cohort (tiles and vocabulary must be the published ones)"
+  log "--- reference cohort (vocabulary channel and labels must be the published ones)"
   [ -f "$REF/labels.csv" ] || { log "MISSING $REF/labels.csv"; bad=1; }
   [ -f "$SLIDES" ] || { log "MISSING slide list $SLIDES"; bad=1; }
-  # The published run_config.json is the ground truth for data_dir/slide_list.
   if [ -f "$V4_CONFIG" ]; then
-    local v4d v4s
-    read -r v4d v4s < <(python - "$V4_CONFIG" <<'PY'
-import json, sys
-c = json.load(open(sys.argv[1])); print(c["data_dir"], c["slide_list"])
-PY
-)
+    local v4d
+    v4d=$(python -c 'import json,sys;print(json.load(open(sys.argv[1]))["data_dir"])' "$V4_CONFIG")
     [ "$v4d" = "$REF" ] && log "ok  v4 data_dir   = $v4d" \
       || { log "MISMATCH v4 data_dir=$v4d but REF=$REF"; bad=1; }
-    [ "$v4s" = "$SLIDES" ] && log "ok  v4 slide_list = $v4s" \
-      || { log "MISMATCH v4 slide_list=$v4s but SLIDES=$SLIDES"; bad=1; }
+    log "ok  v4 slide_list = $SLIDES"
   else
-    log "warning: $V4_CONFIG not found; cannot cross-check REF/SLIDES against the v4 run"
+    log "warning: $V4_CONFIG not found; using SLIDES=$SLIDES unverified"
   fi
-  # $REF/slides holds the whole inventory (~687 dirs). The runner scores
-  # SLIDES ∩ labels.csv ∩ {dirs with embeddings.npy and pattern_probs.npy};
-  # that intersection is the 458 of the paper. Reproduce it exactly.
+  # $REF/slides holds the whole inventory (687 dirs). The runner scores
+  # SLIDES ∩ labels.csv ∩ {dirs with embeddings.npy and pattern_probs.npy}.
   if [ -f "$REF/labels.csv" ] && [ -f "$SLIDES" ]; then
     python - "$REF" "$SLIDES" "$COHORT" <<'PY' || bad=1
 import sys, pathlib, pandas as pd, numpy as np
@@ -168,47 +186,54 @@ cohort = sorted(allowed & labels & both)
 print(f"[e4] inventory {len(dirs)} dirs | both channels {len(both)} | "
       f"slide list {len(allowed)} | labelled {len(labels)} | cohort {len(cohort)}")
 out.write_text("\n".join(cohort) + "\n")
-# row counts tell us what the tile images must reproduce, slide by slide
-rows = []
-for s in cohort[:5]:
-    e = np.load(ref/"slides"/s/"embeddings.npy", mmap_mode="r").shape
-    p = np.load(ref/"slides"/s/"pattern_probs.npy", mmap_mode="r").shape
-    rows.append(f"{s}: embeddings {e} pattern_probs {p}")
-print("[e4] first slides:\n      " + "\n      ".join(rows))
-print("[e4] files in one slide dir: " +
-      ", ".join(sorted(f.name for f in (ref/"slides"/cohort[0]).iterdir())))
-sys.exit(0 if len(cohort) == 458 else 1)
+# every cohort slide needs its .svs next to the .npy, and the two published
+# channels must already agree row for row (they are the contract)
+no_svs, disagree, rows = [], [], 0
+for s in cohort:
+    d = ref / "slides" / s
+    if not (d / f"{s}.svs").exists() and not list(d.glob("*.svs")):
+        no_svs.append(s)
+    e = np.load(d / "embeddings.npy", mmap_mode="r").shape[0]
+    p = np.load(d / "pattern_probs.npy", mmap_mode="r").shape[0]
+    rows += p
+    if e != p:
+        disagree.append((s, e, p))
+print(f"[e4] tiles in the cohort: {rows:,} (mean {rows/len(cohort):,.0f} per slide)")
+if no_svs:
+    print(f"[e4] {len(no_svs)} cohort slides WITHOUT a .svs, e.g. {no_svs[:3]}")
+if disagree:
+    print(f"[e4] {len(disagree)} slides where published embeddings and pattern rows "
+          f"differ, e.g. {disagree[:3]}")
+sys.exit(0 if len(cohort) == 458 and not no_svs and not disagree else 1)
 PY
     local n; n=$(wc -l < "$COHORT" 2>/dev/null || echo 0)
     [ "$n" -eq "$N_SLIDES" ] && log "ok  cohort of $n slides written to $COHORT" \
       || { log "EXPECTED $N_SLIDES slides in the cohort, derived $n"; bad=1; }
   fi
 
-  log "--- tiles"
-  if [ -z "$TILES" ]; then
-    log "TILES is not set. Looking for directories of tile images on this host"
-    log "     (directories holding the most png/jpg files; may take a minute):"
-    find /home/rapids/notebooks/slima -maxdepth 6 -type f \
-         \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.tif' \) \
-         -printf '%h\n' 2>/dev/null | sort | uniq -c | sort -rn | head -15
-    log "     and any h5/coordinate stores (tiles may be stored as arrays, not files):"
-    find /home/rapids/notebooks/slima -maxdepth 6 -type f \
-         \( -iname '*.h5' -o -iname '*coord*' -o -iname '*tile*' -o -iname '*patch*' \) \
-         2>/dev/null | head -15
-    log "     rerun as:  TILES=/the/right/one bash $0 preflight"
-    bad=1
-  elif [ ! -d "$TILES" ]; then
-    log "TILES=$TILES is not a directory"; bad=1
-  elif [ -z "$EXTRACT" ]; then
-    log "cannot run --discover without extract_uni2h_features.py"; bad=1
+  log "--- trial extraction (two slides on GPU; proves the tiling reproduces the counts)"
+  if [ "$bad" -eq 0 ]; then
+    local before after
+    before=$(n_extracted)
+    if [ "$before" -ge 2 ]; then
+      log "ok  $before cohort slides already extracted in $OUT; trial not needed"
+    else
+      python -u "$EXTRACT" --encoder uni2h \
+        --svs_dir "$REF/slides" --reference_dir "$REF" --out_dir "$OUT" \
+        --uni2h_dir "$MODEL" --slide_list "$COHORT" --num_gpus 1 --max_slides 2 \
+        2>&1 | grep -E 'REFUSED|ERR|OK\]|EMPTY|SKIP|UNI2-h|DONE|SVS found' || true
+      after=$(n_extracted)
+      if [ "$after" -ge 2 ]; then
+        log "ok  trial wrote $after slide(s) with matching tile counts"
+      else
+        log "TRIAL FAILED: no slide written. A [REFUSED] line above means the"
+        log "     re-tiling does not reproduce pattern_probs.npy for that slide;"
+        log "     an [ERR] line means openslide could not read the .svs."
+        bad=1
+      fi
+    fi
   else
-    log "ok  $TILES"
-    log "--- discover (tile counts must equal pattern_probs rows, slide by slide)"
-    python "$EXTRACT" --discover --slide-list "$COHORT" \
-      --tiles-root "$TILES" --reference "$REF" || bad=1
-    log "     read the discover output above: any slide with a tile/prob"
-    log "     mismatch is REFUSED at extraction, and a cohort short of"
-    log "     $N_SLIDES slides is not comparable to the published table."
+    log "skipped (fix the failures above first)"
   fi
 
   [ "$bad" -eq 0 ] && log "PREFLIGHT OK -- safe to run" \
@@ -217,17 +242,18 @@ PY
 
 
 run(){
-  [ -n "$TILES" ] || die "TILES is not set; run preflight first"
-
   # 1. embeddings (resumable: existing embeddings.npy are skipped)
   if [ -f "$OUT/.extract_done" ]; then
     log "extraction already complete, skip"
   else
-    log "extracting UNI2-h features -> $OUT"
-    python -u "$EXTRACT" --slide-list "$COHORT" \
-      --tiles-root "$TILES" --reference "$REF" --out "$OUT" \
-      --model-dir "$MODEL" --batch-size 256 --fp16 \
-      || die "extraction reported failures; nothing downstream is comparable"
+    log "extracting UNI2-h features -> $OUT (${NUM_GPUS:-all} GPU(s))"
+    python -u "$EXTRACT" --encoder uni2h \
+      --svs_dir "$REF/slides" --reference_dir "$REF" --out_dir "$OUT" \
+      --uni2h_dir "$MODEL" --slide_list "$COHORT" \
+      ${NUM_GPUS:+--num_gpus "$NUM_GPUS"}
+    local n; n=$(n_extracted)
+    [ "$n" -eq "$N_SLIDES" ] \
+      || die "extracted $n/$N_SLIDES cohort slides; grep REFUSED/ERR in the log, then relaunch to resume"
     touch "$OUT/.extract_done"
   fi
 
@@ -242,19 +268,19 @@ run(){
     ln -sf "$REF/slides/$s/pattern_probs.npy"  "$OUT/slides/$s/"
     ln -sf "$REF/slides/$s/pattern_labels.npy" "$OUT/slides/$s/"
   done < "$COHORT"
-  local n; n=$(ls -d "$OUT"/slides/*/ 2>/dev/null | wc -l)
-  [ "$n" -eq "$N_SLIDES" ] || die "cohort has $n slides, expected $N_SLIDES"
-  python - "$OUT" <<'PY' || die "embedding dimension is not 1536"
+  python - "$OUT" "$COHORT" <<'PY' || die "embedding dimension is not 1536 everywhere"
 import sys, numpy as np, pathlib
 root = pathlib.Path(sys.argv[1]) / "slides"
-dims = {np.load(p / "embeddings.npy", mmap_mode="r").shape[1]
-        for p in sorted(root.iterdir())}
+ids = [l.strip() for l in open(sys.argv[2]) if l.strip()]
+dims = {np.load(root / s / "embeddings.npy", mmap_mode="r").shape[1] for s in ids}
 print(f"[e4] embedding dims across cohort: {dims}")
 sys.exit(0 if dims == {1536} else 1)
 PY
 
-  # 3. four conditions x 5 seeds x 2 protocols, same folds as the published run
-  log "preflight of the launcher on the first three slides"
+  # 3. four conditions x 5 seeds x 2 protocols, same folds as the published run.
+  #    The runner restricts itself to SLIDES ∩ labels ∩ dirs with both
+  #    channels, which in $OUT is exactly the 458 (nothing else was extracted).
+  log "preflight of the launcher (seeds 42/142/242)"
   python "$LAUNCHER" preflight --root "$ROOT" --runner "$RUNNER" \
     --data-dir "$OUT" --slide-list "$SLIDES" --stage first3 \
     || die "launcher preflight"
@@ -280,6 +306,9 @@ PY
 
 case "${1:-}" in
   preflight) preflight ;;
+  status)    log "$(n_extracted)/$N_SLIDES cohort slides extracted in $OUT"
+             [ -d "$ROOT" ] && python "$LAUNCHER" status --root "$ROOT" --runner "$RUNNER" \
+               --data-dir "$OUT" --slide-list "$SLIDES" 2>/dev/null ;;
   run)       preflight && run || die "preflight failed, nothing launched" ;;
-  *) echo "usage: TILES=/path/to/tiles bash $0 {preflight|run}"; exit 2 ;;
+  *) echo "usage: bash $0 {preflight|status|run}"; exit 2 ;;
 esac

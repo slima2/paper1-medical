@@ -379,7 +379,16 @@ def main():
                     default="/home/rapids/notebooks/slima/models/uni2-h")
     ap.add_argument("--num_gpus", type=int, default=None)
     ap.add_argument("--max_slides", type=int, default=None)
+    ap.add_argument("--slide_list", default=None,
+                    help="txt with one slide_id per line; restrict to these "
+                         "(reference_dir/slides holds the whole inventory, "
+                         "the published cohort is a subset)")
     args = ap.parse_args()
+    allowed = None
+    if args.slide_list:
+        allowed = {l.strip() for l in Path(args.slide_list).read_text().splitlines()
+                   if l.strip()}
+        print(f"slide list: {len(allowed)} ids from {args.slide_list}")
 
     print("=" * 70)
     print(f"  embedding extraction, encoder = {args.encoder} "
@@ -395,6 +404,8 @@ def main():
 
     to_process, missing = [], 0
     for sd in sorted(ref_slides.iterdir()):
+        if allowed is not None and sd.name not in allowed:
+            continue
         if not (sd / "pattern_probs.npy").exists():
             continue
         if (out_dir / "slides" / sd.name / "embeddings.npy").exists():
