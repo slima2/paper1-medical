@@ -70,7 +70,20 @@ SVS_MAP="$NB/e4_svs_paths.tsv"      # slide_id <tab> path, written by preflight
 # exactly those regions in that order, so count and order agree by
 # construction (a plain background rule keeps a few more tiles, because the
 # original inference also ran tile-level blur/pen/artefact checks).
-COORDS="${COORDS:-/home/rapids/notebooks/slima/outputs/inference_results_v2_ctranspath_fast}"
+# The diagnostic (DX1) and frozen-section (BS1/TS1) slides were inferred in
+# different runs, so the CSVs live in more than one directory. COORDS is a
+# space-separated list; preflight also scans outputs/ for any other directory
+# holding *_tiles_224_*.csv and reports which cohort slides each one covers.
+OUTPUTS=/home/rapids/notebooks/slima/outputs
+COORDS="${COORDS:-$OUTPUTS/inference_results_v2_ctranspath_fast}"
+COORDS_DIRS=()
+for d in $COORDS; do [ -d "$d" ] && COORDS_DIRS+=("$d"); done
+for d in "$OUTPUTS"/*/; do
+  d="${d%/}"
+  case " ${COORDS_DIRS[*]} " in *" $d "*) continue;; esac
+  # any 224-px per-tile CSV at the top level makes it a candidate
+  ls "$d"/*_tiles_224_*.csv >/dev/null 2>&1 && COORDS_DIRS+=("$d")
+done
 
 # Helpers may live next to this script, in luad_controls/ (the DGX layout),
 # or under scripts/; find them rather than assuming.
@@ -248,40 +261,54 @@ PY
   fi
 
   log "--- tile manifest (the per-tile CSVs that pattern_probs.npy was built from)"
-  if [ -d "$COORDS" ] && [ -s "$COHORT" ]; then
-    python - "$COORDS" "$REF" "$COHORT" <<'PY' || bad=1
+  if [ "${#COORDS_DIRS[@]}" -gt 0 ] && [ -s "$COHORT" ]; then
+    log "    manifest dirs: ${COORDS_DIRS[*]}"
+    python - "$REF" "$COHORT" "${COORDS_DIRS[@]}" <<'PY' || bad=1
 import sys, pathlib, numpy as np, pandas as pd
-coords, ref, cohort = (pathlib.Path(a) for a in sys.argv[1:4])
+ref, cohort = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+dirs = [pathlib.Path(d) for d in sys.argv[3:]]
 ids = [l.strip() for l in cohort.read_text().splitlines() if l.strip()]
-csvs = sorted(coords.glob("*_tiles_*.csv"))
-print(f"[e4] {len(csvs)} per-tile CSVs under {coords}")
-if not csvs:
-    sys.exit(1)
-sizes = sorted({c.name.split("_tiles_")[1].split("_")[0].split(".")[0] for c in csvs})
-print(f"[e4] tile sizes in file names: {sizes}")
-missing, nocols, mismatch, ok = [], [], [], 0
-for i, s in enumerate(ids):
-    hits = sorted(coords.glob(f"{s}_tiles_*_v*.csv")) or sorted(coords.glob(f"{s}_tiles_*.csv"))
-    if not hits:
+def find(s):
+    for d in dirs:
+        hits = sorted(d.glob(f"{s}_tiles_*_v*.csv")) or sorted(d.glob(f"{s}_tiles_*.csv"))
+        if hits:
+            return hits[0]
+    return None
+missing, nocols, mismatch, ok, shown = [], [], [], 0, False
+per_dir = {d: [0, 0] for d in dirs}      # covered, row-exact
+for s in ids:
+    h = find(s)
+    if h is None:
         missing.append(s); continue
-    df = pd.read_csv(hits[0])
-    if i == 0:
-        print(f"[e4] columns: {list(df.columns)}")
-        print(df.head(3).to_string())
+    per_dir[h.parent][0] += 1
+    df = pd.read_csv(h)
+    if not shown:
+        print(f"[e4] columns ({h.name}): {list(df.columns)}")
+        print(df.head(3).to_string()); shown = True
     if not {"x", "y"} <= set(df.columns):
-        nocols.append(hits[0].name); continue
+        nocols.append(h.name); continue
     n = int(np.load(ref/"slides"/s/"pattern_probs.npy", mmap_mode="r").shape[0])
     if len(df) != n:
         mismatch.append((s, len(df), n)); continue
+    per_dir[h.parent][1] += 1
     ok += 1
+for d, (c, e) in per_dir.items():
+    print(f"[e4] {d}: covers {c} cohort slides, {e} row-exact")
 print(f"[e4] cohort slides with a manifest whose rows equal pattern_probs: {ok}/{len(ids)}")
-if missing:  print(f"[e4] {len(missing)} without a CSV, e.g. {missing[:3]}")
 if nocols:   print(f"[e4] {len(nocols)} CSVs without x/y columns, e.g. {nocols[:2]}")
 if mismatch: print(f"[e4] {len(mismatch)} row-count mismatches, e.g. {mismatch[:3]}")
+if missing:
+    kinds = {}
+    for s in missing:
+        k = s.split('.')[0].split('-')[-1]; kinds[k] = kinds.get(k, 0) + 1
+    print(f"[e4] {len(missing)} without a CSV (by slide type {kinds}), e.g. {missing[:2]}")
+    print("     Their inference CSVs are elsewhere. Locate one with:")
+    print(f"     find /home/rapids/notebooks/slima -name '{missing[0]}_tiles_*' 2>/dev/null")
+    print("     then rerun with  COORDS=\"<dir1> <dir2>\" bash run_e4_dgx.sh preflight")
 sys.exit(0 if ok == len(ids) else 1)
 PY
   else
-    log "MISSING manifest dir $COORDS (set COORDS=/path/to/inference_results_v2_ctranspath_fast)"
+    log "MISSING manifest dirs (set COORDS=\"/dir1 /dir2\" to the per-tile CSV directories)"
     bad=1
   fi
 
@@ -294,7 +321,7 @@ PY
     else
       python -u "$EXTRACT" --encoder uni2h \
         --svs_dir "${SVS_ROOTS[@]}" --reference_dir "$REF" --out_dir "$OUT" \
-        --uni2h_dir "$MODEL" --slide_list "$COHORT" --coords_dir "$COORDS" --num_gpus 1 --max_slides 2 \
+        --uni2h_dir "$MODEL" --slide_list "$COHORT" --coords_dir "${COORDS_DIRS[@]}" --num_gpus 1 --max_slides 2 \
         2>&1 | grep -E 'REFUSED|ERR|OK\]|EMPTY|SKIP|UNI2-h|DONE|SVS found' || true
       after=$(n_extracted)
       if [ "$after" -ge 2 ]; then
@@ -323,7 +350,7 @@ run(){
     log "extracting UNI2-h features -> $OUT (${NUM_GPUS:-all} GPU(s))"
     python -u "$EXTRACT" --encoder uni2h \
       --svs_dir "${SVS_ROOTS[@]}" --reference_dir "$REF" --out_dir "$OUT" \
-      --uni2h_dir "$MODEL" --slide_list "$COHORT" --coords_dir "$COORDS" \
+      --uni2h_dir "$MODEL" --slide_list "$COHORT" --coords_dir "${COORDS_DIRS[@]}" \
       ${NUM_GPUS:+--num_gpus "$NUM_GPUS"}
     local n; n=$(n_extracted)
     [ "$n" -eq "$N_SLIDES" ] \

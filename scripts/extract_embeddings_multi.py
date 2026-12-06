@@ -294,11 +294,18 @@ def _collate(batch):
             [xs[i] for i in idx], [ys[i] for i in idx], len(idx))
 
 
-def manifest_csv(coords_dir: Path, slide_id: str):
-    """The per-tile CSV of the original inference for one slide, or None."""
-    hits = sorted(coords_dir.glob(f"{slide_id}_tiles_*_v*.csv")) or \
-           sorted(coords_dir.glob(f"{slide_id}_tiles_*.csv"))
-    return hits[0] if hits else None
+def manifest_csv(coords_dirs, slide_id: str):
+    """The per-tile CSV of the original inference for one slide, or None.
+
+    Several directories may be given (the diagnostic and the frozen-section
+    slides were inferred in different runs); the first that has it wins.
+    """
+    for d in coords_dirs:
+        hits = sorted(Path(d).glob(f"{slide_id}_tiles_*_v*.csv")) or \
+               sorted(Path(d).glob(f"{slide_id}_tiles_*.csv"))
+        if hits:
+            return hits[0]
+    return None
 
 
 def load_manifest(csv_path: Path):
@@ -315,7 +322,7 @@ def load_manifest(csv_path: Path):
 @torch.no_grad()
 def extract_slide(svs_path: Path, model, device, in_ch: int, embed: int,
                   reference_dir: Path, out_dir: Path,
-                  coords_dir: Path | None = None) -> str:
+                  coords_dir=None) -> str:
     slide_id = svs_path.stem
     ref_dir = reference_dir / "slides" / slide_id
     out_slide = out_dir / "slides" / slide_id
@@ -353,7 +360,7 @@ def extract_slide(svs_path: Path, model, device, in_ch: int, embed: int,
         mode = f"manifest {csv_path.name}"
     else:
         if coords_dir is not None:
-            return f"[REFUSED] {slide_id}: no manifest CSV in {coords_dir}. Not written."
+            return f"[REFUSED] {slide_id}: no manifest CSV in {[str(d) for d in coords_dir]}. Not written."
         coords = [(x, y)
                   for y in range(0, h, TILE_SIZE)
                   for x in range(0, w, TILE_SIZE)]
@@ -406,7 +413,7 @@ def gpu_worker(gpu_id: int, svs_files: list, args):
     for i, svs in enumerate(svs_files, 1):
         msg = extract_slide(svs, model, device, in_ch, embed,
                             Path(args.reference_dir), Path(args.out_dir),
-                            Path(args.coords_dir) if args.coords_dir else None)
+                            [Path(d) for d in args.coords_dir] if args.coords_dir else None)
         print(f"  [GPU {gpu_id}] ({i}/{len(svs_files)}) {msg}")
         sys.stdout.flush()
 
@@ -429,8 +436,8 @@ def main():
                             "ablation_study_v16_optuna/best_fuzzyarcloss_v2.pth")
     ap.add_argument("--uni2h_dir",
                     default="/home/rapids/notebooks/slima/models/uni2-h")
-    ap.add_argument("--coords_dir", default=None,
-                    help="directory of the per-tile CSVs of the original "
+    ap.add_argument("--coords_dir", default=None, nargs="+",
+                    help="director(ies) of the per-tile CSVs of the original "
                          "inference (<slide>_tiles_224_v2.csv, x/y columns). "
                          "When given, exactly those tiles are read in file "
                          "order and the grid/background rule is not used.")
