@@ -430,7 +430,7 @@ def extract_slide(svs_path: Path, model, device, in_ch: int, embed: int,
         return (f"[REFUSED] {slide_id}: embed_dim {emb.shape[1]} != {embed}")
 
     out_slide.mkdir(parents=True, exist_ok=True)
-    tmp = emb_out.with_suffix(".npy.tmp")
+    tmp = out_slide / "embeddings.tmp.npy"   # np.save appends .npy to any other suffix
     np.save(tmp, emb)
     os.replace(tmp, emb_out)
     return f"[OK] {slide_id}: {emb.shape[0]} x {emb.shape[1]}, {elapsed:.0f}s ({mode})"
