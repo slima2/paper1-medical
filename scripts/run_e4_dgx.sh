@@ -75,14 +75,16 @@ SVS_MAP="$NB/e4_svs_paths.tsv"      # slide_id <tab> path, written by preflight
 # space-separated list; preflight also scans outputs/ for any other directory
 # holding *_tiles_224_*.csv and reports which cohort slides each one covers.
 OUTPUTS=/home/rapids/notebooks/slima/outputs
-COORDS="${COORDS:-$OUTPUTS/inference_results_v2_ctranspath_fast}"
+# diagnostic slides (DX1): inference_results_v2_ctranspath_fast/<id>_tiles_224_v2.csv
+# frozen sections (BS/TS): inference_pipeline_6gpu/<id>_tiles.csv (336 = the .svs in data/slides)
+COORDS="${COORDS:-$OUTPUTS/inference_results_v2_ctranspath_fast $OUTPUTS/inference_pipeline_6gpu}"
 COORDS_DIRS=()
 for d in $COORDS; do [ -d "$d" ] && COORDS_DIRS+=("$d"); done
 for d in "$OUTPUTS"/*/; do
   d="${d%/}"
   case " ${COORDS_DIRS[*]} " in *" $d "*) continue;; esac
-  # any 224-px per-tile CSV at the top level makes it a candidate
-  ls "$d"/*_tiles_224_*.csv >/dev/null 2>&1 && COORDS_DIRS+=("$d")
+  # any per-tile CSV at the top level (224-px or unsized name) makes it a candidate
+  { ls "$d"/*_tiles_224_*.csv >/dev/null 2>&1 || ls "$d"/*_tiles.csv >/dev/null 2>&1; } && COORDS_DIRS+=("$d")
 done
 
 # Helpers may live next to this script, in luad_controls/ (the DGX layout),
@@ -270,11 +272,19 @@ dirs = [pathlib.Path(d) for d in sys.argv[3:]]
 ids = [l.strip() for l in cohort.read_text().splitlines() if l.strip()]
 def find(s):
     for d in dirs:
-        hits = sorted(d.glob(f"{s}_tiles_*_v*.csv")) or sorted(d.glob(f"{s}_tiles_*.csv"))
+        hits = (sorted(d.glob(f"{s}_tiles_*_v*.csv")) or sorted(d.glob(f"{s}_tiles_*.csv"))
+                or sorted(d.glob(f"{s}_tiles.csv")))
         if hits:
             return hits[0]
     return None
-missing, nocols, mismatch, ok, shown = [], [], [], 0, False
+XY = (("x", "y"), ("tile_x", "tile_y"), ("x0", "y0"), ("col_px", "row_px"))
+def step(v):
+    import math
+    u = sorted(set(int(x) for x in v)); g = 0
+    for a, b in zip(u, u[1:]): g = math.gcd(g, b - a)
+    return g
+missing, nocols, mismatch, badstep, ok = [], [], [], [], 0
+shown = set()
 per_dir = {d: [0, 0] for d in dirs}      # covered, row-exact
 for s in ids:
     h = find(s)
@@ -282,14 +292,21 @@ for s in ids:
         missing.append(s); continue
     per_dir[h.parent][0] += 1
     df = pd.read_csv(h)
-    if not shown:
+    if h.parent not in shown:
         print(f"[e4] columns ({h.name}): {list(df.columns)}")
-        print(df.head(3).to_string()); shown = True
-    if not {"x", "y"} <= set(df.columns):
+        print(df.head(3).to_string()); shown.add(h.parent)
+    cols = next(((cx, cy) for cx, cy in XY if cx in df.columns and cy in df.columns), None)
+    if cols is None:
         nocols.append(h.name); continue
     n = int(np.load(ref/"slides"/s/"pattern_probs.npy", mmap_mode="r").shape[0])
     if len(df) != n:
         mismatch.append((s, len(df), n)); continue
+    # unsized file names: the grid step of the coordinates must be 224
+    if "_tiles_224" not in h.name and len(df) > 1:
+        import math
+        g = math.gcd(step(df[cols[0]]), step(df[cols[1]]))
+        if g != 224:
+            badstep.append((s, g)); continue
     per_dir[h.parent][1] += 1
     ok += 1
 for d, (c, e) in per_dir.items():
@@ -297,6 +314,7 @@ for d, (c, e) in per_dir.items():
 print(f"[e4] cohort slides with a manifest whose rows equal pattern_probs: {ok}/{len(ids)}")
 if nocols:   print(f"[e4] {len(nocols)} CSVs without x/y columns, e.g. {nocols[:2]}")
 if mismatch: print(f"[e4] {len(mismatch)} row-count mismatches, e.g. {mismatch[:3]}")
+if badstep:  print(f"[e4] {len(badstep)} manifests whose coordinate grid step is not 224 px, e.g. {badstep[:3]}")
 if missing:
     kinds = {}
     for s in missing:

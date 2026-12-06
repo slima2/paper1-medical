@@ -300,23 +300,56 @@ def manifest_csv(coords_dirs, slide_id: str):
     Several directories may be given (the diagnostic and the frozen-section
     slides were inferred in different runs); the first that has it wins.
     """
+    # diagnostic slides: <id>_tiles_224_v2.csv (inference_results_v2_ctranspath_fast)
+    # frozen sections:   <id>_tiles.csv        (inference_pipeline_6gpu)
     for d in coords_dirs:
         hits = sorted(Path(d).glob(f"{slide_id}_tiles_*_v*.csv")) or \
-               sorted(Path(d).glob(f"{slide_id}_tiles_*.csv"))
+               sorted(Path(d).glob(f"{slide_id}_tiles_*.csv")) or \
+               sorted(Path(d).glob(f"{slide_id}_tiles.csv"))
         if hits:
             return hits[0]
     return None
 
 
+XY_ALIASES = (("x", "y"), ("tile_x", "tile_y"), ("x0", "y0"), ("col_px", "row_px"))
+
+
+def _grid_step(values) -> int:
+    """gcd of the differences between sorted unique coordinates (0 if < 2)."""
+    import math
+    u = sorted(set(int(v) for v in values))
+    g = 0
+    for a, b in zip(u, u[1:]):
+        g = math.gcd(g, b - a)
+    return g
+
+
 def load_manifest(csv_path: Path):
-    """(x, y) of every kept tile in file order. Returns (coords, tile_size)."""
+    """(x, y) of every kept tile in file order. Returns (coords, tile_size).
+
+    tile_size comes from the file name when it carries one (_tiles_224_v2);
+    otherwise it is inferred as the grid step of the coordinates, which must
+    be TILE_SIZE for the manifest to belong to the published 224-px tiling.
+    """
     import pandas as pd
-    df = pd.read_csv(csv_path, usecols=lambda c: c in ("x", "y"))
-    if not {"x", "y"} <= set(df.columns):
-        raise ValueError(f"{csv_path.name} has no x/y columns")
-    coords = list(zip(df["x"].astype(int).tolist(), df["y"].astype(int).tolist()))
-    m = csv_path.name.split("_tiles_")[1].split("_")[0].split(".")[0]
-    return coords, (int(m) if m.isdigit() else TILE_SIZE)
+    df = pd.read_csv(csv_path)
+    for cx, cy in XY_ALIASES:
+        if cx in df.columns and cy in df.columns:
+            break
+    else:
+        raise ValueError(f"{csv_path.name} has no coordinate columns "
+                         f"(have {list(df.columns)[:8]})")
+    coords = list(zip(df[cx].astype(int).tolist(), df[cy].astype(int).tolist()))
+    name = csv_path.name
+    if "_tiles_" in name:
+        m = name.split("_tiles_")[1].split("_")[0].split(".")[0]
+        if m.isdigit():
+            return coords, int(m)
+    step = _grid_step(df[cx]) if len(coords) > 1 else TILE_SIZE
+    step_y = _grid_step(df[cy]) if len(coords) > 1 else TILE_SIZE
+    import math
+    step = math.gcd(step, step_y) or TILE_SIZE
+    return coords, step
 
 
 @torch.no_grad()
