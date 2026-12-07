@@ -10,8 +10,9 @@
 #     tail -f run_e4.log
 #
 # Every stage is resumable: extraction skips slides that already have an
-# embeddings.npy, and the launcher is invoked with --resume, so an interrupted
-# job can be relaunched with the same command.
+# embeddings.npy, the launcher skips complete (protocol, seed, gene) units and
+# passes --resume to the runner for partial ones, so an interrupted job can be
+# relaunched with the same command.
 #
 # THE INVARIANT THIS SCRIPT EXISTS TO PROTECT. E4 is only interpretable if it
 # differs from the published run in exactly one thing: the encoder. Same tiles,
@@ -111,6 +112,7 @@ BOOT=$(find_helper bootstrap_luad_contrasts.py             || echo "")
 
 SEEDS="42 142 242 342 442"      # the published seeds, so folds match patient for patient
 N_BOOT=2000
+TRAIN_GPUS="${TRAIN_GPUS:-0}"    # the launcher defaults to GPUs 0 1; this DGX node has one H100
 N_SLIDES=458
 
 if [ -f "$VENV" ]; then
@@ -403,13 +405,13 @@ PY
   #    channels, which in $OUT is exactly the 458 (nothing else was extracted).
   log "preflight of the launcher (seeds 42/142/242)"
   python "$LAUNCHER" preflight --root "$ROOT" --runner "$RUNNER" \
-    --data-dir "$OUT" --slide-list "$SLIDES" --stage first3 \
+    --data-dir "$OUT" --slide-list "$SLIDES" --stage first3 --gpus $TRAIN_GPUS \
     || die "launcher preflight"
 
   log "launching the full grid (6 genes x 4 conditions x 5 folds x 5 seeds x 2 protocols)"
   python "$LAUNCHER" run --root "$ROOT" --runner "$RUNNER" \
     --data-dir "$OUT" --slide-list "$SLIDES" \
-    --seeds $SEEDS --protocols patient site --resume \
+    --seeds $SEEDS --protocols patient site --gpus $TRAIN_GPUS \
     || die "run interrupted; relaunch the same command to resume"
 
   # 4. same bootstrap as the published table
@@ -429,7 +431,7 @@ case "${1:-}" in
   preflight) preflight ;;
   status)    log "$(n_extracted)/$N_SLIDES cohort slides extracted in $OUT"
              [ -d "$ROOT" ] && python "$LAUNCHER" status --root "$ROOT" --runner "$RUNNER" \
-               --data-dir "$OUT" --slide-list "$SLIDES" 2>/dev/null ;;
+               --data-dir "$OUT" --slide-list "$SLIDES" --seeds $SEEDS 2>/dev/null ;;
   run)       preflight && run || die "preflight failed, nothing launched" ;;
   *) echo "usage: bash $0 {preflight|status|run}"; exit 2 ;;
 esac
