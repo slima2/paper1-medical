@@ -113,6 +113,12 @@ BOOT=$(find_helper bootstrap_luad_contrasts.py             || echo "")
 SEEDS="42 142 242 342 442"      # the published seeds, so folds match patient for patient
 N_BOOT=2000
 TRAIN_GPUS="${TRAIN_GPUS:-0}"    # the launcher defaults to GPUs 0 1; this DGX node has one H100
+# `train` shards: one launcher per (TRAIN_PROTOCOLS, TRAIN_SEEDS) slice. Each
+# (protocol, seed, gene) writes its own directory, so shards never overlap as
+# long as their slices are disjoint. Each runner holds the fold's bags in RAM
+# (~70 GB float32 for 11M tiles x 1536), so the shard count is bounded by RAM.
+TRAIN_SEEDS="${TRAIN_SEEDS:-$SEEDS}"
+TRAIN_PROTOCOLS="${TRAIN_PROTOCOLS:-patient site}"
 N_SLIDES=458
 
 if [ -f "$VENV" ]; then
@@ -408,13 +414,24 @@ PY
     --data-dir "$OUT" --slide-list "$SLIDES" --stage first3 --gpus $TRAIN_GPUS \
     || die "launcher preflight"
 
-  log "launching the full grid (6 genes x 4 conditions x 5 folds x 5 seeds x 2 protocols)"
+  train
+  bootstrap
+}
+
+train(){
+  log "training protocols=[$TRAIN_PROTOCOLS] seeds=[$TRAIN_SEEDS] (6 genes x 4 conditions x 5 folds each)"
   python "$LAUNCHER" run --root "$ROOT" --runner "$RUNNER" \
     --data-dir "$OUT" --slide-list "$SLIDES" \
-    --seeds $SEEDS --protocols patient site --gpus $TRAIN_GPUS \
+    --seeds $TRAIN_SEEDS --protocols $TRAIN_PROTOCOLS --gpus $TRAIN_GPUS \
     || die "run interrupted; relaunch the same command to resume"
+  log "shard protocols=[$TRAIN_PROTOCOLS] seeds=[$TRAIN_SEEDS] complete"
+}
 
-  # 4. same bootstrap as the published table
+bootstrap(){
+  # 4. same bootstrap as the published table; needs all 1200 units
+  python "$LAUNCHER" status --root "$ROOT" --runner "$RUNNER" \
+    --data-dir "$OUT" --slide-list "$SLIDES" --seeds $SEEDS 2>/dev/null \
+    | grep -q "^TOTAL 1200/1200" || die "grid incomplete; see: bash $0 status"
   log "hierarchical bootstrap"
   python "$BOOT" --results-dir "$ROOT" --multi-seed \
     --required-seeds 5 --n-boot $N_BOOT --out-dir "$NB/bootstrap_e4_uni2h" \
@@ -433,5 +450,7 @@ case "${1:-}" in
              [ -d "$ROOT" ] && python "$LAUNCHER" status --root "$ROOT" --runner "$RUNNER" \
                --data-dir "$OUT" --slide-list "$SLIDES" --seeds $SEEDS 2>/dev/null ;;
   run)       preflight && run || die "preflight failed, nothing launched" ;;
-  *) echo "usage: bash $0 {preflight|status|run}"; exit 2 ;;
+  train)     train ;;
+  bootstrap) bootstrap ;;
+  *) echo "usage: bash $0 {preflight|status|run|train|bootstrap}"; exit 2 ;;
 esac
