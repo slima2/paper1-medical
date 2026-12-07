@@ -60,8 +60,8 @@ def main() -> int:
         for n in missing:
             print(f"  {n}")
         print("\nOn the DGX these are produced by scripts/run_e4_dgx.sh as")
-        print("  bootstrap_e4_uni2h/pooled_oof_aurocs_by_seed.csv")
-        print("  bootstrap_e4_uni2h/hierarchical_contrasts.csv")
+        print("  bootstrap_e4_uni2h/luad_pooled_oof_aurocs_by_seed.csv")
+        print("  bootstrap_e4_uni2h/luad_hierarchical_contrasts.csv")
         return 0
 
     old, new = means(OLD_AUROC), means(NEW_AUROC)

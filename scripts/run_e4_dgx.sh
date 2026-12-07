@@ -419,8 +419,8 @@ PY
     | tee "$NB/bootstrap_e4_uni2h.log"
 
   log "DONE. Download to paper1_medical/data/ as e4_uni2h_*:"
-  log "  $NB/bootstrap_e4_uni2h/pooled_oof_aurocs_by_seed.csv"
-  log "  $NB/bootstrap_e4_uni2h/hierarchical_contrasts.csv"
+  log "  $NB/bootstrap_e4_uni2h/luad_pooled_oof_aurocs_by_seed.csv"
+  log "  $NB/bootstrap_e4_uni2h/luad_hierarchical_contrasts.csv"
   log "then locally:  python scripts/readjudicate_e4.py"
 }
 
