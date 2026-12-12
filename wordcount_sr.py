@@ -105,8 +105,9 @@ for base in SR_BUILD:
     if not os.path.exists(f):
         continue
     s = _nocomment(open(f, encoding="utf-8").read())
-    if base != "09_supplementary_SR":
-        collect_cites(s, cites)
+    if base == "09_supplementary_SR":
+        continue
+    collect_cites(s, cites)
     inputs.update(re.findall(r"\\input\{([^}]*)\}", s))
 
 for rel in sorted(inputs):
