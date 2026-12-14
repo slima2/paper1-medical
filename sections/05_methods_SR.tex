@@ -72,7 +72,9 @@ LUAD-relevance and prevalence $\geq 5\%$ in the cohort
 \textit{TP53} (49.6\%, $n_+\!=\!227$), \textit{EGFR}
 (15.5\%, $71$), \textit{KRAS} (27.5\%, $126$), \textit{STK11}
 (12.9\%, $59$), \textit{KEAP1} (18.6\%, $85$) and
-\textit{RBM10} (7.0\%, $32$). The lower rates that appear against the
+\textit{RBM10} (7.0\%, $32$); every per-gene contrast is computed over
+patients, among whom the positives number $220$, $67$, $124$, $58$, $79$
+and $30$ in the same order. The lower rates that appear against the
 $687$-image inventory are diluted by the squamous cases and normal
 sections excluded above.
 
@@ -116,7 +118,9 @@ A per-slide Otsu tissue mask discarded blank or background tiles
 Per-tile pen-marker, blur and artefact checks were re-applied at
 the tile level.
 A 4-channel input ($\text{RGB}\,+\,\text{tissue-mask}$) was passed
-to the encoder.\cite{wang2022ctranspath}
+to the \ctranspath{} encoder of the embedding channel, which was trained
+with that input (next section);\cite{wang2022ctranspath} UNI2-h
+(Supplementary Note~8) receives RGB only.
 
 % =====================================================================
 \subsection*{Pattern classifier (Artefact 1)}
@@ -151,11 +155,19 @@ channel used downstream.
 % =====================================================================
 
 \paragraph{Tile representation.}
-For each slide we retained the top $200$ tiles by encoder
-embedding norm to keep the bag size constant.
-Each tile contributed a $512$-d \ctranspath{} embedding
+Each slide's bag holds every tile retained by the filters above (about
+$24{,}000$ per slide on average); during training a random subset of at
+most $4{,}096$ tiles is drawn from a bag at each pass, and every tile is
+scored at evaluation.
+Each tile contributed a $512$-d embedding
 $\mathbf{e}\in\mathbb{R}^{512}$ and a $6$-d pattern probability
-$\mathbf{p}\in\Delta^5$.
+$\mathbf{p}\in\Delta^5$. The embedding is not the published \ctranspath{}
+output: it is the backbone of the pattern classifier above, fine-tuned end
+to end on the ANORAK tiles, followed by that classifier's $512$-d
+projection. The embedding channel has therefore been trained to make the
+vocabulary decodable, which favours a redundancy reading of
+$\mathrm{B3}-\mathrm{B2}$; the UNI2-h arm of Supplementary Note~8, an
+encoder that never saw the vocabulary, is the control for that.
 Four conditions were ablated as inputs:
 B2 ($512$-d embeddings only to
 gated ABMIL\cite{ilse2018attention}); B3 ($6$-d pattern
@@ -184,8 +196,8 @@ their raw $[0,1]$ scale beside a $512$-d embedding and the head does
 not read them; the semi-synthetic benchmark of Supplementary Note~7
 found this and the rescaling, which leaves the architecture untouched,
 was validated there before the LUAD arm
-was scored. Hidden dim $128$, two-layer attention; $\approx 199{,}553$
-parameters total.
+was scored. Hidden dimension $256$, attention dimension $128$, two-layer
+attention; $\approx 199{,}553$ parameters total.
 
 \paragraph{FC-MIL (2-additive fuzzy Choquet).}
 The slide-level pattern vector $\mathbf{P}\in\Delta^5$ is first mapped
@@ -208,19 +220,22 @@ g(A) = \sum_{k\in A}\phi_k \;+\; \sum_{\{j,k\}\subseteq A} I_{jk},
 \qquad A \subseteq \{1,\ldots,6\},
 \label{eq:fuzzy_measure}
 \end{equation}
-where the singletons $\phi_k$ are Shapley
-values~\cite{shapley1953value} (intrinsic contribution of pattern
-$k$) and $I_{jk}$ are pairwise interaction indices
+where the singletons $\phi_k$ are the M\"obius masses of the measure
+(intrinsic contribution of pattern $k$; its Shapley
+value\cite{shapley1953value} is $\phi_k+\tfrac12\sum_{j\neq k}I_{jk}$)
+and $I_{jk}$ are pairwise interaction indices
 (positive $\Rightarrow$ synergy, negative $\Rightarrow$ redundancy).
 We parameterise the singletons via a softmax
 $\phi_k = e^{\psi_k}/\sum_l e^{\psi_l}$ on a learnable vector
 $\psi\in\mathbb{R}^{6}$; the interactions are stored as a learnable
-upper-triangular matrix with an $L_1$ sparsity prior
-$\mathcal{R}_\text{int}=\lambda_I\sum_{j<k}|I_{jk}|$ and a soft
-monotonicity penalty
+upper-triangular matrix, centred to sum to zero so that $g(N)=1$ and
+rescaled so that no pattern's negative interactions exceed its singleton,
+which keeps $g$ monotone. An $L_1$ sparsity prior
+$\mathcal{R}_\text{int}=\lambda_I\sum_{j<k}|I_{jk}|$ ($\lambda_I=10^{-4}$)
+and a monotonicity penalty
 $\mathcal{R}_\text{mono} =
-\sum_{A\subseteq B}\max(0,\,g(A)\!-\!g(B))$
-sampled by Monte Carlo at every batch.
+\sum_{A\subseteq B}\max(0,\,g(A)\!-\!g(B))$ (weight $10^{-2}$), evaluated
+exactly over the $2^6$ subsets at every step, are added to the loss.
 
 For the membership vector sorted in ascending order
 $\mu_{(1)}\!\leq\!\mu_{(2)}\!\leq\!\cdots\!\leq\!\mu_{(6)}$, the discrete
@@ -242,9 +257,9 @@ the fuzzy measure and the head train at ten times the base learning
 rate. Two consequences follow. $\fcmil{}-\mathrm{B2}$ is literally the
 contribution of the Choquet term, since the embedding branch is B2. And
 the head must not start at zero: with $\mathbf{w}=\mathbf{0}$ the
-gradient reaching the fuzzy measure is identically zero, so a measure
-initialised additive can never grow the interaction that reads a
-conjunction (Supplementary Note~7, where the zero-initialised form is
+gradient reaching the fuzzy measure is zero at initialisation and grows
+only as $\mathbf{w}$ does, so a measure initialised additive grows the
+interaction that reads a conjunction erratically at best (Supplementary Note~7, where the zero-initialised form is
 recorded and the one used here was validated).
 \fcmil{} is the architectural primitive that exposes
 pattern--pattern interactions as the $15$ scalars $I_{jk}$ for
@@ -324,7 +339,7 @@ channel has nothing left to recover; regime~(ii) says $\mathbf{E}$ falls
 short of it and $\mathbf{P}$ restores part of the shortfall;
 regime~(iii) says $\mathbf{P}$ restores none of it, which condemns the
 vocabulary and not the tissue. \textit{STK11} is the illustration: the
-encoder alone reaches $0.591$ on the same slides against $0.499$ for the
+encoder alone reaches $0.591$ on the same slides against $0.498$ for the
 vocabulary alone, a gap whose interval excludes zero, so the modality
 plainly carries something, and the remedy---tumour-infiltrating
 lymphocytes, budding, tumour--stroma ratio---is a new vocabulary over
@@ -344,9 +359,12 @@ has been reached rather than as a proof, and its remedy---a source
 outside the modality altogether---follows from the evidence either way.
 Glioma MGMT is the only target in this work whose total sits at the
 floor under every condition. For \textit{KEAP1} the case that the limit
-is the modality rather than the vocabulary rests on the biochemical
+is the modality rather than the vocabulary rested on the biochemical
 nature of the NRF2 axis and on both single-channel conditions sitting at
-chance, not on a total at the floor, and we present it on that basis.
+chance under \ctranspath{}; the second leg does not survive the encoder
+ablation, in which UNI2-h alone reaches $0.583$ (Supplementary Note~8),
+so for \textit{KEAP1} the limit is the vocabulary and this encoder, not
+the modality.
 
 The same inequality has been invoked for \emph{molecular translators}
 in which the translated representation \emph{replaces} its
@@ -376,14 +394,15 @@ level of B2 and, through the Conclusive threshold of
 Conclusive; it cannot narrow a contrast interval, because the
 between-seed and between-patient variance that sets the width is a
 property of the cohort, not of the representation. The encoder is
-therefore held fixed, and it is \ctranspath{} because the two channels
+therefore held fixed in the primary analysis and varied once below, and
+it is \ctranspath{} because the two channels
 must be deterministic functions of the same slide for
 \cref{eq:modality_ceiling} to hold and \ctranspath{} is the encoder the
 pattern classifier and the released tooling were built on. \emph{Scarce}
 is, correspondingly, a statement about resolution rather than about the
 field: $444$ patients is one to two orders of magnitude below the
 $9{,}000$--$13{,}400$ that \cref{tab:design_power} gives for resolving
-a mid-range aggregator gain, and every public histology-to-genotype
+a mid-range conditional aggregator gain, and every public histology-to-genotype
 cohort is of that order. We tested the argument by re-running the four
 conditions with UNI2-h,\cite{chen2024uni} a $1{,}536$-d ViT-H/14, in
 place of \ctranspath{}, with tiles, pattern channel, labels, folds,
@@ -396,7 +415,12 @@ against $0.061$, no fusion contrast resolves a gain and none is
 equivalent, so no gene acquires a regime. The one fusion loss of
 \cref{tab:luad_contrasts}, \fcmil{}$-$B2 on \textit{EGFR}, does not
 resolve under UNI2-h, which places it in the aggregator--encoder pair
-rather than in the gene.
+rather than in the gene. One read does move, and it is a level read:
+\textit{KEAP1}, at chance on both channels under \ctranspath{}, reaches
+B2 $=0.583$ under UNI2-h while the vocabulary channel stays at chance,
+so its B3$-$B2 interval now excludes zero ($-0.098$
+$[-0.173,\,-0.023]$, patient-preserved) and its empty atom is the
+vocabulary's rather than the modality's.
 
 \paragraph{Correspondence with the Choquet interaction index.}
 For a $2$-additive fuzzy measure, \cref{eq:fuzzy_measure} assigns
@@ -495,11 +519,15 @@ level-based assignment below already does, is not a formality: where the
 vocabulary is the stronger arm a fusion head can clear B2 while trailing
 B3, and a decider that never looks at B3 reads that as complementarity
 when the honest read is that fusion loses to the better channel. The
-distinction is inert in everything reported here---B2 leads B3 in
-fourteen of the fifteen cells, and in the exception
-(\textit{KEAP1} site-preserved, $\mathrm{B3}-\mathrm{B2}=+0.006$ with an
-interval spanning zero) both fusion arms trail both channels---so no
-interval or verdict in this paper turns on it. We state it because the
+distinction is inert in the TCGA reads---B2 leads B3 in eleven of the
+twelve cells under either encoder, and in each exception (\textit{KEAP1}
+site-preserved under \ctranspath{}, $\mathrm{B3}-\mathrm{B2}=+0.006$;
+\textit{RBM10} site-preserved under UNI2-h, $+0.026$) the interval spans
+zero and no fusion gain resolves---so no TCGA interval or verdict turns on
+it. In the CPTAC refit B3 edges B2, and the decider against the stronger
+channel is $+0.031$ natively and $+0.062$ field-of-view matched, smaller
+than the $\mathrm{PI}-\mathrm{B2}$ values reported there and equally
+unresolved. We state it because the
 rule is meant to transfer, and a cohort whose vocabulary outperforms its
 encoder is the case in which the unqualified form misfires. Regimes~(i)
 and~(iii) make the opposite claim, that \emph{no} contrast is meaningful,
@@ -522,8 +550,9 @@ $\delta\!=\!0.05$, both the same gene, but those margins sit above the median
 and the largest aggregator gain in the audited literature respectively, so
 either would certify as equivalent a difference this field reports as real
 (\cref{tab:threshold_sensitivity}). What binds at this cohort size is
-interval width rather than the margin: the median cell would need roughly
-$10{,}000$ patients before equivalence could be certified at $\pm0.02$, which
+interval width rather than the margin: the seven certifiable cells would
+need $1{,}200$ to $21{,}400$ patients (median about $6{,}700$) before
+equivalence could be certified at $\pm0.02$, and the other five none, which
 is the same order as the conditional regime test
 (\cref{tab:design_power}). The framework is therefore adjudicable, but not at
 this $n$, and we state that as a design property rather than leaving it for
@@ -632,9 +661,10 @@ recommendation is therefore attached to a contrast, never to a target's
 \emph{The assignment.} The additive sub-form (ii-a) is declared when
 $\mathrm{PI}\!>\!\max(\mathrm{B2},\mathrm{B3})$ while $\mathrm{FC}$ does
 not exceed $\mathrm{PI}$ and no pair interaction clears the floor.
-Regime~(i) holds when no fusion arm adds to either single channel and
-$I_{jk}\!\le\!0$, and regime~(iii) when in addition the vocabulary-side
-atoms are empty, in the sense set out below.
+Regime~(i) holds when no fusion arm adds to either single channel,
+$I_{jk}\!\le\!0$ and the vocabulary channel alone carries the target;
+regime~(iii) holds under the same fusion conditions when instead the
+vocabulary-side atoms are empty, in the sense set out below.
 
 The non-additive sub-form (ii-b) carries a stricter criterion. An unconditional
 $\mathrm{FC}\!>\!\mathrm{PI}$ with $\max_{j<k}I_{jk}>0$ is not
@@ -691,7 +721,10 @@ for the taxonomy as a whole: what the KRAS case establishes is that
 regime~(ii) is verdict-independent, not that every boundary is. For
 \textit{KEAP1} the separation is additionally supported from outside the
 model, since the NRF2 axis the gene acts on is biochemical rather than
-morphological, which is evidence no fitted model supplies.
+morphological, which is evidence no fitted model supplies; under UNI2-h
+the embedding channel leaves chance on \textit{KEAP1} while the
+vocabulary channel does not, which moves the gene from the modality
+ceiling towards a label-space mismatch.
 
 The second collision conditions every reading of an empty vocabulary-side
 atom, and it is not resolvable from the four conditions at all: a
@@ -870,8 +903,9 @@ other way either.
 
 The refit is within-cohort cross-validation and therefore establishes
 that CPTAC slides carry the signal, not that one model serves both
-cohorts. Regime adjudication follows the noise-aware rule above: the
-deciding contrast $\piabmil{}-\mathrm{B2}$ is $+0.032$ with a
+cohorts. Regime adjudication follows the decision logic of the
+noise-aware rule above, with a paired patient bootstrap in place of the
+seed-and-patient one: the deciding contrast $\piabmil{}-\mathrm{B2}$ is $+0.032$ with a
 $2000$-sample paired-bootstrap $95\%$ CI of $-0.041$ to $+0.102$
 natively, and $+0.073$ ($-0.038$ to $+0.174$) under field-of-view
 matching. Both span zero, so the point-estimate read of (ii-a) is
@@ -888,13 +922,31 @@ the order of $500$ genotyped patients.
 \subsection*{Statistical analyses}
 % =====================================================================
 
-Five-fold patient-stratified cross-validation; folds were
-created with mutation-stratified shuffling at the patient level to
-preserve gene prevalence.
-Per-fold metrics: \auroc{} (primary, prevalence-invariant),
-\auprc{} (secondary, prevalence-sensitive),
-positive class operating thresholds via Youden's
-$J$.
+\paragraph{Training and cross-validation.}
+Outer folds are five group-disjoint, mutation-stratified folds
+(\texttt{StratifiedGroupKFold}), grouped by patient under the
+patient-preserved protocol and by TCGA tissue-source site under the
+site-preserved one, redrawn per gene with every test fold containing both
+classes. Within each outer training set an inner group-disjoint split of
+about $15\%$ (one of seven stratified group folds) serves only for early
+stopping, so the outer test fold is scored once. All four conditions share
+one training loop: AdamW (learning rate $10^{-4}$, weight decay
+$10^{-5}$; the fuzzy measure and the \fcmil{} head at ten times that rate
+without weight decay), cosine decay to $10^{-6}$ over at most $50$ epochs,
+one bag per step, binary cross-entropy with positive-class weight
+$n_-/n_+$, gradient-norm clipping at $5$ and dropout $0.25$; early
+stopping keeps the state with the best inner-split \auroc{} (patience
+$15$ epochs). The reported metric is the pooled out-of-fold \auroc{} of
+each seed, aggregated to the patient; it is the only metric reported.
+
+\paragraph{Estimation floor.}
+A target's level is treated as estimable when it has at least $n_+\!=\!32$
+positive patients. The floor is a convention fixed by the smallest
+positive set of the TCGA arm, below which the across-seed spread rather
+than the contrast dominates every read (\textit{RBM10}: $32$ slides but
+$30$ patients, hence an estimation-floor case); it is used to decide which
+CPTAC targets are reported (\cref{tab:cptac_power}), never to assign a
+regime.
 
 \paragraph{Conclusive verdict criterion.}
 The cohort-level Conclusive/Inconclusive flag
@@ -905,15 +957,16 @@ The cohort-level Conclusive/Inconclusive flag
 \label{eq:conclusive_verdict}
 \end{equation}
 where $\auroc_s^{(\mathrm{gene})}$ is the pooled out-of-fold AUROC of
-seed $s$ under the best MIL aggregator for that gene, the quantity whose
+seed $s$ under the best of the four conditions for that gene, the quantity whose
 across-seed mean and spread \cref{tab:mutation_luad_resultssec} reports.
 The cut is the conventional lower bound of \emph{acceptable discrimination}
 for a fitted model,\cite{hosmer2000applied} and we treat it as a convention
 rather than a derived quantity. It is therefore reported together with its
 sensitivity: no LUAD target is Conclusive at $0.75$ or at $0.70$; lowering the
 cut to $0.65$ flips \textit{TP53} on the patient-preserved protocol alone
-($0.661$), and only at $0.60$ do \textit{TP53} and \textit{STK11} clear it
-under both protocols (\cref{tab:threshold_sensitivity}). That no target in this cohort is
+($0.661$), and only at $0.60$ does \textit{TP53} clear it under both
+protocols and \textit{STK11} under the site-preserved one
+(\cref{tab:threshold_sensitivity}). That no target in this cohort is
 resolved is therefore a property of the estimates rather than of the
 threshold, across the whole range a reader might reasonably prefer.
 It is, however, a property of the encoder: with UNI2-h in place of
@@ -924,7 +977,7 @@ This is a population-level signal-presence flag, \emph{not} a
 per-slide confidence threshold; the per-slide $P$-value (the
 softmax-normalised mutation probability of the gene-specific head)
 is reported independently and inherits the calibration of the
-underlying \piabmil{} or \fcmil{} classifier.
+condition that produces it.
 
 \paragraph{Scope of the verdict.}
 \Cref{eq:conclusive_verdict} thresholds a cohort mean, so the verdict is
@@ -970,10 +1023,13 @@ study and no claim about it is made.
 % =====================================================================
 
 All experiments were run on a single H100 GPU (training) and
-a T4 GPU (inference; the live \lchai{} deployment).
-PyTorch 2.x, CTransPath checkpoint as published.\cite{wang2022ctranspath}
+a T4 GPU (inference; the live deployment of the released tooling,
+\lchai{}).
+PyTorch 2; the embedding channel starts from the published \ctranspath{}
+checkpoint\cite{wang2022ctranspath} and is fine-tuned as described above.
 The encoder ablation of Supplementary Note~8 used the released UNI2-h
-weights\cite{chen2024uni} through \texttt{timm} (fp16 inference,
+weights (\url{https://huggingface.co/MahmoodLab/UNI2-h}, gated access;
+the model extends UNI\cite{chen2024uni}) through \texttt{timm} (fp16 inference,
 $224$-pixel tiles at the published coordinates) and the same seeds.
 Seeds: 42, 142, 242, 342 and 442 for the five-seed mutation arm of
 \cref{tab:mutation_luad_resultssec,tab:luad_contrasts}; the three-seed
@@ -999,8 +1055,8 @@ language model, and no language model is an author.
 % =====================================================================
 
 The TCGA-LUAD cohort is a publicly available, de-identified
-research dataset published under the controlled-access policy of
-the NIH Genomic Data Commons.\cite{tcga2014luad}
+research dataset whose slides and masked somatic mutation calls are
+open-access data of the NIH Genomic Data Commons.\cite{tcga2014luad}
 The CPTAC-LUAD, TCGA-LGG/GBM, BraTS~2021 and PTB-XL cohorts of the
 cohort-transfer and cross-domain arms are likewise public and
 de-identified.

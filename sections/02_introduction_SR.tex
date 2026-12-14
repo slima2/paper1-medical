@@ -86,16 +86,17 @@ evaluated.
 Two features of the evidence shape every claim.
 First, the cohorts are the public ones---$444$ genotyped lung
 adenocarcinoma patients with $30$ to $220$ positives per gene, $106$ in
-the external cohort, $577$ glioma cases---and at these sizes no
-aggregator gain of the magnitude this literature reports
-($0.008$--$0.046$ \auroc{}) is resolvable (\cref{tab:design_power}).
+the external cohort, $577$ glioma cases---and at these sizes the typical
+aggregator gain this literature reports (median $0.016$ \auroc{}) is
+unresolvable (\cref{tab:literature_power_audit}).
 \emph{Scarce} is therefore a statement about resolution, not about the
 cohort everyone uses: $444$ patients is the standard public LUAD cohort,
-and resolving a mid-range gain would take $9{,}000$--$13{,}400$. For
+and resolving a mid-range conditional gain would take $9{,}000$--$13{,}400$
+(\cref{tab:design_power}). For
 the same reason a newer foundation encoder does not settle the reads:
 every LUAD read is decided by the \emph{width} of a contrast interval,
 which shrinks with cohort size, not by the \emph{level} of the encoder
-baseline. Replacing the encoder with UNI2-h raised that level and left
+baseline. Replacing the encoder with UNI2-h\cite{chen2024uni} raised that level and left
 the width unchanged (Supplementary Note~8). Where a cohort cannot
 adjudicate, the instrument returns the sample size that could; where
 every condition, the encoder alone included, sits at chance, it says so
@@ -133,7 +134,7 @@ $0.04$--$0.10$ \auroc{} per target and no deciding contrast clears that;
 the reads are directional, with the cohort size confirmation would
 require. The decomposition nonetheless separates kinds of
 failure that one cohort-average number conflates: \textit{KEAP1} is at
-chance on both channels, \textit{RBM10} is unestimable at $30$
+chance on both channels under \ctranspath{}, \textit{RBM10} is unestimable at $30$
 positives, and the conditional test of a \textit{KRAS} synergy returns a
 warranted null. In glioma MRI the same instrument declines
 \textit{MGMT} at full power on $577$ cases; in the
@@ -154,13 +155,15 @@ rather than a cohort mean.
   driver mutations; the per-target \auroc{} measures translational
   faithfulness averaged over the cohort. \textbf{b}, The two channels the
   aggregator receives. The morphology channel carries \ctranspath{} tile
-  embeddings $\mathbf{h}_i$ into a gated-attention aggregator
-  (\piabmil{}); the composition channel carries the $6$-d fuzzy pattern
-  probabilities $\mathbf{p}_i$ into a $2$-additive Choquet integral
-  (\fcmil{}). The two are disjoint until the classifier head, which is
-  what makes \cref{eq:pid} well posed as a statement about two sources:
-  neither channel can route information through the other, so an empty
-  pattern-side atom cannot be an artefact of the architecture. Only the
+  embeddings $\mathbf{e}_i$ into a gated-attention aggregator; the
+  composition channel carries the $6$-d fuzzy pattern probabilities
+  $\mathbf{p}_i$ into a $2$-additive Choquet integral. Alone they are the
+  single-channel conditions B2 and B3; \piabmil{} concatenates them per
+  tile, and \fcmil{} keeps them disjoint until the classifier head, which
+  is what makes \cref{eq:pid} well posed as a statement about two sources:
+  in the single-channel conditions neither channel can route information
+  through the other, so an empty pattern-side atom cannot be an artefact
+  of the architecture. Only the
   vocabulary and the encoder change when the framework moves to glioma MRI
   or to the electrocardiogram (\cref{fig:pipeline_glioma,fig:pipeline_ecg}).}
   \label{fig:framework}

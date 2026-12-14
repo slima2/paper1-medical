@@ -16,18 +16,18 @@
 %    tab:controls and is not discussed;
 %  - the per-slide explanation tooling is described in Methods as released
 %    software and is not a result.
-%  Display items here: Table 1, Table 2, Table 3 (Fig. 1 is in the
+%  Display items here: Tables 1--4 (Fig. 1 is in the
 %  Introduction).
 
 \section*{Results}
 
-\subsection*{One contrast resolves; the per-gene reads do not}
+\subsection*{Two kinds of contrast resolve; no regime does}
 
 Quality filtering left $687$ analysable TCGA-LUAD images, but that
 inventory is not a LUAD cohort: restricting to adenocarcinoma cases with
 a mutation call and excluding solid-tissue-normal sections leaves $458$
 tumour slides from $444$ patients across $33$ sites (Methods).
-Prevalences span sevenfold, \textit{TP53} at $49.6\%$
+Slide-level prevalences span sevenfold, \textit{TP53} at $49.6\%$
 to \textit{RBM10} at $7.0\%$.
 
 Four conditions were ablated against a common \ctranspath{}
@@ -38,7 +38,7 @@ B2, \abmil{} on embeddings; B3,
 \fcmil{}, the $2$-additive Choquet head. Each ran under nested
 cross-validation---early stopping on an inner split, the outer fold
 scored once---across five seeds and two outer protocols, patient- and
-site-preserved, for $1{,}200$ gene--condition--fold units. Contrasts are
+site-preserved, for $1{,}200$ seed--protocol--gene--condition--fold units. Contrasts are
 adjudicated by a hierarchical bootstrap over seeds and patients,
 site-clustered under the site protocol (Methods).
 
@@ -81,7 +81,7 @@ also resolves, and against the aggregator: \fcmil{}$-$B2 on
 fusion contrast (\piabmil{}$-$B2, \fcmil{}$-$B2,
 \fcmil{}$-$\piabmil{}) resolves on any gene under either protocol, and
 no equivalence is established either, at the $\pm0.02$ margin the
-regime reads require (\cref{tab:luad_contrasts,tab:design_power}).}
+regime reads require (\cref{tab:luad_contrasts,tab:threshold_sensitivity}).}
 \label{tab:mutation_luad_resultssec}
 \end{table}
 
@@ -91,7 +91,9 @@ regime reads require (\cref{tab:luad_contrasts,tab:design_power}).}
 \caption{\textbf{Every contrast the regime rule reads, with its
 interval.} For each gene and outer protocol, the four between-condition
 contrasts of the noise-aware rule (Methods): \piabmil{}$-$B2 decides
-additive complementarity (ii-a); \fcmil{}$-$B2 together with
+additive complementarity (ii-a), and equals the rule's
+\piabmil{}$-\max(\mathrm{B2},\mathrm{B3})$ in every cell where B2 leads,
+eleven of twelve; \fcmil{}$-$B2 together with
 \piabmil{}$-$B2 must fall inside $\pm0.02$ for an equivalence read of
 regime (i) or (iii); \fcmil{}$-$\piabmil{} decides the non-additive
 sub-form (ii-b); and B3$-$B2 measures what the vocabulary omits. Each
@@ -121,8 +123,8 @@ $458$ tumour slides from the $62$ solid-tissue-normal sections the
 cohort excludes reaches $0.976\pm0.004$ on B2 and $0.968\pm0.013$
 site-preserved. The pattern channel clears chance too
 ($0.800\pm0.022$), so its near-chance mutation values are an absent
-signal, not a broken classifier. \textit{TP53} replicates the main arm
-on fresh seeds ($0.672\pm0.032$). A cohort separable at $0.98$ on
+signal, not a broken classifier. \textit{TP53} reads $0.672\pm0.032$
+on the same three seeds. A cohort separable at $0.98$ on
 morphology stops at $0.66$ on genotype.
 
 \subsection*{Three kinds of failure behind one Inconclusive label}
@@ -164,13 +166,13 @@ $-0.039$, all five seeds agreeing, and the pair it does select changes
 with the protocol, leaving no stable morphological hypothesis
 (\cref{tab:kras_interactions}). We tested the predicted pair anyway. A
 cohort-wide contrast cannot test a conditional statement, so
-we cut the $444$ patients into terciles of per-slide co-activation
+we cut the $444$ patients into terciles of patient-level co-activation
 $\min(f_{\text{lep}}, f_{\text{sol}})$, using no mutation-side quantity.
 The pair co-occurs in $452$ of $458$ slides but at low magnitude
 (median $0.005$), leaving no discrete subpopulation to isolate,
 although co-activation tracks KRAS descriptively
 ($\auroc\!=\!0.582$; prevalence $22.3\%$ to $33.1\%$ across terciles,
-risk ratio $1.56$ $[1.07,\,2.29]$). The
+risk ratio $1.48$ $[1.02,\,2.17]$). The
 conditional test returns nothing (\cref{tab:kras_coactivation}): no
 stratum interval excludes zero under either protocol, and the
 high${-}$low difference is $-0.024$ $[-0.117,\,{+}0.072]$
@@ -201,9 +203,8 @@ microenvironment\cite{skoulidis2018stk11pd1} that an ontology built for
 tumour-cell growth patterns cannot name. KEAP1 is a stronger null than
 the regime allows: every condition sits at or below $0.49$ under both
 protocols, so the NRF2 oxidative-stress
-axis\cite{li2011keap1papillary} is invisible not merely to the
-vocabulary but to the encoder---the LUAD analogue of the MGMT result
-below. RBM10 (best $0.542$) is a \emph{collapse to prior} at
+axis\cite{li2011keap1papillary} is invisible to the vocabulary and
+to this encoder, though UNI2-h lifts B2 to $0.58$ (Supplementary Note~8). RBM10 (best $0.542$) is a \emph{collapse to prior} at
 $n_+\!=\!30$, where the across-seed spread exceeds every contrast we
 would want to read.
 
@@ -212,13 +213,13 @@ failure that a leaderboard reports as one number. KEAP1 and RBM10 sit
 within $0.05$ \auroc{} on B2 and both would be called
 Inconclusive, yet they prescribe opposite next experiments: KEAP1's
 two channels are both at or below $0.49$, so more LUAD slides will not
-help and the deficit is the source modality; RBM10 is unestimable
+help and the deficit is the representation; RBM10 is unestimable
 rather than empty, its across-seed spread of $\pm0.031$ to $\pm0.055$
 at $n_+\!=\!30$ swamping the $\pm0.02$ contrasts, so the deficit is
 cohort size. KRAS adds a third kind, its pattern side tracking the
 target while the aggregator sits at
 chance. One Inconclusive label thus covers three states---empty,
-unestimable, unconverted---calling for a new modality, a larger cohort,
+unestimable, unconverted---calling for a new representation, a larger cohort,
 and one larger by an order of magnitude (\cref{tab:design_power}).
 
 \subsection*{The procedure transfers; the predictor does not}
@@ -265,7 +266,7 @@ $\pm0.02$ with intervals of half-width ${\approx}0.008$ over five seeds
 and $18{,}869$
 patients, so regime~(i) is adjudicated here---the one cohort in this
 work large enough to certify it---with the encoder-saturated signature
-that TP53 and EGFR show directionally in LUAD. The four fusion
+that TP53 shows directionally in LUAD. The four fusion
 contrasts lie between $+0.000$ and $+0.003$, upper bounds at most
 $+0.011$ (\cref{tab:crossdomain_contrasts}): no gain
 excludes zero and none approaches the $0.02$ this literature claims for
@@ -275,8 +276,8 @@ fusion ($\fcmil{}-\piabmil{}$ $-0.003$ and $-0.000$): the negative
 result the model-side signature is designed to report. The same cohort
 reproduces the one LUAD fusion loss in mirror image: with a diagnostic
 family as target, so that the vocabulary rather than the encoder
-carries the signal, every learned fusion arm trails it by
-$0.056$--$0.069$, five seeds of five (Supplementary Note~6). A fusion
+carries the signal, both fusion arms trail it by
+$0.025$--$0.069$, five seeds of five (Supplementary Note~6). A fusion
 head degrading the dominant channel is thus measured where the cohort
 is not scarce; in LUAD it depends on the encoder.
 
@@ -286,7 +287,7 @@ positive-set size the cohort can estimate (\cref{tab:cptac_power}). \textit{TP53
 \auroc{} falls from $0.661$ to
 $0.53$ ($95\%$ CI $0.42$--$0.64$), an interval excluding the TCGA point
 estimate; Reinhard stain normalisation does not recover it, so a global
-colour cast is not the driver. Both cohorts return Inconclusive, so what
+colour cast is not the driver. Under \ctranspath{} both cohorts return Inconclusive, so what
 the transfer establishes is not a change of verdict but that the value
 itself does not survive the move. Re-fitting the
 four conditions inside CPTAC with only the representation carried over
@@ -309,7 +310,7 @@ at full power and the regime is read from levels.
 state with the graded SCP-ECG statements: the one cohort in which the
 equivalence condition of the rule is met. \textbf{c}, Cohort transfer from
 TCGA-LUAD to CPTAC-LUAD. Only the vocabulary and the encoder change
-between panels; the four conditions, the directional regime rule and the
+between panels \textbf{a} and \textbf{b}, and only the cohort in \textbf{c}; the four conditions, the directional regime rule and the
 Conclusive/Inconclusive threshold are identical throughout, which is the
 precise sense in which the procedure rather than the model transfers.
 The contrasts from which the regimes are read are

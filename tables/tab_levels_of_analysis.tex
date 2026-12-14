@@ -14,7 +14,7 @@
 \midrule
 Population
   & gene $\times$ cohort (6)
-  & Mean $\auroc$ over the five folds, \auprc{}, the \pid{} atoms of
+  & Seed-mean pooled out-of-fold $\auroc$, \auprc{}, the \pid{} atoms of
     \cref{eq:pid} (read from model-side signatures, not estimated
     numerically), the regime assignment, and the
     Conclusive/Inconclusive verdict of \cref{eq:conclusive_verdict}
@@ -58,9 +58,11 @@ the cohort mean cannot separate: information absent at every level
 (strict untranslatability, the KEAP1 candidate); information present
 in a morphologically defined \emph{subpopulation} and therefore
 diluted in the cohort average (KRAS, where the cohort mean is $0.517$
-yet TCGA-55-7815 carries $P=0.965$ with a coherent
-lepidic$\times$solid Choquet readout); information present but
-unestimable at the available positive-set size (RBM10, $n_+=32$); and a
+yet TCGA-55-7815 carries $P=0.965$ with a per-slide Choquet--Shapley
+read-out that localises its evidence, although the shared
+lepidic$\times$solid interaction index is itself negative); information
+present but unestimable at the available positive-set size (RBM10, $30$
+positive patients); and a
 \emph{heterogeneous target}, in which the gene-level label unions
 variants with different morphological correlates whose signals partly
 cancel in the mixture. The last is the same dilution mechanism as the

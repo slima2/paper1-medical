@@ -20,7 +20,7 @@
   \textbf{($95\%$ CI)} & \textbf{AUROC} & \textbf{AUROC} \\
 \midrule
 \textit{TP53}$^\dagger$  & (i) directional  & $0.661$ & $55$ & $0.53$ ($0.42$--$0.64$) & $0.48$ & $0.49$ \\
-\textit{EGFR}            & (i) contradicted & $0.582$ & $36$ & $0.57$ ($0.45$--$0.70$) & $0.57$ & $0.55$ \\
+\textit{EGFR}            & \makecell{(i) contradicted\\{\scriptsize under \ctranspath{}}} & $0.582$ & $36$ & $0.57$ ($0.45$--$0.70$) & $0.57$ & $0.55$ \\
 \textit{KRAS}            & (ii-b) not supp. & $0.517$ & $32$ & $0.59$ ($0.48$--$0.71$) & $0.59$ & $0.57$ \\
 \textit{STK11}           & (iii) directional& $0.591$ & $20$ & $0.46$ ($0.34$--$0.59$) & $0.48$ & $0.43$ \\
 \textit{KEAP1}           & encoder-ceiling null & $0.488$ & $12$ & $0.43$ ($0.23$--$0.64$) & $0.41$ & $0.50$ \\
@@ -31,7 +31,8 @@
 $^\dagger$\textit{TP53} ($n_+\!=\!55$) and \textit{EGFR} ($n_+\!=\!36$)
 clear the $n_+\!=\!32$ estimation floor in the
 genotyped-with-imaging subset ($n\!=\!106$), and \textit{KRAS} sits
-exactly at it; the remaining rows are underpowered
+at the floor ($n_+\!=\!32$, which the $n_+\!\geq\!32$ rule admits); the
+remaining rows are underpowered
 and their near-chance values are, as pre-registered, statements about power.
 CPTAC AUROC is the patient-level read-out (slides mean-pooled, the
 pre-registered aggregation) with a $2000$-sample bootstrap $95\%$ CI; the
@@ -42,7 +43,8 @@ artefact of patient-level pooling. No off-the-shelf CPTAC AUROC exceeds $0.62$.
 Only \textit{TP53} is both well powered and high enough in TCGA for the
 transfer to be informative, and there its interval excludes the TCGA point
 ($0.661$ lies above the upper limit $0.64$). Both cohorts return
-Inconclusive---no LUAD target clears $0.70$ in either---so what the transfer
+Inconclusive---under \ctranspath{}, the encoder of the transfer, no LUAD
+target clears $0.70$ in either---so what the transfer
 adds is not a change of verdict but the sharper statement that the
 \emph{value} does not survive the move.
 The remaining rows cannot carry that argument. \textit{EGFR} starts at

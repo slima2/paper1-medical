@@ -7,12 +7,14 @@
 % ======================================================================
 
 \section*{Data availability}
-TCGA-LUAD whole-slide images and mutation calls are publicly
-available from the NIH Genomic Data Commons
+TCGA-LUAD whole-slide images and masked somatic mutation calls are
+open-access data of the NIH Genomic Data Commons
 (\url{https://portal.gdc.cancer.gov/projects/TCGA-LUAD}); the
-CPTAC-LUAD cohort used for the external cohort-transfer test is
-available from the same portal
-(\url{https://portal.gdc.cancer.gov/projects/CPTAC-3}).
+CPTAC-LUAD cohort used for the external cohort-transfer test has its
+genomic data on the same portal
+(\url{https://portal.gdc.cancer.gov/projects/CPTAC-3}) and its
+whole-slide images on The Cancer Imaging Archive
+(\url{https://www.cancerimagingarchive.net/collection/cptac-luad/}).
 The Zenodo-ANORAK expert-annotated pattern dataset is published
 under a DOI.\cite{ANORAKZenodo}
 Derived artefacts (per-slide pattern overlays, per-slide attention
@@ -51,7 +53,11 @@ seed-and-patient bootstrap output behind panels~(a) and~(b) of
 and the per-seed read-outs behind the ontology ablation
 (\cref{tab:p2_ablation}) and the semi-synthetic benchmark
 (\cref{tab:p1_semisynthetic}), with the runner hashes of both fusion-head
-versions, are released as CSV files with the manuscript source.
+versions, are released as CSV files with the manuscript source, as are
+the per-seed out-of-fold predictions, bootstrap contrasts and run receipt
+of the UNI2-h encoder ablation (\cref{tab:e4_uni2h}) together with its
+extraction and launch scripts. The UNI2-h weights are distributed by
+their authors under gated access and are not redistributed.
 
 \section*{Code availability}
 The complete \lchai{} v2 source code (frontend webapp, FastAPI

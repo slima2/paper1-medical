@@ -14,13 +14,13 @@
    {\scriptsize Choquet} & & \\
 \midrule
 IDH            & $0.856{\pm}0.100$ & $0.840{\pm}0.120$ &
-  $\mathbf{0.895}{\pm}0.084$ & $0.782{\pm}0.183$ & Conclusive &
-  (i) encoder-saturated \\
+  $\mathbf{0.895}{\pm}0.084$ & $0.782{\pm}0.183$ & not adjudicated &
+  $\rightarrow$(i), directional \\
 1p/19q         & $0.601{\pm}0.037$ & $0.498{\pm}0.136$ &
-  $\mathbf{0.741}{\pm}0.207$ & $0.658{\pm}0.121$ & Conclusive &
-  (ii-a) complementarity \\
+  $\mathbf{0.741}{\pm}0.207$ & $0.658{\pm}0.121$ & not adjudicated &
+  $\rightarrow$(ii-a), directional \\
 Sex \emph{(ctrl)} & $0.557{\pm}0.128$ & $0.304{\pm}0.106$ &
-  $0.644{\pm}0.212$ & $0.579{\pm}0.207$ & Inconclusive & --- \\
+  $0.644{\pm}0.212$ & $0.579{\pm}0.207$ & not adjudicated & --- \\
 \midrule
 MGMT\textsuperscript{$\dagger$} & $0.539{\pm}0.013$ & $0.519{\pm}0.005$ &
   $0.524{\pm}0.022$ & $0.551{\pm}0.012$ & Inconclusive &
@@ -28,8 +28,12 @@ MGMT\textsuperscript{$\dagger$} & $0.539{\pm}0.013$ & $0.519{\pm}0.005$ &
 \bottomrule
 \end{tabular}
 \begin{flushleft}\footnotesize
-IDH, 1p/19q and sex control: mean test $\auroc\pm$SD over five
-patient-disjoint folds of one run. MGMT: pooled out-of-fold $\auroc$ per
+IDH, 1p/19q and sex control: mean test $\auroc\pm$SD over the
+patient-disjoint folds of one run (five folds; four for IDH). At
+$n\!\sim\!63$ these rows are not adjudicated: the verdict is not
+assigned and the regime entries ($\rightarrow$) are directional
+readings of the point estimates, not asserted regimes.
+MGMT: pooled out-of-fold $\auroc$ per
 seed, mean$\,\pm\,$SD across five seeds ($42$--$46$).
 IDH, 1p/19q and the sex control are on the TCGA-LGG cohort
 (up to $n=63$ subjects with co-registered preoperative MRI, real

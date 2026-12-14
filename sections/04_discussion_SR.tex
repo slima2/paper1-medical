@@ -9,7 +9,7 @@
 %     fig:fidelity_spectrum legend and Supplementary Note 3
 %   - glioma/ECG instantiation detail and the CPTAC controls -> Methods and
 %     Supplementary Note 1
-%   - the extended limitations block -> Supplementary Note 4
+%   - the extended limitations block -> Supplementary Note 5
 
 \section*{Discussion}
 
@@ -18,7 +18,7 @@ prediction, a probability per gene, and on two assumptions: that it is
 comparable across genes, and that improvement on the cohort mean is the
 figure of merit. Our results challenge both. One
 cohort, encoder and backbone yield qualitatively different gene-level
-behaviour: an encoder-ceiling null, a label-space mismatch and an
+behaviour: an encoder-dependent null, a label-space mismatch and an
 estimation floor are three failures a leaderboard reports as one
 mediocre number, calling for three different remedies. The
 Conclusive/Inconclusive flag is therefore not cosmetic: the cohort
@@ -44,8 +44,8 @@ fails that check twice: the predicted pair takes a negative index, and
 the pair selected changes with the protocol
 (\cref{tab:kras_interactions}). A model that returns
 KEAP1 at chance on both channels is transparent about what the slide
-cannot answer, and points the next investigation toward NRF2
-immunostaining, not another loss function.\cite{rudin2019stop}
+cannot answer, and points the next investigation toward the
+representation, not another loss function.\cite{rudin2019stop}
 
 What lifts this from an empirical grouping to a portable claim is where
 the categories come from: a taxonomy that sorts genes by \auroc{}
@@ -115,7 +115,7 @@ at $458$ slides from $444$ patients TCGA-LUAD is one to two orders of
 magnitude smaller than the proprietary cohorts of the foundation-scale
 line, and every public histology-to-genotype cohort is of that order.
 At that size the design resolves $0.04$--$0.10$ \auroc{} per target, and
-detecting a $0.03$ aggregator gain, mid-range for this literature,
+detecting a $0.03$ conditional aggregator gain, mid-range for this literature,
 would need roughly $9{,}000$ patients patient-preserved and $13{,}400$
 site-preserved (\cref{tab:design_power}). No single institution holds
 that, so interaction-level mechanistic claims are multi-institutional
@@ -128,9 +128,10 @@ calibrated but its ceiling is low. Replacing \ctranspath{} with
 UNI2-h,\cite{chen2024uni} everything else fixed, tested what that
 ceiling decides (Supplementary Note~8). It raised B2 by up to $0.095$
 and carried \textit{TP53} across the Conclusive threshold, as the
-level argument predicts; the mean contrast half-width stayed at
-$0.060$, no fusion gain resolved and no equivalence was certified, so
-no regime read moved, and the \textit{EGFR} fusion loss vanished.
+level argument predicts; the mean contrast half-width stayed near
+$0.06$, no fusion gain resolved and no equivalence was certified, so
+no regime read moved; the \textit{EGFR} fusion loss vanished and
+\textit{KEAP1} left chance.
 Structural portability and the stability of a
 given gene's assignment are therefore different claims: because the
 atoms and the verdict are population expectations, an assignment is a
@@ -141,7 +142,7 @@ a single-cohort study cannot supply.
 Four things are established here, one is a design argument, and two
 are open. Established: that the four-condition protocol with its
 noise-aware rule returns a reading on every target it is given, across
-three vocabularies and three encoders with nothing in common---certifying
+three vocabularies and four encoders with nothing in common---certifying
 equivalence where a cohort is large enough (the electrocardiogram) and,
 under the scarcity of every public cohort, returning a warranted
 null with the sample size that would resolve it, in place of an

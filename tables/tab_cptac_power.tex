@@ -4,8 +4,8 @@
 % cannot estimate. Prevalences are the actual non-silent, patient-level
 % mutation frequencies queried from cBioPortal study luad_cptac_2020
 % (Gillette et al., Cell 2020).
-% n_+ is the observed positive count at n=110; the estimation floor is the
-% n_+=32 at which RBM10 is only underpowered in the larger TCGA-LUAD cohort.
+% n_+ is the observed positive count at n=110; the estimation floor is
+% n_+=32 positive patients, which RBM10 (30 patients in TCGA-LUAD) falls just below.
 \footnotesize
 \setlength{\tabcolsep}{6pt}
 \renewcommand{\arraystretch}{1.15}
@@ -14,8 +14,8 @@
 \textbf{Gene} & \textbf{Regime (LUAD)} &
   \textbf{CPTAC prevalence} & \textbf{$n_+$ at $n\!=\!110$ (floor $32$)} \\
 \midrule
-TP53  & (i) saturation & $53.6\%$ & $59$ \quad above \\
-EGFR  & (i) saturation & $34.5\%$ & $38$ \quad above \\
+TP53  & (i) directional & $53.6\%$ & $59$ \quad above \\
+EGFR  & (i) contradicted under \ctranspath{} & $34.5\%$ & $38$ \quad above \\
 KRAS  & (ii-b) not supported & $30.0\%$ & $33$ \quad above (margin) \\
 STK11 & (iii)          & $18.2\%$ & $20$ \quad below \\
 KEAP1 & (iii)          & $10.9\%$ & $12$ \quad below \\
@@ -26,17 +26,17 @@ RBM10 & estimation floor & $4.5\%$ & $5$ \quad below \\
 Prevalences are the observed non-silent, patient-level mutation
 frequencies queried from cBioPortal study \texttt{luad\_cptac\_2020}
 ($n\!=\!110$)\cite{gillette2020cptacluad,cptacluad_data}; $n_+$ is the
-observed positive count and the floor is the $n_+\!=\!32$ at which
-\emph{RBM10} is only underpowered in the $n\!=\!458$-slide, $444$-patient
-TCGA-LUAD cohort
+observed positive count and the floor is $n_+\!=\!32$ positive
+patients, which \emph{RBM10} ($30$ positive patients) falls just below in
+the $n\!=\!458$-slide, $444$-patient TCGA-LUAD cohort
 reported here. At the full $n\!=\!110$ three genes clear the floor
 (\emph{TP53}, \emph{EGFR}, \emph{KRAS} at the margin); in the
 genotyped-with-imaging subset actually
 scored ($n\!=\!106$, \cref{tab:cptac_transfer}) \emph{TP53}
 ($n_+\!=\!55$) and \emph{EGFR} ($n_+\!=\!36$) clear it while \emph{KRAS}
-sits just below at $n_+\!=\!32$. The regime-(iii) genes
+sits at the floor ($n_+\!=\!32$). The regime-(iii) genes
 and \emph{RBM10} fall well
 below, so the transfer is well-powered for the two
-saturated targets and underpowered for exactly the untranslatable
+targets above the floor and underpowered for exactly the untranslatable
 candidates it would most need to check.
 \end{flushleft}

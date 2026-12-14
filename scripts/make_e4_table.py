@@ -34,6 +34,17 @@ def lvl(x: float, bold: bool = False) -> str:
     return r"\textbf{" + s + "}" if bold else s
 
 
+def marked(r, touching: list) -> str:
+    """cell(), with a dagger on any bound that prints as .000 but is not zero."""
+    s = cell(r)
+    for b in (r.ci_lo, r.ci_hi):
+        if b != 0 and abs(b) < 5e-4:
+            sign = "$-$" if b < 0 else "$+$"
+            s = s.replace(sign + ".000", sign + ".000$^{\\dagger}$", 1)
+            touching.append(b)
+    return s
+
+
 def halfwidth(df: pd.DataFrame) -> float:
     return float(((df.ci_hi - df.ci_lo) / 2).mean())
 
@@ -73,6 +84,7 @@ def main() -> None:
                       lvl(bo, bo >= THRESHOLD) + r"\,{\scriptsize " + o.idxmax() + "}",
                       lvl(bn, bn >= THRESHOLD) + r"\,{\scriptsize " + n.idxmax() + "}"]
         lines.append(r"\textit{" + g + "} & " + " & ".join(cells) + r" \\")
+    touching = []
     lines += [r"\bottomrule", r"\end{tabular}%", "}", "",
               r"\vspace{6pt}", "",
               r"\resizebox{\linewidth}{!}{%",
@@ -96,7 +108,7 @@ def main() -> None:
         sub = nc[nc.protocol == proto].set_index(["gene", "contrast"])
         for g in GENES:
             lines.append(r"\textit{" + g + "} & " +
-                         " & ".join(cell(sub.loc[(g, c)]) for c in CONTRASTS) +
+                         " & ".join(marked(sub.loc[(g, c)], touching) for c in CONTRASTS) +
                          r" \\")
         lines.append(r"\midrule")
     hw_o, hw_n = halfwidth(oc), halfwidth(nc)
@@ -104,6 +116,13 @@ def main() -> None:
               f"{lvl(hw_o)} under \\ctranspath{{}}, {lvl(hw_n)} under UNI2-h"
               r"}\\",
               r"\bottomrule", r"\end{tabular}%", "}"]
+    for b in touching:
+        lines += [r"\begin{flushleft}\footnotesize",
+                  r"$^{\dagger}$The " + ("lower" if b < 0 else "upper") +
+                  f" bound is ${b:.5f}$".replace("$-", "$-") +
+                  r": the interval touches but does",
+                  r"not exclude zero.",
+                  r"\end{flushleft}"]
     OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     excl = nc[(nc.ci_lo > 0) | (nc.ci_hi < 0)]

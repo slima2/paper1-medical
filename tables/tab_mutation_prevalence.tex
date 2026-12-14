@@ -14,7 +14,7 @@
 \textbf{Gene} & \textbf{Positive slides} ($n_{+}$) &
   \textbf{Prevalence} (\%) & \textbf{Conclusive verdict?} \\
 \midrule
-\textit{TP53}  & 227 & 49.6 & No \\
+\textit{TP53}  & 227 & 49.6 & No$^{\dagger}$ \\
 \textit{KRAS}  & 126 & 27.5 & No \\
 \textit{KEAP1} &  85 & 18.6 & No \\
 \textit{EGFR}  &  71 & 15.5 & No \\
@@ -40,9 +40,11 @@ These rates are higher than those of the $687$-image inventory
 inventory includes squamous-carcinoma cases and solid-tissue-normal
 sections, both of which dilute every LUAD mutation rate.
 \emph{Conclusive verdict} is the cohort-level signal-presence flag
-(mean AUROC $\geq\!0.70$; see Methods, Cross-validation and
-statistical analysis). Under nested cross-validation on this cohort no
-gene clears it---the study maximum is \textit{TP53} at $0.661$
-(\cref{tab:mutation_luad_resultssec})---so the column is uniformly
+(seed-mean pooled out-of-fold AUROC $\geq\!0.70$; see Methods,
+Cross-validation and statistical analysis). Under nested cross-validation
+on this cohort and under \ctranspath{} no gene clears it (\textit{TP53}
+$0.661$, \cref{tab:mutation_luad_resultssec}), so the column is uniformly
 negative and prevalence does not order the verdict here.
+$^{\dagger}$Under UNI2-h \textit{TP53} does clear it ($0.727$ / $0.729$,
+\cref{tab:e4_uni2h}).
 \end{flushleft}

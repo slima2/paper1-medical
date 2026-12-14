@@ -49,15 +49,17 @@ without the S prefix refer to the main article.
   carries what the vocabulary names. \textit{EGFR} shows the same
   directional signature but is excluded from the read, the one fusion
   contrast in the table that resolves being \fcmil{}$-$B2 on that gene,
-  $0.062$ below the encoder with an interval excluding zero.
+  $0.062$ below the encoder with an interval excluding zero under
+  \ctranspath{}; under UNI2-h it does not resolve (\cref{tab:e4_uni2h}).
   Regime~(ii), complementarity: its additive sub-form (ii-a) is
   empty in LUAD, and its non-additive sub-form (ii-b), tested on
   \textit{KRAS} by the conditional co-activation contrast, returns
   empty (\cref{tab:kras_coactivation}). Regime~(iii), out-of-ontology
   (\textit{STK11}, \textit{KEAP1}, \textit{RBM10}): the vocabulary
   converts into no gain, for three different reasons that one
-  Inconclusive label conflates---label-space mismatch, modality ceiling
-  and collapse to prior. The cohort size each read would need for
+  Inconclusive label conflates---label-space mismatch, a ceiling that
+  under UNI2-h proves to be the encoder's rather than the modality's
+  (\textit{KEAP1}; Supplementary Note~8) and collapse to prior. The cohort size each read would need for
   confirmation is in \cref{tab:design_power}.}
   \label{fig:signal_tree}
 \end{figure}
@@ -140,9 +142,10 @@ modality family.} The encoder $\mathbf{E}$---a 1D convolutional network
 over the raw twelve-lead signal---and the source vocabulary
 $\mathbf{P}$---the $71$ graded SCP-ECG statements---feed B2, B3, PI and FC
 exactly as \ctranspath{} embeddings and ANORAK patterns do in LUAD. Both
-targets are Conclusive and encoder-saturated: the fusion conditions match
-the encoder to within a fold's standard deviation while the statement
-channel alone trails.}
+targets are Conclusive and encoder-saturated: the fusion-versus-encoder
+contrasts fall inside the $\pm0.02$ equivalence margin
+(\cref{tab:crossdomain_contrasts}) while the statement channel alone
+trails.}
 \label{fig:pipeline_ecg}
 \end{figure}
 
@@ -151,14 +154,16 @@ channel alone trails.}
 \centering
 \includegraphics[width=\linewidth]{two_channel_architecture}
 \caption{\textbf{The two-channel architecture in full.} Tile embeddings
-from the frozen \ctranspath{} encoder and $6$-d fuzzy pattern
-probabilities from the ANORAK-trained classifier remain disjoint until the
-classifier head, which is what makes the decomposition of
-\cref{eq:pid} well posed as a statement about two sources.}
+from the \ctranspath{} backbone of the ANORAK pattern classifier (frozen
+during MIL training; Methods) and $6$-d fuzzy pattern probabilities from
+that classifier's head. B2 and B3 read one channel each and \fcmil{} keeps
+the two disjoint until the classifier head, which is what makes the
+decomposition of \cref{eq:pid} well posed as a statement about two
+sources; \piabmil{} concatenates them per tile.}
 \label{fig:two_channels}
 \end{figure}
 
-% --- Supplementary Fig. 8 ---
+% --- Supplementary Fig. 7 ---
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{glioma_example}
@@ -172,7 +177,7 @@ patterns in LUAD.}
 \label{fig:glioma_example}
 \end{figure}
 
-% --- Supplementary Fig. 9 ---
+% --- Supplementary Fig. 8 ---
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{ecg_ptbxl_example}
@@ -187,7 +192,7 @@ leakage-free.\cite{wagner2020ptbxl}}
 \label{fig:ecg_ptbxl}
 \end{figure}
 
-% --- Supplementary Fig. 10 ---
+% --- Supplementary Fig. 9 ---
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{pid_estimator}
@@ -229,11 +234,11 @@ and not the model weights, transfers.}
 \input{tables/tab_literature_comparison}
 \caption{\textbf{Per-gene \auroc{} against the published
 mutation-prediction competition on LUAD.} This work reports six driver
-genes simultaneously on the public TCGA-LUAD cohort under a single MIL
-aggregator; prior work typically reports two to three genes on either the
+genes simultaneously on the public TCGA-LUAD cohort under one protocol;
+prior work typically reports one to five genes on either the
 same public cohort or on proprietary cohorts an order of magnitude larger.
-Within \textbf{This work}, bold marks the better of the two aggregators
-per gene. No value is bolded \emph{across} studies: the protocols are not
+Within \textbf{This work}, bold marks the best of the three conditions
+shown per gene. No value is bolded \emph{across} studies: the protocols are not
 comparable, mixing held-out test sets with cross-validation and public
 with proprietary cohorts, so a column maximum would not identify a better
 method. A per-gene \auroc{} also does not answer the question this paper
@@ -425,8 +430,9 @@ $\delta\!\in\!\{.01,.02\}$; the one cell that would become equivalent at
 $\delta=.03$ and the second at $.05$ are both \textit{TP53}, at margins
 above what the audited literature reports as a real gain. At this cohort
 size the binding constraint is interval width rather than the margin: the
-median cell would need $\sim\!10{,}000$ patients before equivalence could
-be certified at $\pm.02$.}
+seven certifiable cells would need $1{,}207$ to $21{,}382$ patients (median
+$6{,}684$) before equivalence could be certified at $\pm.02$, and the
+other five none.}
 \label{tab:threshold_sensitivity}
 \end{table}
 
@@ -498,7 +504,8 @@ model-side signature that evidences each atom in LUAD.} Every regime in
 the table is the pre-registered expectation against which the
 adjudication of Table~2 was run, not an established assignment: no
 fusion contrast excludes zero in the direction of a gain (the one that
-resolves, \fcmil{}$-$B2 on \textit{EGFR}, is a loss) and none
+resolves, \fcmil{}$-$B2 on \textit{EGFR}, is a loss under \ctranspath{}
+and does not resolve under UNI2-h) and none
 establishes equivalence at the $\pm0.02$ margin, so all six genes
 remain unresolved. The table is
 retained because the \emph{implied remedy} column is what the
@@ -508,7 +515,7 @@ unconverted).}
 \label{tab:pid_regimes}
 \end{table}
 
-% --- Supplementary Table 18 ---
+% --- Supplementary Table 20 ---
 \begin{table}[htbp]
 \centering
 \input{tables/tab_ecg_domainc}
@@ -533,17 +540,18 @@ column is bold where the vocabulary beats the encoder, which happens in
 five of the six conditions and is the situation LUAD never presents. The
 last two columns are the same decider taken against the encoder alone
 and against the better of the two single channels: the first declares
-additive complementarity twice, the second withdraws both, because the
-fusion arm trails the vocabulary it was supposed to complement. Interval
-half-widths of $0.003$ to $0.006$ put the $\pm0.02$ equivalence margin
-within reach here, which is the regime the design calculation of
-\cref{tab:design_power} predicts above roughly $10{,}000$ patients.
+additive complementarity on two of the three ablated arms, the second
+withdraws both, because the fusion arm trails the vocabulary it was
+supposed to complement. Interval half-widths of $0.003$ to $0.012$ put
+the $\pm0.02$ equivalence margin within reach here, which is the regime
+the design calculation of \cref{tab:design_power} predicts at
+$9{,}000$--$13{,}400$ patients.
 \textbf{b}, the interpretability check the withheld family makes
 possible. Two of the three positive controls name their own family in
 seven of eight of their strongest pairs; no ablated arm names a
 statement that was removed. The bold zeros are the finding: in no
 positive control does a single pair survive all five seeds, while the
-hardest ablated condition reproduces all eight, so the fitted measure is
+myocardial-infarction ablated arm reproduces all eight, so the fitted measure is
 identified where the task is hard and under-determined where the
 vocabulary saturates. Reproduced by
 \texttt{scripts/make\_p2\_ablation\_table.py}.}
@@ -562,7 +570,8 @@ atom configuration; the four conditions are then trained and
 adjudicated exactly as in \cref{tab:luad_contrasts}. \textbf{a}, pooled
 out-of-fold \auroc{} (mean over seeds) and, per seed, the read the rule
 returns against $\max(\mathrm{B2},\mathrm{B3})$; bold marks the read the
-construction calls for. For the three configurations with no
+construction calls for. LF, late fusion (the mean of the B2 and B3
+scores), is a reference, not one of the four conditions. For the three configurations with no
 complementary atom the correct answer at $n=444$ is \emph{no read},
 because the equivalence gate of Methods is out of reach at this size,
 and a (ii) there is a false positive. The original heads read the
@@ -570,7 +579,8 @@ additive configuration on two seeds of five and the synergistic one on
 none; the corrected heads read both on every seed, and B2 and B3,
 which the correction does not touch, reproduce to three decimals. The
 intermediate row records the first correction, whose Choquet head
-started at zero and therefore passed no gradient to the fuzzy measure.
+started at zero and therefore passed no gradient to the fuzzy measure at
+initialisation.
 \textbf{b}, half-width of the per-seed patient bootstrap interval on
 the two regime-(ii) configurations as the cohort is subsampled; the
 last column is the value the $n^{-1/2}$ rescaling of Methods predicts
@@ -629,8 +639,9 @@ TCGA-LUAD, occupies in the LUAD two-channel architecture
 therefore \emph{propagated} rather than expert-scored (held-out feature
 $\auroc\!\lesssim\!0.6$), the MGMT claim in the main text rests on the
 unconstrained encoder remaining at chance, not on the strict empty-atom
-versus data-floor separation that real VASARI licenses for \textit{KEAP1}
-and \textit{RBM10} in LUAD.
+versus data-floor separation that the expert-derived ANORAK vocabulary
+licenses for \textit{RBM10} in LUAD (and for \textit{KEAP1} under
+\ctranspath{} only; Supplementary Note~8).
 
 \paragraph{Glioma pilot, per condition.}
 On the $63$-subject expert-scored cohort, five-fold patient-disjoint
@@ -730,16 +741,16 @@ Four things make the columns non-comparable, and we therefore bold no
 value across studies. Protocols differ, mixing a single held-out test set
 with $k$-fold cross-validation. Cohorts differ, mixing TCGA-LUAD with
 institutional collections that are not public. And target sets differ:
-this work reports six driver genes simultaneously under one aggregator,
-whereas most prior work reports the two or three genes on which its
+this work reports six driver genes simultaneously under one protocol,
+whereas most prior work reports the one to five genes on which its
 method performs best---a selection step that has no counterpart here and
 that systematically favours the published numbers.
 The fourth is the largest and is ours rather than theirs: our values are
 scored under nested cross-validation, early stopping on an inner split
 and the outer fold scored once, on a cohort cleared of squamous and
 solid-tissue-normal sections. Earlier single-split estimates from the
-same pipeline on the superseded inventory put \textit{TP53} at $0.718$
-and \textit{EGFR} at $0.701$; the gap between those and the values above
+same pipeline on the superseded inventory put \textit{TP53} at $0.718$,
+\textit{EGFR} at $0.701$ and \textit{KRAS} at $0.609$; the gap between those and the values above
 is the price of removing the optimism, not a change of method.
 
 The deeper issue is that the metric does not answer the question. A
@@ -749,7 +760,10 @@ decides whether the next experiment should be a larger cohort, a richer
 vocabulary or a different modality altogether. Two of our genes make the
 point: \textit{KEAP1} at $0.488$ and \textit{RBM10} at $0.542$ would be
 ranked in that order on any leaderboard, yet the decomposition shows
-their atom structures are opposite and their remedies are opposite. No
+their atom structures are opposite and their remedies are opposite.
+Under UNI2-h the order reverses ($0.595$ against $0.552$;
+\cref{tab:e4_uni2h}): the leaderboard moves with the encoder, and the
+decomposition says which channel moved. No
 study in \cref{tab:literature_comparison} reports a regime, an estimation floor or a
 per-target verdict, so none of them can make that distinction, whatever
 their \auroc{}.
@@ -981,7 +995,7 @@ hierarchical bootstrap as the electrocardiogram arm of
 \cref{tab:crossdomain_merged} (\cref{tab:p2_ablation}).
 
 \paragraph{The instrument works at this size, and the design calculation
-predicted it.} Interval half-widths here are $0.003$ to $0.006$, so the
+predicted it.} Interval half-widths here are $0.003$ to $0.012$, so the
 $\pm0.02$ equivalence margin sits well above them and the gate is
 reachable for the first time in this work. That is not a lucky draw: the
 conditional regime test needs between $9{,}000$ and $13{,}400$ patients
@@ -998,8 +1012,8 @@ zero and all five seeds agreeing. Both declarations dissolve when the
 contrast is taken against the stronger single channel, as the
 adjudication rule of Methods requires: the vocabulary arm leads the
 encoder in five of these six conditions, and in all five the fusion arms
-sit \emph{below} it, by $0.026$ to $0.069$
-(\cref{tab:p2_ablation}a). The one condition where the vocabulary is the
+sit \emph{below} it, the concat arm by $0.026$ to $0.069$ and the Choquet
+arm by $0.011$ to $0.043$ (\cref{tab:p2_ablation}a). The one condition where the vocabulary is the
 weaker arm, which is the ordinary situation in LUAD, is also the only one
 where the two readings agree, and it declares nothing. The qualification
 that sends the decider to $\max(\mathrm{B2},\mathrm{B3})$ is inert in
@@ -1008,10 +1022,12 @@ cannot be dropped.
 
 \paragraph{The same failure as LUAD, with the strong channel
 reversed.} The three \emph{full} arms were built so that the vocabulary
-saturates, and it does, at $\auroc\!=\!0.9999$. The fusion arms still
-land $0.056$ to $0.069$ below it, with five seeds of five. In LUAD the
+saturates, and it does, at $\auroc\!=\!0.9997$ to $0.9999$. The fusion
+arms still land below it with five seeds of five, the concat arm by
+$0.056$ to $0.069$ and the Choquet arm by $0.025$ to $0.043$. In LUAD the
 strong channel is the encoder and the measurable loss is \textit{EGFR}
-(\fcmil{}${-}$B2 $=-0.062$, interval excluding zero); here the strong
+(\fcmil{}${-}$B2 $=-0.062$, interval excluding zero, under \ctranspath{};
+it does not resolve under UNI2-h, Supplementary Note~8); here the strong
 channel is the vocabulary and the loss is its mirror image. A learned
 fusion head degrading whichever channel carries the signal is therefore
 not an artefact of a scarce cohort.
@@ -1137,8 +1153,10 @@ $\fcmil{}-\mathrm{B2}$ is literally the Choquet term. A first version
 initialised that head at zero, which validated the concat head (the
 additive configuration read on all five seeds) but not the Choquet
 head: with a zero output weight the gradient reaching the fuzzy measure
-is identically zero, so a measure that starts additive can never grow
-the interaction that reads $\min(a,b)$. The head is therefore
+is zero at initialisation and grows only as that weight does, so a
+measure that starts additive grows the interaction that reads
+$\min(a,b)$ erratically at best (the synergistic configuration read on
+two seeds of five, \cref{tab:p1_semisynthetic}a). The head is therefore
 initialised at one with its bias set to centre the pattern logit, and
 measure and head train at ten times the base learning rate. Under the
 corrected heads the rule reads (ii-a) on five seeds of five and (ii-b)
@@ -1198,9 +1216,14 @@ condition but not the \emph{width} of any contrast, and that only the
 width decides a regime read. That is a prediction, and this note tests
 it by changing the encoder and nothing else.
 
-\paragraph{Design.} \ctranspath{} ($512$-d) was replaced by UNI2-h, a
-ViT-H/14 with eight register tokens pretrained by a different group on
-a different corpus ($1{,}536$-d).\cite{chen2024uni} The comparison is
+\paragraph{Design.} The published embedding channel is the \ctranspath{}
+backbone of the pattern classifier, fine-tuned on the ANORAK tiles, with
+a $512$-d projection (Methods); it was replaced by UNI2-h, a ViT-H/14
+with eight register tokens pretrained by a different group on a
+different corpus ($1{,}536$-d), which never saw the
+vocabulary.\cite{chen2024uni} The replacement therefore also tests
+whether the redundancy the B3$-$B2 contrast suggests is an artefact of an
+embedding trained to make the vocabulary decodable. The comparison is
 interpretable only if it differs from the published arm in the encoder
 alone, so every other input was held to the published one. The
 $11{,}054{,}962$ tiles of the $458$ slides were re-read from the
@@ -1211,24 +1234,37 @@ differed from its pattern file would have been refused, and none was.
 The pattern channel and the labels are the published files, linked
 rather than recomputed; the outer and inner folds, the five seeds and
 the two protocols are the published ones; and the runner is
-byte-identical to the one that produced
-\cref{tab:mutation_luad_resultssec}, its sha256 recorded for every
-unit in \texttt{data/e4\_uni2h\_bootstrap\_receipt.json}.
-The four conditions were retrained in full ($1{,}200$ gene--condition--fold
-units) and adjudicated with the same hierarchical bootstrap. B3, which
+byte-identical to the one that produced the fusion columns of
+\cref{tab:mutation_luad_resultssec} (Supplementary Note~7), its sha256
+recorded for every gene--seed--protocol run in
+\texttt{data/e4\_uni2h\_bootstrap\_receipt.json}.
+The four conditions were retrained in full ($1{,}200$
+seed--protocol--gene--condition--fold units) and adjudicated with the same hierarchical bootstrap. B3, which
 never sees the encoder, reproduces to the last digit in all $60$
 seed-level units (\cref{tab:e4_uni2h}a), so the comparison isolates the
 encoder.
 
 \paragraph{The level moves.} B2 rises on eleven of twelve
 gene--protocol cells, by up to $0.095$ (\textit{KEAP1}
-patient-preserved), and the fusion arms rise with it. \textit{TP53}
+patient-preserved), and the fusion arms mostly rise with it. \textit{TP53}
 reaches $0.723$ and $0.722$ on the encoder alone and $0.727$ and
 $0.729$ at its best condition, so under UNI2-h it is Conclusive on both
 protocols by \cref{eq:conclusive_verdict}; no other gene is, the next
 being \textit{STK11} at $0.668$. This is the movement the Methods
 anticipated: a stronger encoder can carry a gene across a level
 threshold.
+
+\paragraph{One level read changes in kind.} Under \ctranspath{}
+\textit{KEAP1} sits at or below $0.49$ on every condition and the main
+text reads it as a ceiling of both channels. Under UNI2-h the encoder
+alone reaches $0.583$ patient-preserved ($0.544$ site-preserved) while
+the vocabulary channel stays at chance, so B3$-$B2 excludes zero
+($-0.098$ $[-0.173,\,-0.023]$, patient-preserved). The H\&E therefore
+carries \textit{KEAP1} signal that the earlier encoder did not extract and
+the vocabulary does not name: under UNI2-h \textit{KEAP1} has the
+label-space-mismatch signature of \textit{STK11}, not a modality
+ceiling, and the remedy the decomposition names moves from the source
+modality to the representation and the vocabulary.
 
 \paragraph{The width does not.} The mean half-width of the $48$
 contrast intervals is $0.060$ under UNI2-h against $0.061$ under

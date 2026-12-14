@@ -48,7 +48,7 @@ Target lexicon (KG)
   & SNOMED-CT, supplied pre-mapped\cite{strodthoff2023ptbxlplus} \\
 \midrule
 Regime (i) saturation
-  & TP53, EGFR
+  & TP53 (directional; EGFR contradicted)
   & IDH ($\auroc\!\approx\!0.88$\cite{chang2018radiogenomics};
     v1 pilot $0.90$)
   & \textbf{Sex} ($0.89$) and \textbf{age}$\,\geq\!65$ ($0.83$), both
@@ -64,7 +64,8 @@ Regime (ii) complementarity
   & Not populated by the two measured targets; candidate pairs for the
     predicted ones, e.g.\ LVH$\times$strain \\
 Regime (iii) out-of-ontology
-  & STK11, KEAP1 (RBM10: estimation floor)
+  & STK11, KEAP1 (KEAP1 encoder-dependent, \cref{tab:e4_uni2h});
+    RBM10 estimation floor
   & \textbf{MGMT} (full BraTS cohort $n\!=\!577$: every condition at chance,
     $\auroc\!\approx\!0.52$--$0.55$, Inconclusive; matches the published
     $0.50$--$0.56$)\cite{kim2022mgmtvalidation,robinet2023mgmt,saeed2023mgmt}
