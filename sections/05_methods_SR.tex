@@ -384,11 +384,19 @@ is, correspondingly, a statement about resolution rather than about the
 field: $444$ patients is one to two orders of magnitude below the
 $9{,}000$--$13{,}400$ that \cref{tab:design_power} gives for resolving
 a mid-range aggregator gain, and every public histology-to-genotype
-cohort is of that order. Re-running the four conditions under a
-stronger encoder is a declared next step: it would move
-\cref{tab:mutation_luad_resultssec}, and could move a gene across the
-Conclusive threshold, without changing how any contrast in
-\cref{tab:luad_contrasts} is adjudicated.
+cohort is of that order. We tested the argument by re-running the four
+conditions with UNI2-h,\cite{chen2024uni} a $1{,}536$-d ViT-H/14, in
+place of \ctranspath{}, with tiles, pattern channel, labels, folds,
+seeds and runner unchanged (Supplementary Note~8,
+\cref{tab:e4_uni2h}). It moved what the argument says it moves: B2
+rose by up to $0.095$ and \textit{TP53} crossed the Conclusive
+threshold under both protocols. It left what the argument says it
+leaves: the mean half-width of the $48$ contrast intervals is $0.060$
+against $0.061$, no fusion contrast resolves a gain and none is
+equivalent, so no gene acquires a regime. The one fusion loss of
+\cref{tab:luad_contrasts}, \fcmil{}$-$B2 on \textit{EGFR}, does not
+resolve under UNI2-h, which places it in the aggregator--encoder pair
+rather than in the gene.
 
 \paragraph{Correspondence with the Choquet interaction index.}
 For a $2$-additive fuzzy measure, \cref{eq:fuzzy_measure} assigns
@@ -908,6 +916,10 @@ cut to $0.65$ flips \textit{TP53} on the patient-preserved protocol alone
 under both protocols (\cref{tab:threshold_sensitivity}). That no target in this cohort is
 resolved is therefore a property of the estimates rather than of the
 threshold, across the whole range a reader might reasonably prefer.
+It is, however, a property of the encoder: with UNI2-h in place of
+\ctranspath{} (Supplementary Note~8) \textit{TP53} reaches
+$0.727$ and $0.729$ and is Conclusive under both protocols, and no
+other gene is.
 This is a population-level signal-presence flag, \emph{not} a
 per-slide confidence threshold; the per-slide $P$-value (the
 softmax-normalised mutation probability of the gene-specific head)
@@ -960,6 +972,9 @@ study and no claim about it is made.
 All experiments were run on a single H100 GPU (training) and
 a T4 GPU (inference; the live \lchai{} deployment).
 PyTorch 2.x, CTransPath checkpoint as published.\cite{wang2022ctranspath}
+The encoder ablation of Supplementary Note~8 used the released UNI2-h
+weights\cite{chen2024uni} through \texttt{timm} (fp16 inference,
+$224$-pixel tiles at the published coordinates) and the same seeds.
 Seeds: 42, 142, 242, 342 and 442 for the five-seed mutation arm of
 \cref{tab:mutation_luad_resultssec,tab:luad_contrasts}; the three-seed
 control arm (\cref{tab:controls}) uses the first three. Each training

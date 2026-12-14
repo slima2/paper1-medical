@@ -6,25 +6,26 @@
 \begin{abstract}
 \noindent
 Medical machine learning asks one kind of data to report on
-something it does not directly measure: a tissue section on a tumour's
-mutations, a brain scan on its molecular markers, an electrocardiogram
+something it does not measure: a tissue section on a tumour's
+mutations, a brain scan on molecular markers, an electrocardiogram
 on a patient's physiology. Such predictors are judged by a single
 cohort-average accuracy per target, which cannot say whether the target
-is reachable at all, or what to change if not. Here we report
-per-target \emph{translatability} instead. An expert vocabulary of the
+is reachable, or what to change if not. Here we report
+per-target \emph{translatability}. An expert vocabulary of the
 source data and an unconstrained encoder give two sources of evidence
-about each target, and the ways two sources can share information
+about each target, and the ways they can share information
 define three regimes---encoder saturation, complementarity and
 out-of-ontology---each with a different remedy. Regimes are read from
 contrasts between four retrained models.
 The instrument is validated in both directions: it recovers
 complementarity planted into real lung adenocarcinoma features at the
 same cohort size, and certifies its absence on 18,869
-electrocardiograms, where equivalence resolves where the power
+electrocardiograms, where equivalence resolves as the power
 calculation predicts. Applied to 444 lung adenocarcinoma patients it
-resolves what the vocabulary omits and one fusion loss, assigns no
-regime, and reports the cohort size that could. In both modalities a
-learned fusion head degrades the dominant channel. Across cohorts it
+resolves what the vocabulary omits, assigns no regime under either of
+two encoders, and reports the cohort size that could. A learned fusion
+head degrades the dominant channel on electrocardiograms and, under
+one encoder, on lung tissue. Across cohorts it
 turns Inconclusive rather than confidently wrong.
 \end{abstract}
 

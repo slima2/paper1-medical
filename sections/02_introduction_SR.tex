@@ -92,11 +92,11 @@ aggregator gain of the magnitude this literature reports
 \emph{Scarce} is therefore a statement about resolution, not about the
 cohort everyone uses: $444$ patients is the standard public LUAD cohort,
 and resolving a mid-range gain would take $9{,}000$--$13{,}400$. For
-the same reason the encoder is held fixed rather than replaced by a
-newer foundation model: every LUAD read is decided by the \emph{width}
-of a contrast interval, which shrinks with cohort size, not by the
-\emph{level} of the encoder baseline, which a stronger encoder would
-raise without narrowing anything (Methods). Where a cohort cannot
+the same reason a newer foundation encoder does not settle the reads:
+every LUAD read is decided by the \emph{width} of a contrast interval,
+which shrinks with cohort size, not by the \emph{level} of the encoder
+baseline. Replacing the encoder with UNI2-h raised that level and left
+the width unchanged (Supplementary Note~8). Where a cohort cannot
 adjudicate, the instrument returns the sample size that could; where
 every condition, the encoder alone included, sits at chance, it says so
 without asking for more patients, because more data narrows an interval
@@ -127,7 +127,7 @@ In brief, on $458$ tumour slides from $444$ TCGA-LUAD patients the
 instrument resolves what the vocabulary omits---the vocabulary channel
 alone is worse than the encoder alone on \textit{TP53} and
 \textit{EGFR}---and one fusion loss, the Choquet head falling below
-the encoder on \textit{EGFR}, and
+the encoder on \textit{EGFR} under \ctranspath{} only, and
 declines to assign any regime, because the design resolves only
 $0.04$--$0.10$ \auroc{} per target and no deciding contrast clears that;
 the reads are directional, with the cohort size confirmation would

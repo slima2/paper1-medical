@@ -124,15 +124,14 @@ which the instrument returns.
 The encoder bounds the numbers too, and we measured that rather than
 assuming it: a permutation null returns chance and tumour-versus-normal
 $0.98$ while \textit{TP53} stops at $0.67$, so the pipeline is
-calibrated but its ceiling is low. We did not replace \ctranspath{}
-with a newer encoder such as UNI or
-Virchow\cite{chen2024uni,vorontsov2024virchow} because no LUAD read
-turns on the level of B2: a stronger encoder raises that level, and
-could carry \textit{TP53} across the Conclusive threshold, but the
-regime rule reads interval widths, which at $444$ patients are
-$0.04$--$0.10$ whatever the encoder (Methods). The swap is a declared
-next step and could move genes between regimes. Structural
-portability and the stability of a
+calibrated but its ceiling is low. Replacing \ctranspath{} with
+UNI2-h,\cite{chen2024uni} everything else fixed, tested what that
+ceiling decides (Supplementary Note~8). It raised B2 by up to $0.095$
+and carried \textit{TP53} across the Conclusive threshold, as the
+level argument predicts; the mean contrast half-width stayed at
+$0.060$, no fusion gain resolved and no equivalence was certified, so
+no regime read moved, and the \textit{EGFR} fusion loss vanished.
+Structural portability and the stability of a
 given gene's assignment are therefore different claims: because the
 atoms and the verdict are population expectations, an assignment is a
 property of the triple (vocabulary, encoder, cohort) rather than of the
@@ -146,9 +145,9 @@ three vocabularies and three encoders with nothing in common---certifying
 equivalence where a cohort is large enough (the electrocardiogram) and,
 under the scarcity of every public cohort, returning a warranted
 null with the sample size that would resolve it, in place of an
-assignment; that a learned fusion head degrades whichever channel
-carries the signal, in LUAD and in mirror image on PTB-XL, a caution
-for every reported fusion gain; that the synergy signature is
+assignment; that a learned fusion head can degrade whichever channel
+carries the signal, certified on PTB-XL and encoder-dependent in LUAD,
+a caution for every reported fusion gain; that the synergy signature is
 falsifiable and survived its one available test by returning empty; and
 that a predictor's collapse under cohort transfer can be localised to
 the transported decision function rather than to the tissue. The design argument is that the

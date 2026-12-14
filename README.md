@@ -11,7 +11,7 @@ lives in a separate repository, <https://github.com/slima2/lchai>.
 | Path | Contents |
 |---|---|
 | `main_SR.tex`, `preamble_SR.tex`, `sections/*_SR.tex` | Article (Introduction, Results, Discussion, Methods, Data and Code availability, back matter) |
-| `supplementary_SR.tex`, `sections/09_supplementary_SR.tex` | Supplementary Information (Figures S1–S10, Tables S1–S22, Notes 1–7) |
+| `supplementary_SR.tex`, `sections/09_supplementary_SR.tex` | Supplementary Information (Figures S1–S9, Tables S1–S23, Notes 1–8) |
 | `tables/` | Every display table of the article and the SI as a standalone `.tex` |
 | `figures/` | Figure files used by the two documents, plus the `gen_*.py` scripts that generate the schematic figures |
 | `shared/references.bib` | Bibliography |
@@ -52,6 +52,12 @@ retraining.
   `ecg_p2_interaction_validation.csv`, `luad_interaction_stability.csv`:
   the PTB-XL equivalence certification and the interaction-stability
   checks on both domains (Supplementary Note 6, Tables S7 and S21).
+- `e4_uni2h_pooled_oof_aurocs_by_seed.csv`, `e4_uni2h_hierarchical_contrasts.csv`,
+  `e4_uni2h_seed_contrasts.csv`, `e4_uni2h_multiseed_patient_oof.csv`: the
+  encoder ablation (Supplementary Note 8, Table S23), the four conditions
+  retrained with UNI2-h in place of CTransPath and everything else fixed, in
+  the same formats as the `luad_*` files. `e4_uni2h_bootstrap_receipt.json`
+  records the runner sha256 of every unit (identical to the published run).
 
 ## Scripts (`scripts/`)
 
@@ -79,10 +85,13 @@ Note 7), `run_ecg_p2_ablation.py`, `summarise_p2_interactions.py`,
 `luad_interaction_stability.py`, `late_fusion_oof.py`, `merge_fusion_tree.py`,
 `readjudicate_vs_best_arm.py`. Table renderers: `make_mutation_luad_table.py`,
 `make_kras_interactions_table.py`, `make_p1_semisynthetic_table.py`,
-`make_p2_ablation_table.py`. Pending encoder ablation (UNI2-h, not yet run):
-`extract_embeddings_multi.py` (re-tiles the WSI with the enumeration of
-`extract_embeddings.py` and refuses any slide whose tile count disagrees with
-`pattern_probs.npy`), `run_e4_dgx.sh`, `readjudicate_e4.py`.
+`make_p2_ablation_table.py`, `make_e4_table.py`. Encoder ablation (UNI2-h, Note 8):
+`extract_embeddings_multi.py` (reads the 224-px tiles of each WSI at the
+coordinates of the original inference manifest, in its order, and refuses any
+slide whose tile count disagrees with `pattern_probs.npy`), `run_e4_dgx.sh`
+(launcher; `train` shards the grid, `bootstrap` adjudicates it),
+`readjudicate_e4.py` (compares every regime-relevant number with the
+CTransPath run).
 Synthetic validation of the regime rule (not reported in the article):
 `synthetic_pid_cohort.py`, `run_synthetic_pid_benchmark.py`. Credentials
 are never stored in the

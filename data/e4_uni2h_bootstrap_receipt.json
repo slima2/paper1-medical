@@ -1,0 +1,658 @@
+{
+  "n_boot_requested": 2000,
+  "analysis_seed": 42,
+  "equivalence_margin": 0.02,
+  "input_manifest_sha256": "8da19d6be6c8c40183c471da727a69a4138b9693f6c2c7a3c0d8cbd531c62fde",
+  "protocols": [
+    "patient",
+    "site"
+  ],
+  "seeds_by_protocol": {
+    "patient": [
+      42,
+      142,
+      242,
+      342,
+      442
+    ],
+    "site": [
+      42,
+      142,
+      242,
+      342,
+      442
+    ]
+  },
+  "primary_resampling": {
+    "patient": "patients sampled with replacement",
+    "site": "submitting sites sampled as clusters with replacement"
+  },
+  "seed_resampling": "five fixed training replicates sampled with replacement; seed sign counts are reported separately",
+  "site_sensitivity": "patients sampled independently of site clustering",
+  "conditions": {
+    "B2": "baseline2_abmil_embeddings",
+    "B3": "baseline3_abmil_patterns",
+    "PI": "proposed_abmil_concat",
+    "FC": "proposed_fuzzy_choquet"
+  },
+  "contrasts": {
+    "PI-B2": [
+      "PI",
+      "B2"
+    ],
+    "FC-PI": [
+      "FC",
+      "PI"
+    ],
+    "B3-B2": [
+      "B3",
+      "B2"
+    ],
+    "FC-B2": [
+      "FC",
+      "B2"
+    ]
+  },
+  "runs": [
+    {
+      "protocol": "patient",
+      "seed": 142,
+      "gene": "EGFR",
+      "source_run": "patient/seed_142/EGFR",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "6841dc1a09f76d0ae2b68033cc3511d780457e12b724b99a8ddf19a2e2e5d14b"
+    },
+    {
+      "protocol": "patient",
+      "seed": 142,
+      "gene": "KEAP1",
+      "source_run": "patient/seed_142/KEAP1",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "6841dc1a09f76d0ae2b68033cc3511d780457e12b724b99a8ddf19a2e2e5d14b"
+    },
+    {
+      "protocol": "patient",
+      "seed": 142,
+      "gene": "KRAS",
+      "source_run": "patient/seed_142/KRAS",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "6841dc1a09f76d0ae2b68033cc3511d780457e12b724b99a8ddf19a2e2e5d14b"
+    },
+    {
+      "protocol": "patient",
+      "seed": 142,
+      "gene": "RBM10",
+      "source_run": "patient/seed_142/RBM10",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "6841dc1a09f76d0ae2b68033cc3511d780457e12b724b99a8ddf19a2e2e5d14b"
+    },
+    {
+      "protocol": "patient",
+      "seed": 142,
+      "gene": "STK11",
+      "source_run": "patient/seed_142/STK11",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "6841dc1a09f76d0ae2b68033cc3511d780457e12b724b99a8ddf19a2e2e5d14b"
+    },
+    {
+      "protocol": "patient",
+      "seed": 142,
+      "gene": "TP53",
+      "source_run": "patient/seed_142/TP53",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "6841dc1a09f76d0ae2b68033cc3511d780457e12b724b99a8ddf19a2e2e5d14b"
+    },
+    {
+      "protocol": "patient",
+      "seed": 242,
+      "gene": "EGFR",
+      "source_run": "patient/seed_242/EGFR",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "cce97c2cef4c0a1b5838edb8ebec316872206d8d762e4bfc8a76615c82c6c5b2"
+    },
+    {
+      "protocol": "patient",
+      "seed": 242,
+      "gene": "KEAP1",
+      "source_run": "patient/seed_242/KEAP1",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "cce97c2cef4c0a1b5838edb8ebec316872206d8d762e4bfc8a76615c82c6c5b2"
+    },
+    {
+      "protocol": "patient",
+      "seed": 242,
+      "gene": "KRAS",
+      "source_run": "patient/seed_242/KRAS",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "cce97c2cef4c0a1b5838edb8ebec316872206d8d762e4bfc8a76615c82c6c5b2"
+    },
+    {
+      "protocol": "patient",
+      "seed": 242,
+      "gene": "RBM10",
+      "source_run": "patient/seed_242/RBM10",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "cce97c2cef4c0a1b5838edb8ebec316872206d8d762e4bfc8a76615c82c6c5b2"
+    },
+    {
+      "protocol": "patient",
+      "seed": 242,
+      "gene": "STK11",
+      "source_run": "patient/seed_242/STK11",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "cce97c2cef4c0a1b5838edb8ebec316872206d8d762e4bfc8a76615c82c6c5b2"
+    },
+    {
+      "protocol": "patient",
+      "seed": 242,
+      "gene": "TP53",
+      "source_run": "patient/seed_242/TP53",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "cce97c2cef4c0a1b5838edb8ebec316872206d8d762e4bfc8a76615c82c6c5b2"
+    },
+    {
+      "protocol": "patient",
+      "seed": 342,
+      "gene": "EGFR",
+      "source_run": "patient/seed_342/EGFR",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "06ed783806295a01e24eae0d5730eba6f1cf1109dcdeef61a1b74917426b1e11"
+    },
+    {
+      "protocol": "patient",
+      "seed": 342,
+      "gene": "KEAP1",
+      "source_run": "patient/seed_342/KEAP1",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "06ed783806295a01e24eae0d5730eba6f1cf1109dcdeef61a1b74917426b1e11"
+    },
+    {
+      "protocol": "patient",
+      "seed": 342,
+      "gene": "KRAS",
+      "source_run": "patient/seed_342/KRAS",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "06ed783806295a01e24eae0d5730eba6f1cf1109dcdeef61a1b74917426b1e11"
+    },
+    {
+      "protocol": "patient",
+      "seed": 342,
+      "gene": "RBM10",
+      "source_run": "patient/seed_342/RBM10",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "06ed783806295a01e24eae0d5730eba6f1cf1109dcdeef61a1b74917426b1e11"
+    },
+    {
+      "protocol": "patient",
+      "seed": 342,
+      "gene": "STK11",
+      "source_run": "patient/seed_342/STK11",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "06ed783806295a01e24eae0d5730eba6f1cf1109dcdeef61a1b74917426b1e11"
+    },
+    {
+      "protocol": "patient",
+      "seed": 342,
+      "gene": "TP53",
+      "source_run": "patient/seed_342/TP53",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "06ed783806295a01e24eae0d5730eba6f1cf1109dcdeef61a1b74917426b1e11"
+    },
+    {
+      "protocol": "patient",
+      "seed": 42,
+      "gene": "EGFR",
+      "source_run": "patient/seed_42/EGFR",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "4123cef8d3af9f674866634ca027031baaa5abeda0455fc2b340cb2100ad2c97"
+    },
+    {
+      "protocol": "patient",
+      "seed": 42,
+      "gene": "KEAP1",
+      "source_run": "patient/seed_42/KEAP1",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "4123cef8d3af9f674866634ca027031baaa5abeda0455fc2b340cb2100ad2c97"
+    },
+    {
+      "protocol": "patient",
+      "seed": 42,
+      "gene": "KRAS",
+      "source_run": "patient/seed_42/KRAS",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "4123cef8d3af9f674866634ca027031baaa5abeda0455fc2b340cb2100ad2c97"
+    },
+    {
+      "protocol": "patient",
+      "seed": 42,
+      "gene": "RBM10",
+      "source_run": "patient/seed_42/RBM10",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "4123cef8d3af9f674866634ca027031baaa5abeda0455fc2b340cb2100ad2c97"
+    },
+    {
+      "protocol": "patient",
+      "seed": 42,
+      "gene": "STK11",
+      "source_run": "patient/seed_42/STK11",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "4123cef8d3af9f674866634ca027031baaa5abeda0455fc2b340cb2100ad2c97"
+    },
+    {
+      "protocol": "patient",
+      "seed": 42,
+      "gene": "TP53",
+      "source_run": "patient/seed_42/TP53",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "4123cef8d3af9f674866634ca027031baaa5abeda0455fc2b340cb2100ad2c97"
+    },
+    {
+      "protocol": "patient",
+      "seed": 442,
+      "gene": "EGFR",
+      "source_run": "patient/seed_442/EGFR",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "f5f136319817eeb7c0fc7ed9b9bd809704dee5239fe0c7eaa6c555f96ce6c2ea"
+    },
+    {
+      "protocol": "patient",
+      "seed": 442,
+      "gene": "KEAP1",
+      "source_run": "patient/seed_442/KEAP1",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "f5f136319817eeb7c0fc7ed9b9bd809704dee5239fe0c7eaa6c555f96ce6c2ea"
+    },
+    {
+      "protocol": "patient",
+      "seed": 442,
+      "gene": "KRAS",
+      "source_run": "patient/seed_442/KRAS",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "f5f136319817eeb7c0fc7ed9b9bd809704dee5239fe0c7eaa6c555f96ce6c2ea"
+    },
+    {
+      "protocol": "patient",
+      "seed": 442,
+      "gene": "RBM10",
+      "source_run": "patient/seed_442/RBM10",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "f5f136319817eeb7c0fc7ed9b9bd809704dee5239fe0c7eaa6c555f96ce6c2ea"
+    },
+    {
+      "protocol": "patient",
+      "seed": 442,
+      "gene": "STK11",
+      "source_run": "patient/seed_442/STK11",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "f5f136319817eeb7c0fc7ed9b9bd809704dee5239fe0c7eaa6c555f96ce6c2ea"
+    },
+    {
+      "protocol": "patient",
+      "seed": 442,
+      "gene": "TP53",
+      "source_run": "patient/seed_442/TP53",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "f5f136319817eeb7c0fc7ed9b9bd809704dee5239fe0c7eaa6c555f96ce6c2ea"
+    },
+    {
+      "protocol": "site",
+      "seed": 142,
+      "gene": "EGFR",
+      "source_run": "site/seed_142/EGFR",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "f0e96ef9a72297d8dba2931a61d01fcf890b4131ae75c1d454b5a6cdb1513094"
+    },
+    {
+      "protocol": "site",
+      "seed": 142,
+      "gene": "KEAP1",
+      "source_run": "site/seed_142/KEAP1",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "f0e96ef9a72297d8dba2931a61d01fcf890b4131ae75c1d454b5a6cdb1513094"
+    },
+    {
+      "protocol": "site",
+      "seed": 142,
+      "gene": "KRAS",
+      "source_run": "site/seed_142/KRAS",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "f0e96ef9a72297d8dba2931a61d01fcf890b4131ae75c1d454b5a6cdb1513094"
+    },
+    {
+      "protocol": "site",
+      "seed": 142,
+      "gene": "RBM10",
+      "source_run": "site/seed_142/RBM10",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "f0e96ef9a72297d8dba2931a61d01fcf890b4131ae75c1d454b5a6cdb1513094"
+    },
+    {
+      "protocol": "site",
+      "seed": 142,
+      "gene": "STK11",
+      "source_run": "site/seed_142/STK11",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "f0e96ef9a72297d8dba2931a61d01fcf890b4131ae75c1d454b5a6cdb1513094"
+    },
+    {
+      "protocol": "site",
+      "seed": 142,
+      "gene": "TP53",
+      "source_run": "site/seed_142/TP53",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "f0e96ef9a72297d8dba2931a61d01fcf890b4131ae75c1d454b5a6cdb1513094"
+    },
+    {
+      "protocol": "site",
+      "seed": 242,
+      "gene": "EGFR",
+      "source_run": "site/seed_242/EGFR",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "547cf5494b9ea0425f8209b4221f6e73cb54c076cffe825ccc3adf08a4e73aff"
+    },
+    {
+      "protocol": "site",
+      "seed": 242,
+      "gene": "KEAP1",
+      "source_run": "site/seed_242/KEAP1",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "547cf5494b9ea0425f8209b4221f6e73cb54c076cffe825ccc3adf08a4e73aff"
+    },
+    {
+      "protocol": "site",
+      "seed": 242,
+      "gene": "KRAS",
+      "source_run": "site/seed_242/KRAS",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "547cf5494b9ea0425f8209b4221f6e73cb54c076cffe825ccc3adf08a4e73aff"
+    },
+    {
+      "protocol": "site",
+      "seed": 242,
+      "gene": "RBM10",
+      "source_run": "site/seed_242/RBM10",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "547cf5494b9ea0425f8209b4221f6e73cb54c076cffe825ccc3adf08a4e73aff"
+    },
+    {
+      "protocol": "site",
+      "seed": 242,
+      "gene": "STK11",
+      "source_run": "site/seed_242/STK11",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "547cf5494b9ea0425f8209b4221f6e73cb54c076cffe825ccc3adf08a4e73aff"
+    },
+    {
+      "protocol": "site",
+      "seed": 242,
+      "gene": "TP53",
+      "source_run": "site/seed_242/TP53",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "547cf5494b9ea0425f8209b4221f6e73cb54c076cffe825ccc3adf08a4e73aff"
+    },
+    {
+      "protocol": "site",
+      "seed": 342,
+      "gene": "EGFR",
+      "source_run": "site/seed_342/EGFR",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "b022fa27410d2cd2b7d7786f9c5ef2c97512cfaf82755fa96c6ac1c39480b734"
+    },
+    {
+      "protocol": "site",
+      "seed": 342,
+      "gene": "KEAP1",
+      "source_run": "site/seed_342/KEAP1",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "b022fa27410d2cd2b7d7786f9c5ef2c97512cfaf82755fa96c6ac1c39480b734"
+    },
+    {
+      "protocol": "site",
+      "seed": 342,
+      "gene": "KRAS",
+      "source_run": "site/seed_342/KRAS",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "b022fa27410d2cd2b7d7786f9c5ef2c97512cfaf82755fa96c6ac1c39480b734"
+    },
+    {
+      "protocol": "site",
+      "seed": 342,
+      "gene": "RBM10",
+      "source_run": "site/seed_342/RBM10",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "b022fa27410d2cd2b7d7786f9c5ef2c97512cfaf82755fa96c6ac1c39480b734"
+    },
+    {
+      "protocol": "site",
+      "seed": 342,
+      "gene": "STK11",
+      "source_run": "site/seed_342/STK11",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "b022fa27410d2cd2b7d7786f9c5ef2c97512cfaf82755fa96c6ac1c39480b734"
+    },
+    {
+      "protocol": "site",
+      "seed": 342,
+      "gene": "TP53",
+      "source_run": "site/seed_342/TP53",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "b022fa27410d2cd2b7d7786f9c5ef2c97512cfaf82755fa96c6ac1c39480b734"
+    },
+    {
+      "protocol": "site",
+      "seed": 42,
+      "gene": "EGFR",
+      "source_run": "site/seed_42/EGFR",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "a9af0582ee31600de9668d9791e99a99c4e6bcaf91380db1a9a8b28dfa48c408"
+    },
+    {
+      "protocol": "site",
+      "seed": 42,
+      "gene": "KEAP1",
+      "source_run": "site/seed_42/KEAP1",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "a9af0582ee31600de9668d9791e99a99c4e6bcaf91380db1a9a8b28dfa48c408"
+    },
+    {
+      "protocol": "site",
+      "seed": 42,
+      "gene": "KRAS",
+      "source_run": "site/seed_42/KRAS",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "a9af0582ee31600de9668d9791e99a99c4e6bcaf91380db1a9a8b28dfa48c408"
+    },
+    {
+      "protocol": "site",
+      "seed": 42,
+      "gene": "RBM10",
+      "source_run": "site/seed_42/RBM10",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "a9af0582ee31600de9668d9791e99a99c4e6bcaf91380db1a9a8b28dfa48c408"
+    },
+    {
+      "protocol": "site",
+      "seed": 42,
+      "gene": "STK11",
+      "source_run": "site/seed_42/STK11",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "a9af0582ee31600de9668d9791e99a99c4e6bcaf91380db1a9a8b28dfa48c408"
+    },
+    {
+      "protocol": "site",
+      "seed": 42,
+      "gene": "TP53",
+      "source_run": "site/seed_42/TP53",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "a9af0582ee31600de9668d9791e99a99c4e6bcaf91380db1a9a8b28dfa48c408"
+    },
+    {
+      "protocol": "site",
+      "seed": 442,
+      "gene": "EGFR",
+      "source_run": "site/seed_442/EGFR",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "5a99fb0ef05cec44e8d1f0f9b812c184022ca171e774de7e9d72851a5a532d7d"
+    },
+    {
+      "protocol": "site",
+      "seed": 442,
+      "gene": "KEAP1",
+      "source_run": "site/seed_442/KEAP1",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "5a99fb0ef05cec44e8d1f0f9b812c184022ca171e774de7e9d72851a5a532d7d"
+    },
+    {
+      "protocol": "site",
+      "seed": 442,
+      "gene": "KRAS",
+      "source_run": "site/seed_442/KRAS",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "5a99fb0ef05cec44e8d1f0f9b812c184022ca171e774de7e9d72851a5a532d7d"
+    },
+    {
+      "protocol": "site",
+      "seed": 442,
+      "gene": "RBM10",
+      "source_run": "site/seed_442/RBM10",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "5a99fb0ef05cec44e8d1f0f9b812c184022ca171e774de7e9d72851a5a532d7d"
+    },
+    {
+      "protocol": "site",
+      "seed": 442,
+      "gene": "STK11",
+      "source_run": "site/seed_442/STK11",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "5a99fb0ef05cec44e8d1f0f9b812c184022ca171e774de7e9d72851a5a532d7d"
+    },
+    {
+      "protocol": "site",
+      "seed": 442,
+      "gene": "TP53",
+      "source_run": "site/seed_442/TP53",
+      "script_sha256": "1f6c1d20b675993d8b8eb371a384b6aa5021e36d07cf587418fb8b15a9b00bd8",
+      "method_fingerprint": "104553efa1134a36b49bb6fbdc165157f108def0e7cc39c84fc282dd9bd28a9c",
+      "cohort_fingerprint": "4085214c2cccdf2c3e2525e422afdac1c5ade5f673b5026f2d33bec1543f0d01",
+      "run_fingerprint": "5a99fb0ef05cec44e8d1f0f9b812c184022ca171e774de7e9d72851a5a532d7d"
+    }
+  ]
+}

@@ -21,13 +21,13 @@
 \crefalias{table}{supptable}
 
 \noindent\textbf{Contents.} Supplementary Figs.~S1--S9; Supplementary
-Tables~S1--S22; Supplementary Notes~1--7 (extended protocol for the two
+Tables~S1--S23; Supplementary Notes~1--8 (extended protocol for the two
 additional modalities, including the glioma pilot and the MGMT
 full-power null; position against the published mutation-prediction
 literature; relation to prior information-decomposition work; levels
 of analysis and the scope of a verdict; extended limitations; the
 ontology ablation on PTB-XL; the semi-synthetic regime-recovery
-benchmark on the LUAD features). Equation, figure and table numbers
+benchmark on the LUAD features; the encoder ablation with UNI2-h). Equation, figure and table numbers
 without the S prefix refer to the main article.
 
 \clearpage
@@ -419,7 +419,8 @@ thresholds.} The Conclusive cut of \cref{eq:conclusive_verdict} and the
 equivalence margin that gates regimes~(i) and~(iii) are the only two
 parameters in the framework that are set rather than estimated. Both are swept
 here. No LUAD target is Conclusive at any cut at or above $0.65$ except
-\textit{TP53} on one protocol, and no regime read changes over
+\textit{TP53} on one protocol (\ctranspath{}; Supplementary Note~8
+for UNI2-h), and no regime read changes over
 $\delta\!\in\!\{.01,.02\}$; the one cell that would become equivalent at
 $\delta=.03$ and the second at $.05$ are both \textit{TP53}, at margins
 above what the audited literature reports as a real gain. At this cohort
@@ -581,6 +582,29 @@ contrast resolves; under the corrected heads one does, and it is a
 loss. Reproduced by
 \texttt{scripts/make\_p1\_semisynthetic\_table.py}.}
 \label{tab:p1_semisynthetic}
+\end{table}
+
+% --- Supplementary Table: the encoder ablation (Note 8) ---
+\begin{table}[htbp]
+\centering
+\input{tables/tab_e4_uni2h}
+\caption{\textbf{A stronger encoder raises the level and leaves the
+width.} Supplementary Note~8. The four conditions of
+\cref{tab:mutation_luad_resultssec} re-run with UNI2-h in place of
+\ctranspath{}, everything else fixed: tiles, pattern channel, labels,
+outer and inner folds, seeds and runner. \textbf{a}, seed-mean pooled
+out-of-fold \auroc{} of the encoder baseline B2 and of the best of the
+four conditions (named in small type) under each encoder (CTP,
+\ctranspath{}; UNI, UNI2-h). B3 does not use the encoder and reproduces
+to the last digit in all $60$ seed-level units, which is the check
+that nothing else moved. \textbf{b}, the $48$ contrasts of the regime
+rule under UNI2-h, hierarchical bootstrap over seeds and patients
+($2{,}000$ draws; site-clustered under site-preserved folds), in the
+format of \cref{tab:luad_contrasts}: point contrast, $95\%$ interval,
+seeds of five with a positive point contrast; bold marks an interval
+excluding zero, and none lies inside the $\pm0.02$ margin. Reproduced by
+\texttt{scripts/make\_e4\_table.py}.}
+\label{tab:e4_uni2h}
 \end{table}
 
 \FloatBarrier
@@ -1164,3 +1188,86 @@ adjudicated by a hierarchical bootstrap over seeds and patients rather
 than by the per-seed interval used here. The runner hashes of both head
 versions are released with the data
 (\texttt{data/p1\_runner\_sha256.txt}).
+
+\subsection*{Supplementary Note 8: the encoder ablation, and what a
+stronger encoder does and does not move}
+\label{note:encoder_ablation}
+
+The Methods argue that the encoder sets the \emph{level} of every
+condition but not the \emph{width} of any contrast, and that only the
+width decides a regime read. That is a prediction, and this note tests
+it by changing the encoder and nothing else.
+
+\paragraph{Design.} \ctranspath{} ($512$-d) was replaced by UNI2-h, a
+ViT-H/14 with eight register tokens pretrained by a different group on
+a different corpus ($1{,}536$-d).\cite{chen2024uni} The comparison is
+interpretable only if it differs from the published arm in the encoder
+alone, so every other input was held to the published one. The
+$11{,}054{,}962$ tiles of the $458$ slides were re-read from the
+whole-slide images at the coordinates recorded by the original
+inference, in the same order, so that the new embeddings align row for
+row with the published pattern probabilities; a slide whose tile count
+differed from its pattern file would have been refused, and none was.
+The pattern channel and the labels are the published files, linked
+rather than recomputed; the outer and inner folds, the five seeds and
+the two protocols are the published ones; and the runner is
+byte-identical to the one that produced
+\cref{tab:mutation_luad_resultssec}, its sha256 recorded for every
+unit in \texttt{data/e4\_uni2h\_bootstrap\_receipt.json}.
+The four conditions were retrained in full ($1{,}200$ gene--condition--fold
+units) and adjudicated with the same hierarchical bootstrap. B3, which
+never sees the encoder, reproduces to the last digit in all $60$
+seed-level units (\cref{tab:e4_uni2h}a), so the comparison isolates the
+encoder.
+
+\paragraph{The level moves.} B2 rises on eleven of twelve
+gene--protocol cells, by up to $0.095$ (\textit{KEAP1}
+patient-preserved), and the fusion arms rise with it. \textit{TP53}
+reaches $0.723$ and $0.722$ on the encoder alone and $0.727$ and
+$0.729$ at its best condition, so under UNI2-h it is Conclusive on both
+protocols by \cref{eq:conclusive_verdict}; no other gene is, the next
+being \textit{STK11} at $0.668$. This is the movement the Methods
+anticipated: a stronger encoder can carry a gene across a level
+threshold.
+
+\paragraph{The width does not.} The mean half-width of the $48$
+contrast intervals is $0.060$ under UNI2-h against $0.061$ under
+\ctranspath{}, and the per-cell ratio has median $0.96$. No fusion
+contrast excludes zero in either direction, and none of the $36$
+fusion-versus-encoder or fusion-versus-fusion intervals falls inside
+the $\pm0.02$ margin, so no regime is assigned to any gene under either
+encoder: the reads of \cref{tab:luad_contrasts} are unchanged in kind.
+The closest approach is \piabmil{}$-$B2 on \textit{EGFR}
+patient-preserved, $+0.047$ $[-0.000,\,+0.102]$, which does not resolve
+and is the only interval that comes near a complementarity read;
+\textit{TP53} patient-preserved, whose \fcmil{}$-$B2 interval
+$[-0.016,\,+0.026]$ is the narrowest, still overshoots the margin. What
+the vocabulary omits grows with the encoder, as it must when B2 rises
+and B3 does not: B3$-$B2 now excludes zero in seven cells rather than
+five, adding \textit{KEAP1} patient-preserved and \textit{STK11}
+site-preserved, a contrast that measures the vocabulary and does not
+gate any regime.
+
+\paragraph{The one fusion loss is encoder-dependent.} The single fusion
+contrast that resolves under \ctranspath{}, \fcmil{}$-$B2 on
+\textit{EGFR} patient-preserved at $-0.062$ $[-0.117,\,-0.003]$, is
+$+0.012$ $[-0.066,\,+0.090]$ under UNI2-h. The loss is therefore a
+property of the Choquet head over that encoder, not of the gene, which
+is the sense in which the Discussion calls an assignment a property of
+the triple (vocabulary, encoder, cohort). The mirror-image loss on
+PTB-XL (Supplementary Note~6), where the vocabulary carries the signal
+and the cohort has the power to resolve it, is unaffected by this
+ablation.
+
+\paragraph{What this licenses.} It licenses the statement that, at
+$n=444$, replacing the encoder by a substantially stronger one changes
+which genes cross a level threshold and changes nothing about which
+contrasts the cohort can adjudicate. It does not show that no encoder
+could resolve a regime here: a representation that moved the fusion
+arms apart by more than the $0.04$--$0.10$ half-widths would, and the
+\textit{EGFR} additive contrast shows that such a move is not
+implausible. The patient-level out-of-fold predictions, the per-seed
+and hierarchical contrasts and the bootstrap receipt are released with
+the data (\texttt{data/e4\_uni2h\_*}), and the extraction and launch
+scripts with the code (\texttt{scripts/extract\_embeddings\_multi.py},
+\texttt{scripts/run\_e4\_dgx.sh}).
