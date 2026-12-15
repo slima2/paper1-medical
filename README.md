@@ -28,7 +28,7 @@ behind the article's intervals, so every contrast can be re-read without
 retraining.
 
 - `luad_hierarchical_contrasts.csv`: the 48 between-condition contrasts of
-  Table 2 (six genes x four contrasts x two outer protocols), with 95%
+  Table 3 (six genes x four contrasts x two outer protocols), with 95%
   hierarchical bootstrap intervals over five seeds and patients (or sites).
 - `glioma_mgmt_bootstrap_{aurocs,contrasts}.csv`,
   `ecg_bootstrap_{aurocs,contrasts}.csv`: pooled out-of-fold AUROC per
@@ -40,7 +40,7 @@ retraining.
   Supplementary Tables S18 and S20.
 - `luad_pooled_oof_aurocs_by_seed.csv`: pooled out-of-fold AUROC per
   protocol x seed x gene x condition for the LUAD arm (the level numbers of
-  Table 1 and the verdict of Methods, eq. "conclusive verdict").
+  Table 2 and the verdict of Methods, eq. "conclusive verdict").
   `luad_hierarchical_contrasts_fusionv2_superseded.csv` is the earlier
   fusion-head run kept for the record (Supplementary Note 7).
 - `p1_semisynthetic_reads_v3heads.csv` (and `_v2heads`, `_v3heads_zeroinit`):
@@ -71,7 +71,7 @@ Acquisition and preparation for the two cross-domain instantiations:
 `patch_oof_crossdomain.py` and `patch_seed_crossdomain.py` add out-of-fold
 prediction export and a `--seed` argument to them, and `run_e9b_dgx.sh` runs
 the five-seed protocol end to end. Bootstraps: `bootstrap_crossdomain_contrasts.py`
-(cross-domain arms), `make_contrasts_table.py` (renders Table 2 from
+(cross-domain arms), `make_contrasts_table.py` (renders Table 3 from
 `data/luad_hierarchical_contrasts.csv`). Controls and audits:
 `build_tumor_control.py`, `verify_controls.py`, `threshold_sensitivity.py`,
 `literature_power_audit.py`, `audit_*.py`. LUAD fusion heads and their

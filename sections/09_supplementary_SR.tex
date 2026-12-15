@@ -44,7 +44,7 @@ without the S prefix refer to the main article.
   three regimes of \cref{eq:pid} as a decision tree over the four
   training conditions.} Each read is directional: it follows the sign of
   the deciding contrast, and none is established, because no fusion
-  contrast falls inside the $\pm0.02$ equivalence margin (Table~2).
+  contrast falls inside the $\pm0.02$ equivalence margin (\cref{tab:luad_contrasts}).
   Regime~(i), encoder saturation (\textit{TP53}): the embedding already
   carries what the vocabulary names. \textit{EGFR} shows the same
   directional signature but is excluded from the read, the one fusion
@@ -109,7 +109,7 @@ without the S prefix refer to the main article.
   tool and is not for clinical diagnosis. The cohort \auroc{} printed in
   the strip ($0.609$) is the earlier single-split estimate served by the
   deployment at the time of capture (Supplementary Note~2) and differs
-  from the nested cross-validation values of Table~1.}
+  from the nested cross-validation values of \cref{tab:mutation_luad_resultssec}.}
   \label{fig:ui_stack}
 \end{figure}
 
@@ -502,7 +502,7 @@ directional reads at a cohort size that cannot adjudicate a regime
 \caption{\textbf{The three regimes as atoms of \cref{eq:pid}, with the
 model-side signature that evidences each atom in LUAD.} Every regime in
 the table is the pre-registered expectation against which the
-adjudication of Table~2 was run, not an established assignment: no
+adjudication of \cref{tab:luad_contrasts} was run, not an established assignment: no
 fusion contrast excludes zero in the direction of a gain (the one that
 resolves, \fcmil{}$-$B2 on \textit{EGFR}, is a loss under \ctranspath{}
 and does not resolve under UNI2-h) and none

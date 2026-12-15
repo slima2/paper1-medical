@@ -43,7 +43,7 @@ sources can share information about a target in only four ways: both
 carry it (redundancy), only one of them carries it (unique information,
 one term per source), or it appears only when the two are combined
 (synergy). Which of these dominates defines three regimes, each with
-its own remedy. Under \emph{encoder saturation}, regime~(i), the
+its own remedy (\cref{tab:decision_guide}). Under \emph{encoder saturation}, regime~(i), the
 encoder already carries what the vocabulary names, so adding the
 vocabulary cannot help. Under \emph{complementarity}, regime~(ii), the
 vocabulary carries something the encoder misses, either additively or
@@ -160,3 +160,21 @@ verdict and the reason behind it, not a cohort mean.
   or to the electrocardiogram (\cref{fig:pipeline_glioma,fig:pipeline_ecg}).}
   \label{fig:framework}
 \end{figure}
+
+\begin{table}[htbp]
+\centering
+\input{tables/tab_decision_guide_SR}
+\caption{\textbf{How to read the instrument: what the four models show,
+what it means and what to do next.} B2, encoder alone; B3, vocabulary
+alone; PI, concat fusion; FC, $2$-additive Choquet fusion. Each pattern
+is decided by hierarchical-bootstrap intervals over seeds and patients,
+and ``within $\pm0.02$'' means that the whole interval lies inside the
+equivalence margin, not that the difference is non-significant
+(Methods). The last column separates readings certified at full power
+from directions that no interval in this work confirms; regime~(ii) is
+detected only when planted into the real LUAD features, and no real
+target here occupies it. Regime~(iii) has two forms: a label-space
+mismatch, read from contrasts, and a modality ceiling, read from
+levels. The estimation floor of $32$ positives is defined in Methods.}
+\label{tab:decision_guide}
+\end{table}

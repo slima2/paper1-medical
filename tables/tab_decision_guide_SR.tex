@@ -1,0 +1,66 @@
+% Table tab:decision_guide — reading guide for the instrument: what the four
+% retrained models show, what it means, what to do next, and where each
+% reading occurs in this work. Scientific Reports build, main text (Table 1).
+% Every row restates the noise-aware rule of the Methods ("The assignment"
+% and the equivalence gate); no new criterion is introduced here.
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.27\linewidth}
+  >{\raggedright\arraybackslash}p{0.15\linewidth}
+  >{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}p{0.17\linewidth}}
+\toprule
+\textbf{What the four models show} & \textbf{Reading} &
+  \textbf{What it means} & \textbf{What to do next} &
+  \textbf{Where it occurs here} \\
+\midrule
+Vocabulary alone (B3) above chance; both fusion arms within $\pm0.02$ of
+the encoder alone (B2)
+  & (i) Encoder saturation
+  & The encoder already carries what the vocabulary names
+  & Adding the vocabulary will not help; a better encoder or more data
+    may
+  & ECG sex and age (certified); \textit{TP53} (direction only) \\
+\addlinespace
+Concat fusion (PI) above both single channels; Choquet (FC) not above PI
+  & (ii-a) Additive complementarity
+  & The vocabulary carries something the encoder misses
+  & Combine the two channels additively
+  & Planted signal only (Suppl.\ Note~7) \\
+\addlinespace
+FC above PI, with the gain concentrated in patients where the named
+pattern pair co-occurs
+  & (ii-b) Synergistic complementarity
+  & The information lies in a combination of patterns
+  & Use a non-additive aggregator and check the pair it names
+  & Planted signal only; \textit{KRAS} tested, not supported \\
+\addlinespace
+B3 at chance and below B2; both fusion arms within $\pm0.02$ of B2
+  & (iii) Label-space mismatch
+  & The slide carries signal the vocabulary cannot name
+  & Extend the vocabulary or add a channel (e.g.\ microenvironment)
+  & \textit{STK11}; \textit{KEAP1} under UNI2-h (directions only) \\
+\addlinespace
+Every model, B2 included, has its upper bound below the $0.70$
+Conclusive threshold
+  & (iii) Modality ceiling
+  & No model in the design reaches the target
+  & Change the representation or the kind of data, not the cohort size
+  & Glioma MGMT (certified); \textit{KEAP1} under \ctranspath{}
+    (direction only) \\
+\addlinespace
+Intervals too wide to meet any condition above
+  & No regime
+  & The cohort cannot decide
+  & Enlarge the cohort; the instrument reports by how much
+  & All six LUAD genes; CPTAC transfer \\
+\addlinespace
+Fewer than $32$ positive patients
+  & Estimation floor
+  & The target cannot be estimated at this prevalence
+  & Enlarge the cohort before adding any channel
+  & \textit{RBM10} \\
+\bottomrule
+\end{tabularx}
