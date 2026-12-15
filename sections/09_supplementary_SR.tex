@@ -21,7 +21,7 @@
 \crefalias{table}{supptable}
 
 \noindent\textbf{Contents.} Supplementary Figs.~S1--S7; Supplementary
-Tables~S1--S22; Supplementary Notes~1--8 (extended protocol for the two
+Tables~S1--S20; Supplementary Notes~1--8 (extended protocol for the two
 additional modalities, including the glioma pilot and the MGMT
 full-power null; position against the published mutation-prediction
 literature; relation to prior information-decomposition work; levels
@@ -60,7 +60,17 @@ without the S prefix refer to the main article.
   Inconclusive label conflates---label-space mismatch, a ceiling that
   under UNI2-h proves to be the encoder's rather than the modality's
   (\textit{KEAP1}; Supplementary Note~8) and collapse to prior. The cohort size each read would need for
-  confirmation is in \cref{tab:design_power}.}
+  confirmation is in \cref{tab:design_power}. Each read implies a
+  different next step: for \textit{TP53} a stronger encoder, the
+  vocabulary not being the deficit; for \textit{EGFR} an aggregator that
+  stops discarding encoder signal; for \textit{KRAS} a cohort about ten
+  times larger before the conditional test can resolve; for
+  \textit{STK11} micro-environment channels (tumour-infiltrating
+  lymphocytes, budding, tumour--stroma ratio); for \textit{KEAP1} a
+  stronger representation first, then a vocabulary that names what it
+  finds; for \textit{RBM10} a larger positive set before any new
+  channel. These remedies are what the decomposition adds over a
+  cohort-mean \auroc{}.}
   \label{fig:signal_tree}
 \end{figure}
 
@@ -190,7 +200,7 @@ leakage-free.\cite{wagner2020ptbxl}}
 \section*{Supplementary Tables}
 % ======================================================================
 
-% --- Supplementary Table 1: levels of analysis ---
+% --- Supplementary Table 1 ---
 \begin{table}[htbp]
 \centering
 \input{tables/tab_levels_of_analysis}
@@ -209,7 +219,7 @@ and not the model weights, transfers.}
 \label{tab:levels_of_analysis}
 \end{table}
 
-% --- Supplementary Table 2: literature comparison ---
+% --- Supplementary Table 2 ---
 \begin{table}[htbp]
 \centering
 \input{tables/tab_literature_comparison}
@@ -232,7 +242,7 @@ Note~2.}
 \label{tab:literature_comparison}
 \end{table}
 
-% --- Supplementary Table 3: CPTAC frozen transfer ---
+% --- Supplementary Table 3 ---
 \begin{table}[htbp]
 \centering
 \input{tables/tab_cptac_transfer}
@@ -248,7 +258,7 @@ table.}
 \label{tab:cptac_transfer}
 \end{table}
 
-% --- Supplementary Table 4: CPTAC refit ---
+% --- Supplementary Table 4 ---
 \begin{table}[htbp]
 \centering
 \input{tables/tab_cptac_refit}
@@ -261,7 +271,7 @@ noise-aware rule are set out below the table.}
 \label{tab:cptac_refit}
 \end{table}
 
-% --- Supplementary Table 1 ---
+% --- Supplementary Table 5 ---
 \begin{table}[htbp]
 \centering
 \input{tables/tab_atom_operationalization}
@@ -274,7 +284,7 @@ Bertschinger convention.\cite{bertschinger2014unique}}
 \label{tab:atom_operationalization}
 \end{table}
 
-% --- Supplementary Table 2 ---
+% --- Supplementary Table 6 ---
 \begin{table}[htbp]
 \centering
 \input{tables/tab_kras_coactivation}
@@ -323,7 +333,7 @@ run.}
 \label{tab:kras_interactions}
 \end{table}
 
-% --- Supplementary Table 3 ---
+% --- Supplementary Table 7 ---
 \begin{table}[htbp]
 \centering
 \input{tables/tab_design_power}
@@ -339,7 +349,7 @@ size target of this kind.}
 \label{tab:design_power}
 \end{table}
 
-% --- Supplementary Table 4 ---
+% --- Supplementary Table 8 ---
 \begin{table}[htbp]
 \centering
 \input{tables/tab_literature_power_audit}
@@ -355,7 +365,7 @@ more between reimplementations than any claimed improvement.}
 \label{tab:literature_power_audit}
 \end{table}
 
-% --- Supplementary Table 5 ---
+% --- Supplementary Table 9 ---
 \begin{table}[htbp]
 \centering
 \input{tables/tab_controls}
@@ -375,19 +385,18 @@ applied here to ourselves.}
 \label{tab:controls}
 \end{table}
 
-% --- Supplementary Table 6 ---
+% --- Supplementary Table 10 ---
 \begin{table}[htbp]
 \centering
 \input{tables/tab_mutation_prevalence}
 \caption{Mutation prevalence in the analysable TCGA-LUAD cohort
 ($n\!=\!458$ tumour slides from $444$ patients, derived in Methods from
-the $687$-image inventory). The Conclusive-verdict column
-anticipates the cohort-level outcome of the cross-validation
-reported in Results.}
+the $687$-image inventory). The verdict per gene is in
+\cref{tab:viz_folds_methods}.}
 \label{tab:mutation_prevalence}
 \end{table}
 
-% --- Supplementary Table 7 ---
+% --- Supplementary Table 11 ---
 \begin{table}[htbp]
 \centering
 \input{tables/tab_viz_folds_methods}
@@ -397,7 +406,7 @@ protocol used throughout.}
 \label{tab:viz_folds_methods}
 \end{table}
 
-% --- Supplementary Table 8 ---
+% --- Supplementary Table 12 ---
 \begin{table}[htbp]
 \centering
 \input{tables/tab_threshold_sensitivity}
@@ -418,7 +427,7 @@ other five none.}
 \label{tab:threshold_sensitivity}
 \end{table}
 
-% --- Supplementary Table 9 ---
+% --- Supplementary Table 13 ---
 \begin{table}[htbp]
 \centering
 \input{tables/tab_cptac_power}
@@ -431,18 +440,8 @@ in the genotyped-with-imaging subset ($n\!=\!106$) \textit{TP53} and
 \label{tab:cptac_power}
 \end{table}
 
-% --- Supplementary Table 10 ---
-\begin{table}[htbp]
-\centering
-\input{tables/tab_pid_estimator}
-\caption{\textbf{The plug-in atom estimator the analysis specifies but
-declines to use.} For each term of \cref{eq:pid}, what it captures, how a
-plug-in estimator would compute it, and the role it plays in the regime
-assignment. No numerical atom value is reported anywhere in this work.}
-\label{tab:pid_estimator}
-\end{table}
 
-% --- Supplementary Table 11 ---
+% --- Supplementary Table 14 ---
 \begin{table}[htbp]
 \centering
 \input{tables/tab_crossdomain_protocol}
@@ -453,7 +452,7 @@ adjudicated; the glioma pilot rows are directional.}
 \label{tab:crossdomain_protocol}
 \end{table}
 
-% --- Supplementary Table 12 ---
+% --- Supplementary Table 15 ---
 \begin{table}[htbp]
 \centering
 \input{tables/tab_levels_crossdomain}
@@ -463,7 +462,7 @@ or a single instance change.}
 \label{tab:levels_crossdomain}
 \end{table}
 
-% --- Supplementary Table 13 ---
+% --- Supplementary Table 16 ---
 \begin{table}[htbp]
 \centering
 \input{tables/tab_glioma_domainb}
@@ -477,26 +476,6 @@ directional reads at a cohort size that cannot adjudicate a regime
 \label{tab:glioma_domainb}
 \end{table}
 
-% --- Supplementary Table 19: regimes as PID atoms (demoted from the main
-% text: every LUAD assignment is a pre-registered expectation, unresolved) ---
-\begin{table}[htbp]
-\centering
-\input{tables/tab_pid_regimes_SR}
-\caption{\textbf{The three regimes as atoms of \cref{eq:pid}, with the
-model-side signature that evidences each atom in LUAD.} Every regime in
-the table is the pre-registered expectation against which the
-adjudication of \cref{tab:luad_contrasts} was run, not an established assignment: no
-fusion contrast excludes zero in the direction of a gain (the one that
-resolves, \fcmil{}$-$B2 on \textit{EGFR}, is a loss under \ctranspath{}
-and does not resolve under UNI2-h) and none
-establishes equivalence at the $\pm0.02$ margin, so all six genes
-remain unresolved. The table is
-retained because the \emph{implied remedy} column is what the
-decomposition adds over a cohort-mean \auroc{}, and because it separates
-the three states one Inconclusive label conflates (empty, unestimable,
-unconverted).}
-\label{tab:pid_regimes}
-\end{table}
 
 
 % --- Supplementary Table: the PTB-XL ontology ablation (Note 6) ---

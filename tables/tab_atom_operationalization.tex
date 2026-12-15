@@ -49,4 +49,22 @@ across-seed variance at its positive-set size swamps every contrast;
 this differs from the modality-ceiling sub-state of regime~(iii), in
 which the total $I(\mathbf{P},\mathbf{E};Y)$ itself sits at the floor
 (MGMT).
+\par\smallskip
+\emph{Plug-in estimator, specified but not used.} Each channel would be
+replaced by its held-out single-channel logit (B3 for $\mathbf{P}$, B2
+for $\mathbf{E}$), pooled over the five folds and discretised into
+$Q\!=\!4$ quantile bins, giving a $4\!\times\!4\!\times\!2$ joint
+table; $I(\mathbf{P},\mathbf{E};Y)$ is its mutual information,
+$\Iuni{\mathbf{E}}$ and $\Iuni{\mathbf{P}}$ the Bertschinger minima over
+the polytopes preserving the $(\mathbf{E},Y)$ and $(\mathbf{P},Y)$
+marginals, and $\Ired$ and $\Isyn$ follow by subtraction from
+\cref{eq:pid}, with floors $\epsilon$ (per atom) and $\epsilon_0$
+(total) from $2{,}000$ patient-level bootstrap resamples. Because each
+logit is a deterministic function of its channel, every entry would be a
+\emph{lower} bound on the atom of the full channel, so absence could be
+reported only against the floor. At the per-fold spread of the
+single-channel conditions ($\pm0.031$ to $\pm0.081$ \auroc{}) the
+differences it would have to separate are no larger than its own
+sampling error, which is why no numerical atom is reported anywhere in
+this work.
 \end{flushleft}

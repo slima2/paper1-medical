@@ -9,17 +9,17 @@
 % solid-tissue-normal sections.
 \small
 \setlength{\tabcolsep}{8pt}
-\begin{tabular}{l c c c}
+\begin{tabular}{l c c}
 \toprule
 \textbf{Gene} & \textbf{Positive slides} ($n_{+}$) &
-  \textbf{Prevalence} (\%) & \textbf{Conclusive verdict?} \\
+  \textbf{Prevalence} (\%) \\
 \midrule
-\textit{TP53}  & 227 & 49.6 & No$^{\dagger}$ \\
-\textit{KRAS}  & 126 & 27.5 & No \\
-\textit{KEAP1} &  85 & 18.6 & No \\
-\textit{EGFR}  &  71 & 15.5 & No \\
-\textit{STK11} &  59 & 12.9 & No \\
-\textit{RBM10} &  32 &  7.0 & No \\
+\textit{TP53}  & 227 & 49.6 \\
+\textit{KRAS}  & 126 & 27.5 \\
+\textit{KEAP1} &  85 & 18.6 \\
+\textit{EGFR}  &  71 & 15.5 \\
+\textit{STK11} &  59 & 12.9 \\
+\textit{RBM10} &  32 &  7.0 \\
 \bottomrule
 \end{tabular}
 \begin{flushleft}\footnotesize
@@ -39,12 +39,6 @@ These rates are higher than those of the $687$-image inventory
 ($\textit{TP53}\ 38.0\%$, $\textit{KRAS}\ 20.4\%$) because that
 inventory includes squamous-carcinoma cases and solid-tissue-normal
 sections, both of which dilute every LUAD mutation rate.
-\emph{Conclusive verdict} is the cohort-level signal-presence flag
-(seed-mean pooled out-of-fold AUROC $\geq\!0.70$; see Methods,
-Statistical analyses). Under nested cross-validation
-on this cohort and under \ctranspath{} no gene clears it (\textit{TP53}
-$0.661$, \cref{tab:mutation_luad_resultssec}), so the column is uniformly
-negative and prevalence does not order the verdict here.
-$^{\dagger}$Under UNI2-h \textit{TP53} does clear it ($0.727$ / $0.729$,
-\cref{tab:e4_uni2h}).
+The Conclusive/Inconclusive verdict per gene is in
+\cref{tab:viz_folds_methods}.
 \end{flushleft}
