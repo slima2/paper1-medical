@@ -75,7 +75,7 @@ The contribution is therefore an evaluation instrument and its measured
 behaviour, not a better predictor. It has three parts, each with its
 own evidence. \emph{(1)}~The four-model protocol and its decision rule;
 every difference on every target is reported with its interval
-(\cref{tab:luad_contrasts}), and the remedy it names is actionable:
+(\cref{fig:luad_results}b), and the remedy it names is actionable:
 changing only the encoder, as it prescribed, moved \textit{KEAP1}.
 \emph{(2)}~A test of synergy that can
 fail: if two named patterns act jointly, the model that captures
@@ -100,7 +100,7 @@ because each reading depends on the \emph{width} of a difference's
 interval, which shrinks only with more patients, not on the
 \emph{level} of the encoder's \auroc{}: replacing the encoder with
 UNI2-h\cite{chen2024uni} raised the level and left the widths unchanged
-(Supplementary Note~8). Where a cohort is too small, the instrument
+(\cref{fig:encoder_kras}a,b). Where a cohort is too small, the instrument
 reports the size that would suffice; where every model sits at chance,
 it says so without asking for more patients.
 Second, the three regimes follow from the four ways two sources can
@@ -149,7 +149,7 @@ verdict and the reason behind it, not a cohort mean.
   driver mutations; the per-target \auroc{} measures translational
   faithfulness averaged over the cohort. The values shown are the
   encoder-only condition under patient-preserved folds
-  (\cref{tab:mutation_luad_resultssec}); all six are Inconclusive and no
+  (\cref{fig:luad_results}a); all six are Inconclusive and no
   regime is assigned. \textbf{b}, The four conditions and the two channels
   they read: \ctranspath{} tile embeddings $\mathbf{e}_i$ and the $6$-d
   fuzzy pattern probabilities $\mathbf{p}_i$. B2 and B3 apply gated

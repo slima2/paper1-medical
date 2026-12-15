@@ -3,7 +3,7 @@
 % that every main-text item is adequately powered and every claim is
 % adjudicated:
 %  - every deciding contrast of the regime rule is a main display item
-%    (Table 2, tab:luad_contrasts);
+%    (Fig. 2b, fig:luad_results; exact values in Supplementary Tables);
 %  - the KRAS conditional synergy test is one paragraph; its textbook
 %    morphology figure is Supplementary Fig. fig:kras_lepidic_solid_proxy;
 %  - the signal-tree taxonomy figure and the PID-regime mapping table are
@@ -45,12 +45,12 @@ fold). Differences between models are tested with a hierarchical
 bootstrap over seeds and patients, clustered by site under the site
 protocol (Methods).
 
-\auroc{} is low throughout (\cref{tab:mutation_luad_resultssec}).
+\auroc{} is low throughout (\cref{fig:luad_results}a).
 \textit{TP53} is the only gene whose encoder-only model exceeds $0.60$
 under both protocols, and two of six genes sit at or below $0.52$.
-\Cref{tab:luad_contrasts} reports all $48$ differences the decision rule
-uses, four per gene and protocol, each with its interval and the number
-of seeds on which its sign holds. Two kinds resolve. First, the
+\Cref{fig:luad_results}b shows all $48$ differences the decision rule
+uses, four per gene and protocol, each with its interval. Two kinds
+resolve. First, the
 vocabulary leaves information out: the pattern channel alone is worse
 than the encoder alone (B3$-$B2 negative, interval excluding zero, same
 sign in all five seeds) on \textit{TP53} and \textit{EGFR} under both
@@ -64,55 +64,33 @@ called saturated any more than complementary. Elsewhere \piabmil{} and
 disagree in $33$ of the $36$ cells. Ranking these models by cohort mean
 would be ranking noise.
 
-\begin{table}[htbp]
+\begin{figure}[htbp]
 \centering
-\input{tables/tab_mutation_luad}
+\includegraphics[width=\linewidth]{fig_luad_results}
 \caption{\textbf{Mutation prediction on $458$ TCGA-LUAD slides from
-$444$ patients, five seeds, two outer protocols.} Pooled out-of-fold
-\auroc{}, mean $\pm$ SD across seeds, under nested cross-validation.
-B2~$=$~\abmil{} on \ctranspath{} embeddings (the ceiling baseline);
-B3~$=$~\abmil{} on pattern probabilities only; PI~$=$~\piabmil{} concat
-fusion; FC~$=$~\fcmil{} $2$-additive Choquet. Best per gene in bold.
-The B3$-$B2 rows give the hierarchical bootstrap interval over seeds and
-patients, site-clustered in \textbf{b}; bold marks the genes on
-which it excludes zero: \textit{TP53}, \textit{EGFR} and \textit{STK11}
-in \textbf{a}, and only \textit{TP53} and \textit{EGFR} in \textbf{b},
-where the \textit{STK11} interval reaches $+0.001$. One fusion contrast
-also resolves, and against the aggregator: \fcmil{}$-$B2 on
-\textit{EGFR} in \textbf{a} is $-0.062$ $[-0.117,\,-0.003]$. No other
-fusion contrast (\piabmil{}$-$B2, \fcmil{}$-$B2,
-\fcmil{}$-$\piabmil{}) resolves on any gene under either protocol, and
-no equivalence is established either, at the $\pm0.02$ margin the
-regime reads require (\cref{tab:luad_contrasts,tab:threshold_sensitivity}).}
-\label{tab:mutation_luad_resultssec}
-\end{table}
-
-\begin{table}[htbp]
-\centering
-\input{tables/tab_luad_contrasts}
-\caption{\textbf{Every contrast the regime rule reads, with its
-interval.} For each gene and outer protocol, the four between-condition
-contrasts of the noise-aware rule (Methods): \piabmil{}$-$B2 decides
-additive complementarity (ii-a), and equals the rule's
-\piabmil{}$-\max(\mathrm{B2},\mathrm{B3})$ in every cell where B2 leads,
-eleven of twelve; \fcmil{}$-$B2 together with
-\piabmil{}$-$B2 must fall inside $\pm0.02$ for an equivalence read of
-regime (i) or (iii); \fcmil{}$-$\piabmil{} decides the non-additive
-sub-form (ii-b); and B3$-$B2 measures what the vocabulary omits. Each
-cell gives the pooled out-of-fold point contrast, its $95\%$
+$444$ patients, and every contrast the regime rule reads.}
+\textbf{a}, Pooled out-of-fold \auroc{} of the four conditions per gene
+(mean $\pm$ SD over five seeds, nested cross-validation) under
+patient-preserved (circles) and site-preserved (squares) outer folds.
+B2, \abmil{} on \ctranspath{} embeddings; B3, \abmil{} on the six
+pattern probabilities alone; PI, \piabmil{} concat fusion; FC,
+\fcmil{} $2$-additive Choquet. Dotted line, chance; dashed line, the
+$0.70$ Conclusive threshold, which no gene reaches.
+\textbf{b}, The four between-condition contrasts of the noise-aware rule
+(Methods) for each gene and protocol: point contrast and $95\%$
 hierarchical-bootstrap interval over seeds and patients ($2{,}000$
-draws; site-clustered in \textbf{b}), and the number of the five seeds
-on which the point contrast is positive. Bold marks an interval
-excluding zero; a superscript $\approx$ would mark an interval inside
-the $\pm0.02$ equivalence margin, and no cell earns one. Of $48$
-contrasts, six exclude zero: the five B3$-$B2 cells, and
-\fcmil{}$-$B2 on \textit{EGFR} under patient-preserved folds, which is
-negative. No contrast is equivalent to zero, which is why
-every LUAD regime read is reported as directional and unadjudicated.
-Generated from the same bootstrap output as the B3$-$B2 rows of
-\cref{tab:mutation_luad_resultssec}.}
-\label{tab:luad_contrasts}
-\end{table}
+draws; site-clustered under site-preserved folds). The shaded band is
+the $\pm0.02$ equivalence margin; a regime is assigned only when a
+deciding interval excludes zero (filled, black) or lies entirely inside
+the band. Six of $48$ intervals exclude zero: five B3$-$B2 cells (what
+the vocabulary omits) and one loss, \fcmil{}$-$B2 on \textit{EGFR}
+under patient-preserved folds. No interval lies inside the band, so
+every LUAD regime read is directional. Exact values, with the number of
+seeds on which each sign holds, are in
+\cref{tab:mutation_luad_resultssec,tab:luad_contrasts}. Generated by
+\texttt{scripts/make\_main\_figures\_SR.py}.}
+\label{fig:luad_results}
+\end{figure}
 
 \subsection*{The pipeline works, but its ceiling is low}
 
@@ -132,7 +110,7 @@ $0.98$ stop at about $0.66$ for genotype.
 
 Read together with each gene's biology, the six genes point towards two
 of the three regimes. These are directions only: none is confirmed by
-the intervals of \cref{tab:luad_contrasts}. No gene points towards
+the intervals of \cref{fig:luad_results}b. No gene points towards
 regime~(ii), although the rule does detect it when it is planted into
 these features (Supplementary Note~7). \Cref{fig:signal_tree} draws the
 taxonomy gene by gene.
@@ -164,7 +142,7 @@ mucinous adenocarcinoma\cite{rekhtman2013krassolid}
 that premise. It gives the lepidic--solid pair a \emph{negative}
 interaction under both protocols ($-0.053$ and $-0.039$, all five seeds
 agreeing), and the pair it favours instead changes with the protocol
-(\cref{tab:kras_interactions}). We tested the predicted pair anyway.
+(\cref{fig:encoder_kras}c). We tested the predicted pair anyway.
 Because a cohort-wide difference cannot test a claim about a subgroup,
 we split the $444$ patients into thirds by how strongly both patterns
 are present, $\min(f_{\text{lep}}, f_{\text{sol}})$, a quantity computed
@@ -221,11 +199,36 @@ covers three states (empty, unestimable, unused), calling for a new
 representation, a larger cohort, and a cohort larger by an order of
 magnitude (\cref{tab:design_power}).
 
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_encoder_kras}
+\caption{\textbf{Acting on a diagnosis, and testing a synergy.}
+\textbf{a}, Encoder-only \auroc{} (B2, mean of five seeds) with
+\ctranspath{} (open) and with UNI2-h (filled), everything else fixed,
+under patient-preserved (circles) and site-preserved (squares) folds.
+The rule had placed \textit{KEAP1} at chance on both channels and named
+the representation as the bottleneck; changing only the encoder moves it
+from $0.488$ to $0.583$, after which the vocabulary-only model falls
+measurably below the encoder (B3$-$B2 $-0.098$ $[-0.173,\,-0.023]$,
+patient-preserved). \textbf{b}, Half-width of the $95\%$ interval of
+each of the $48$ contrasts under the two encoders; the dashed line is
+identity and the shaded band marks half-widths below the $0.02$
+margin, which no contrast reaches with either encoder. The level rises
+but the widths do not shrink, so no regime reading changes.
+\textbf{c}, \fcmil{} interaction indices for \textit{KRAS}, seed mean,
+upper triangle patient-preserved and lower triangle site-preserved
+folds. The lepidic--solid pair (outlined), the morphological proxy of
+invasive mucinous adenocarcinoma, is negative under both protocols, and
+the most positive pair differs between them. Exact values are in
+\cref{tab:e4_uni2h,tab:kras_interactions} and Supplementary Note~8.}
+\label{fig:encoder_kras}
+\end{figure}
+
 \subsection*{The procedure transfers; the predictor does not}
 
 Nothing in the decomposition is specific to histology, so we ran the
 same four models, decision rule and threshold in two other kinds of data
-and in a second LUAD cohort (\cref{tab:crossdomain_merged}). Only the
+and in a second LUAD cohort (\cref{fig:crossdomain}). Only the
 vocabulary and the encoder change.
 
 In \textbf{glioma MRI}, the VASARI terminology\cite{gutman2013vasari}
@@ -239,7 +242,7 @@ verdict is therefore Inconclusive with enough cases to settle it. This
 regime is read from the \auroc{} levels,
 not from a difference. The combination differences have half-widths
 near $0.04$ and resolve nothing at the $\pm0.02$ margin
-(\cref{tab:crossdomain_contrasts}). What $577$ cases establish is that no
+(\cref{fig:crossdomain}b). What $577$ cases establish is that no
 model in the design reaches the target from this kind of data, the
 modality-ceiling form of regime~(iii), not that combining equals the
 encoder, which would need about $2{,}500$ cases to certify. Because the
@@ -261,7 +264,7 @@ therefore certified here, in the only cohort of this work large enough
 to do so, with the saturation pattern that \textit{TP53} shows only as a
 direction in LUAD. The four combination differences lie between
 $+0.000$ and $+0.003$, with upper bounds of at most $+0.011$
-(\cref{tab:crossdomain_contrasts}), far from the $0.02$ this
+(\cref{fig:crossdomain}b), far from the $0.02$ this
 literature claims for a new aggregator. No pair among all $\binom{71}{2}$
 statements moves \fcmil{} away from additive combination
 (\fcmil{}$-$\piabmil{} $-0.003$ and $-0.000$): the negative result the
@@ -289,34 +292,31 @@ alone. The regime stays unresolved: the deciding difference spans zero,
 and telling two trained models apart demands more than fitting either,
 which $106$ patients do not provide (\cref{tab:cptac_refit}).
 
-\begin{table}[htbp]
+\begin{figure}[htbp]
 \centering
-\input{tables/tab_crossdomain_merged_SR}
+\includegraphics[width=\linewidth]{fig_crossdomain}
 \caption{\textbf{The procedure run unchanged in two further modalities
-and across cohorts.} \textbf{a}, Glioma MRI to MGMT
-promoter methylation with the VASARI vocabulary: the verdict is resolved
-at full power and the regime is read from levels.
-\textbf{b}, Electrocardiogram to physiological
-state with the graded SCP-ECG statements: the one cohort in which the
-equivalence condition of the rule is met. \textbf{c}, Cohort transfer from
-TCGA-LUAD to CPTAC-LUAD. Only the vocabulary and the encoder change
-between panels \textbf{a} and \textbf{b}, and only the cohort in \textbf{c}; the four conditions, the directional regime rule and the
-Conclusive/Inconclusive threshold are identical throughout, which is the
-precise sense in which the procedure rather than the model transfers.
-The contrasts from which the regimes are read are
-\cref{tab:crossdomain_contrasts}.}
-\label{tab:crossdomain_merged}
-\end{table}
-
-\begin{table}[htbp]
-\centering
-\input{tables/tab_crossdomain_contrasts_SR}
-\caption{\textbf{Every contrast the regime rule reads in the cross-domain
-arms, with its interval.} The counterpart of \cref{tab:luad_contrasts}
-for the three full-power targets of \cref{tab:crossdomain_merged}:
-\textbf{a}, MGMT, where no contrast resolves and the regime is read from
-levels; \textbf{b}, \textbf{c}, sex and age from the electrocardiogram,
-where both fusion-versus-encoder contrasts fall inside the $\pm0.02$
-equivalence margin and regime~(i) is adjudicated.}
-\label{tab:crossdomain_contrasts}
-\end{table}
+and across cohorts.} Only the vocabulary and the encoder change between
+glioma MRI and the electrocardiogram, and only the cohort for
+CPTAC-LUAD; the four conditions, the decision rule and the $0.70$
+threshold are identical throughout, which is the precise sense in which
+the procedure rather than the model transfers.
+\textbf{a}, Pooled out-of-fold \auroc{} with its $95\%$ hierarchical
+bootstrap interval (five seeds, then patients; $2{,}000$ draws).
+MGMT (VASARI vocabulary, BraTS~2021): every condition sits at chance
+and the verdict is resolved at full power, so the modality-ceiling form
+of regime~(iii) is read from levels. ECG sex and age $\geq65$ ($71$
+graded SCP-ECG statements, PTB-XL): both Conclusive. CPTAC-LUAD
+\textit{TP53}: the frozen TCGA pipeline collapses to $0.53$, while the
+four conditions re-fitted inside CPTAC reach $0.665$--$0.698$, so the
+morphology-to-genotype coupling is present and what fails is the
+transported decision function.
+\textbf{b}, The four contrasts of the rule, as in
+\cref{fig:luad_results}b, with LUAD \textit{TP53} (patient-preserved)
+as a reference row. On the electrocardiogram all three fusion contrasts
+lie inside the $\pm0.02$ band (``equivalent''), which certifies
+regime~(i); the same contrasts in MGMT and LUAD are several times wider
+and certify nothing. Exact values are in
+\cref{tab:crossdomain_merged,tab:crossdomain_contrasts}.}
+\label{fig:crossdomain}
+\end{figure}
