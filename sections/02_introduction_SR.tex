@@ -8,141 +8,133 @@
 
 \section*{Introduction}
 
-Medical machine learning asks one modality to report on a target it
-does not directly measure: histology on
-genotype,\cite{coudray2018classification,kather2020pancancer} MRI on
-molecular markers,\cite{chang2018radiogenomics} the electrocardiogram on
-physiological state.\cite{attia2019ecg} The result is reported as a
-single cohort-average \auroc{} per target. That number
-hides three different reasons a target can resist prediction. The
-information may lie \emph{outside} the vocabulary of the source
-modality; it may be present but \emph{unestimable} at the available
-number of positives; or it may be confined to a \emph{subpopulation} and
-diluted in the cohort average. Each calls for a different response---a
-new source channel, more data of the same kind, a change in the unit of
-deployment---and a cohort mean cannot tell them apart. The cost is on
-record: a decade of near-chance results for
-MGMT-promoter methylation from preoperative MRI has accumulated as a
-community-wide defeat rather than as a finding, because there is no
-reporting convention in which \emph{not reachable from this modality} is
-a result.\cite{kim2022mgmtvalidation,robinet2023mgmt,saeed2023mgmt}
+Medical machine learning often asks one kind of data to predict
+something it does not measure directly: a histology slide to predict a
+tumour's mutations,\cite{coudray2018classification,kather2020pancancer}
+an MRI scan to predict molecular markers,\cite{chang2018radiogenomics}
+an electrocardiogram to predict traits such as age and
+sex.\cite{attia2019ecg} Such models are usually reported with one
+number per target, the area under the ROC curve (\auroc{}) averaged
+over the cohort. That number cannot say why a target is hard to
+predict, and there are at least three different reasons. The
+information may not be visible in the source data at all; it may be
+visible but impossible to estimate with the few positive cases
+available; or it may be present only in a subgroup of patients and
+diluted in the average. Each calls for a different response---a new
+kind of data, more data of the same kind, or a narrower patient
+group---and a cohort-average \auroc{} cannot tell them apart. The cost
+shows in the literature. A decade of near-chance attempts to predict
+MGMT-promoter methylation from preoperative MRI has been read as
+repeated failure rather than as a finding, because there is no accepted
+way to report ``this target cannot be reached from this kind of data''
+as a result.\cite{kim2022mgmtvalidation,robinet2023mgmt,saeed2023mgmt}
 
-We propose reporting per-target \emph{translatability} instead, grounded
-in an exhaustive information partition rather than a metaphor. The
-construction needs two ingredients many clinical prediction tasks
-already have: an \emph{expert-defined controlled vocabulary} on the source
-modality, and a \emph{learned encoder} of the same modality whose
-representation is unconstrained by that vocabulary
-(\cref{fig:framework}). These are two sources of evidence about one
+We propose to report, for each target, whether and why it can be
+predicted from the source data: its \emph{translatability}. The
+approach needs two things that many clinical prediction tasks already
+have (\cref{fig:framework}). The first is an \emph{expert vocabulary}
+for the source data, such as the growth patterns pathologists use to
+describe lung adenocarcinoma. The second is a \emph{learned encoder}, a
+neural network that turns the same data into features without being
+told about that vocabulary. These are two sources of evidence about one
 target, and partial information decomposition
-(\pid{})\cite{williams2010pid,bertschinger2014unique} states the only four
-ways their information can be distributed: redundantly available
-from either, uniquely from one, or only from their
-joint state. Which atom dominates defines three regimes. Under
-\emph{encoder saturation} the vocabulary is redundant and no aggregator
-converts it into a gain. Under \emph{complementarity} the vocabulary
-carries what the encoder does not, either additively or---in the form an
-additive head cannot express---synergistically. Under
-\emph{out-of-ontology} there is no vocabulary-side atom at all, and only a
-new source channel will move the target.
+(\pid{})\cite{williams2010pid,bertschinger2014unique} shows that two
+sources can share information about a target in only four ways: both
+carry it (redundancy), only one of them carries it (unique information,
+one term per source), or it appears only when the two are combined
+(synergy). Which of these dominates defines three regimes, each with
+its own remedy. Under \emph{encoder saturation}, regime~(i), the
+encoder already carries what the vocabulary names, so adding the
+vocabulary cannot help. Under \emph{complementarity}, regime~(ii), the
+vocabulary carries something the encoder misses, either additively or
+only through combinations of patterns, which an additive model cannot
+express; here a model combining the two should gain. Under
+\emph{out-of-ontology}, regime~(iii), the vocabulary carries nothing
+about the target, and only a new kind of data or representation will
+help.
 
-Two commitments make this more than a relabelling. First, we do not
-estimate the atoms numerically. Direct estimation is intractable on a
-$512$-dimensional source at these cohort sizes and, where attempted,
-agreed with downstream performance in one modality pair of
-seven.\cite{zhang2025evaluatingpid} We read each
-regime from the \emph{sign} of contrasts between trained single- and
-dual-channel models, and from the sign of a learned Choquet interaction
-index; a sign that survives a hierarchical bootstrap over seeds and
-patients is a weaker claim than a point estimate and a more reliable
-one, and where none survives the instrument reports that in place of a
-regime---as it does here for every lung adenocarcinoma target. Second,
-the Conclusive/Inconclusive verdict is declared at the level at which it
-was established. It thresholds a cohort mean, so it licenses no statement
-about any named case, and is not a synonym for untranslatability.
+We do not estimate these information terms directly. With
+$512$-dimensional features and a few hundred patients that is not
+feasible, and where it has been tried the estimates agreed with model
+performance in only one of seven modality pairs.\cite{zhang2025evaluatingpid}
+Instead we train four models---encoder only, vocabulary only, and two
+ways of combining them---and read the regime from the \emph{sign} of the
+\auroc{} differences between them. A difference counts only if its
+interval, from a bootstrap over training seeds and patients, excludes
+zero. The claim that combining adds nothing needs more: its interval
+must fall inside a preset equivalence margin of $\pm0.02$ \auroc{}. When
+no difference meets these conditions the instrument assigns no regime
+and reports how many patients would be needed; for every lung
+adenocarcinoma gene here, that is what it does. Separately, a target is
+called Conclusive when its mean \auroc{} reaches $0.70$, a conventional
+bar for acceptable discrimination. This verdict describes the cohort,
+not any individual patient, and Inconclusive does not mean
+untranslatable.
 
-The contribution is therefore an evaluation instrument and its
-measured behaviour, not a better predictor, and we state its three
-parts so that each can be weighed on its own evidence.
-\emph{(1)}~A four-condition retraining protocol---encoder alone,
-vocabulary alone, additive fusion, non-additive fusion---together with a
-noise-aware directional rule that assigns a regime only when the deciding
-contrast survives a hierarchical bootstrap and requires an explicit
-equivalence test, rather than a non-significant difference, before any
-``no gain'' reading is issued. Every contrast on every target is
-reported with its interval (\cref{tab:luad_contrasts}).
-\emph{(2)}~A falsifiable model-side signature of synergy: the non-additive
-aggregator must gain on exactly the targets whose named pattern pair
-co-activates, and the one target where this could be tested returned a
-warranted null. \emph{(3)}~Portability of the procedure, not of any
-model: with only the vocabulary and the encoder exchanged, the identical
-protocol and threshold run on glioma MRI, on the electrocardiogram and
-across lung adenocarcinoma cohorts, and the released code lets any
-group run it on a new source--target pair. What it does \emph{not}
-establish is also stated: no regime assignment is reproduced across
-cohorts, and the released per-slide explanation tooling is not
-evaluated.
+The contribution is therefore an evaluation instrument and its measured
+behaviour, not a better predictor. It has three parts, each with its
+own evidence. \emph{(1)}~The four-model protocol and its decision rule;
+every difference on every target is reported with its interval
+(\cref{tab:luad_contrasts}). \emph{(2)}~A test of synergy that can
+fail: if two named patterns act jointly, the model that captures
+pattern interactions should gain specifically in patients where both
+patterns are present. On KRAS, the one gene where this could be tested,
+it found no such gain. \emph{(3)}~Portability of the procedure, not of a
+model: only the vocabulary and the encoder change when the same protocol
+runs on glioma MRI, on the electrocardiogram and on a second lung
+adenocarcinoma cohort, and the released code runs it on new problems.
+We do not show that any regime assignment reproduces across cohorts,
+and we do not evaluate the released per-slide explanation tools.
 
-Two features of the evidence shape every claim.
-First, the cohorts are the public ones---$444$ genotyped lung
-adenocarcinoma patients with $30$ to $220$ positives per gene, $106$ in
-the external cohort, $577$ glioma cases---and at these sizes the typical
-aggregator gain this literature reports (median $0.016$ \auroc{}) is
-unresolvable (\cref{tab:literature_power_audit}).
-\emph{Scarce} is therefore a statement about resolution, not about the
-cohort everyone uses: $444$ patients is the standard public LUAD cohort,
-and resolving a mid-range conditional gain would take $9{,}000$--$13{,}400$
-(\cref{tab:design_power}). For
-the same reason a newer foundation encoder does not settle the reads:
-every LUAD read is decided by the \emph{width} of a contrast interval,
-which shrinks with cohort size, not by the \emph{level} of the encoder
-baseline. Replacing the encoder with UNI2-h\cite{chen2024uni} raised that level and left
-the width unchanged (Supplementary Note~8). Where a cohort cannot
-adjudicate, the instrument returns the sample size that could; where
-every condition, the encoder alone included, sits at chance, it says so
-without asking for more patients, because more data narrows an interval
-but does not raise a level.
-Second, the three regimes are a
-partition of the ways two sources can share information, not a
-catalogue of observed cases. Regime~(i) is adjudicated by the
-equivalence rule in the electrocardiogram, the one cohort here large
-enough to certify it; the modality-ceiling form of regime~(iii) is read
-in glioma MGMT from every condition sitting at chance, with the verdict
-resolved at full power; regime~(ii), complementarity, is occupied by
-no target in any cohort here. That cell is empty of data, not of
-reach: planted into the real LUAD features at the same $n$, both
-sub-forms are read on every seed (Supplementary Note~7).
+Two features of the data shape every claim. First, the public cohorts
+are small for this question: $444$ genotyped lung adenocarcinoma
+patients with $30$ to $220$ positives per gene, $106$ in the external
+cohort, $577$ glioma cases. At these sizes the typical gain reported for
+a new aggregation method (median $0.016$ \auroc{}) cannot be resolved
+(\cref{tab:literature_power_audit}), and resolving a mid-range gain
+within a patient subgroup would take $9{,}000$--$13{,}400$ patients
+(\cref{tab:design_power}). A stronger encoder does not change this,
+because each reading depends on the \emph{width} of a difference's
+interval, which shrinks only with more patients, not on the
+\emph{level} of the encoder's \auroc{}: replacing the encoder with
+UNI2-h\cite{chen2024uni} raised the level and left the widths unchanged
+(Supplementary Note~8). Where a cohort is too small, the instrument
+reports the size that would suffice; where every model sits at chance,
+it says so without asking for more patients.
+Second, the three regimes follow from the four ways two sources can
+share information; they are not a list of cases we happened to observe.
+Regime~(i) is certified by the equivalence test in the
+electrocardiogram, the only cohort here large enough to do so. One form
+of regime~(iii), in which every model sits at chance, appears in glioma
+MGMT with enough cases to settle the verdict. Regime~(ii) is occupied by
+no target in any cohort here. That reflects the data, not a blind spot
+of the method: when we planted complementary signal into the real lung
+adenocarcinoma features at the same cohort size, both of its forms were
+detected on every seed (Supplementary Note~7).
 
-We instantiate the instrument in lung adenocarcinoma, where the six ANORAK
-growth patterns\cite{anorak2024} supply the vocabulary and a
-foundation-model encoder\cite{wang2022ctranspath} the
-unconstrained channel. Across \emph{modalities}, the same decomposition
-runs unchanged on glioma MRI with the VASARI
-terminology\cite{gutman2013vasari} and on the electrocardiogram with
-PTB-XL's graded SCP-ECG statements.\cite{wagner2020ptbxl} Across \emph{cohorts}, the
-frozen pipeline goes off-the-shelf to CPTAC-LUAD. The first axis shows
-the procedure travels; the second, that what travels is the diagnostic,
-not a frozen predictor.
+We build the instrument on lung adenocarcinoma (LUAD). The six ANORAK
+growth patterns\cite{anorak2024} supply the vocabulary and a pathology
+foundation model, \ctranspath{},\cite{wang2022ctranspath} the encoder.
+The same procedure then runs unchanged on glioma MRI with the VASARI
+terminology\cite{gutman2013vasari} and on the electrocardiogram with the
+graded diagnostic statements of PTB-XL.\cite{wagner2020ptbxl} Finally,
+the trained pipeline is applied without change to a second cohort,
+CPTAC-LUAD. The first two show that the procedure travels across kinds
+of data; the third, that what travels is the diagnosis, not a frozen
+predictor.
 
 In brief, on $458$ tumour slides from $444$ TCGA-LUAD patients the
-instrument resolves what the vocabulary omits---the vocabulary channel
-alone is worse than the encoder alone on \textit{TP53} and
-\textit{EGFR}---and one fusion loss, the Choquet head falling below
-the encoder on \textit{EGFR} under \ctranspath{} only, and
-declines to assign any regime, because the design resolves only
-$0.04$--$0.10$ \auroc{} per target and no deciding contrast clears that;
-the reads are directional, with the cohort size confirmation would
-require. The decomposition nonetheless separates kinds of
-failure that one cohort-average number conflates: \textit{KEAP1} is at
-chance on both channels under \ctranspath{}, \textit{RBM10} is unestimable at $30$
-positives, and the conditional test of a \textit{KRAS} synergy returns a
-warranted null. In glioma MRI the same instrument declines
-\textit{MGMT} at full power on $577$ cases; in the
-electrocardiogram it carries two leakage-free targets intact; and under
-cohort transfer it turns Inconclusive rather than issuing a confident
-wrong call. We conclude that cross-domain medical prediction should be
-reported with a per-target, level-explicit translatability verdict
-rather than a cohort mean.
+instrument assigns no regime, because at this cohort size it resolves
+differences of $0.04$--$0.10$ \auroc{} per gene and no deciding
+difference is that large. It still separates failures that one average
+would merge: what the vocabulary leaves out (\textit{TP53},
+\textit{EGFR}), a gene invisible to both channels (\textit{KEAP1}), one
+with too few positives (\textit{RBM10}) and a pattern synergy the data do
+not support (\textit{KRAS}). In glioma MRI and the electrocardiogram it
+settles its verdicts with enough cases, and in a new cohort it reports
+Inconclusive rather than a confident wrong call. We conclude that
+cross-domain medical prediction should be reported with a per-target
+verdict and the reason behind it, not a cohort mean.
 
 \begin{figure}[htbp]
   \centering

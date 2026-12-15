@@ -21,46 +21,48 @@
 
 \section*{Results}
 
-\subsection*{Two kinds of contrast resolve; no regime does}
+\subsection*{Two kinds of difference resolve in LUAD; no regime does}
 
-Quality filtering left $687$ analysable TCGA-LUAD images, but that
-inventory is not a LUAD cohort: restricting to adenocarcinoma cases with
-a mutation call and excluding solid-tissue-normal sections leaves $458$
-tumour slides from $444$ patients across $33$ sites (Methods).
-Slide-level prevalences span sevenfold, \textit{TP53} at $49.6\%$
-to \textit{RBM10} at $7.0\%$.
+Quality filtering left $687$ analysable TCGA-LUAD images. Keeping
+adenocarcinoma cases with a mutation call and excluding sections of
+normal tissue leaves $458$ tumour slides from $444$ patients across
+$33$ sites (Methods). Mutation prevalence per slide varies sevenfold,
+from $49.6\%$ for \textit{TP53} to $7.0\%$ for \textit{RBM10}.
 
-Four conditions were ablated against a common \ctranspath{}
-encoder\cite{wang2022ctranspath}, held fixed because every read below
-is a contrast between conditions at one encoder, not a level (Methods):
-B2, \abmil{} on embeddings; B3,
-\abmil{} on pattern probabilities; \piabmil{}, concat fusion; and
-\fcmil{}, the $2$-additive Choquet head. Each ran under nested
-cross-validation---early stopping on an inner split, the outer fold
-scored once---across five seeds and two outer protocols, patient- and
-site-preserved, for $1{,}200$ seed--protocol--gene--condition--fold units. Contrasts are
-adjudicated by a hierarchical bootstrap over seeds and patients,
-site-clustered under the site protocol (Methods).
+We trained four models on the same \ctranspath{}
+encoder\cite{wang2022ctranspath} (\cref{fig:framework}b). B2 is an
+attention-based multiple-instance learning (\abmil{}) model on the
+encoder's tile features; B3 is the same model on the six pattern
+probabilities alone; \piabmil{} concatenates the two channels; and
+\fcmil{} combines them through a $2$-additive Choquet integral, an
+aggregation that can reward or penalise specific pairs of patterns. Each model was trained under nested
+cross-validation, with early stopping on an inner split and each outer
+fold scored once, over five seeds and two ways of building the outer
+folds: patient-preserved, and site-preserved, in which no hospital
+contributes to both training and test. This gives $1{,}200$ trained
+units (seed $\times$ protocol $\times$ gene $\times$ model $\times$
+fold). Differences between models are tested with a hierarchical
+bootstrap over seeds and patients, clustered by site under the site
+protocol (Methods).
 
-The resulting \auroc{} is low throughout
-(\cref{tab:mutation_luad_resultssec}). \textit{TP53} is the only gene
-whose embedding baseline clears $0.60$ under both protocols, and two
-of six sit at or below $0.52$. \Cref{tab:luad_contrasts} reports every
-contrast the regime rule reads---$48$, four per gene and
-protocol---with its interval and the number of seeds on which its sign
-holds. Two resolve. The vocabulary omission: the pattern channel
-alone is worse than the embedding alone---B3$-$B2 negative, interval
-excluding zero, same sign in all five seeds---on \textit{TP53} and
-\textit{EGFR} under both protocols, \textit{STK11} under one. And one
-fusion contrast, negatively: \fcmil{} falls
-$0.062$ below B2 on \textit{EGFR} patient-preserved
-($[-0.117,\,-0.003]$, five seeds
-negative). No other fusion contrast excludes zero,
-and none of the $36$ is inside the $\pm0.02$ equivalence margin, so
-no gene can be read as saturated any more than as complementary;
-outside that cell \piabmil{} and \fcmil{} sit within a fold's
-spread of B2, and their per-seed signs disagree in $33$ of the $36$
-cells. A cohort-mean ranking of these architectures would read noise.
+\auroc{} is low throughout (\cref{tab:mutation_luad_resultssec}).
+\textit{TP53} is the only gene whose encoder-only model exceeds $0.60$
+under both protocols, and two of six genes sit at or below $0.52$.
+\Cref{tab:luad_contrasts} reports all $48$ differences the decision rule
+uses, four per gene and protocol, each with its interval and the number
+of seeds on which its sign holds. Two kinds resolve. First, the
+vocabulary leaves information out: the pattern channel alone is worse
+than the encoder alone (B3$-$B2 negative, interval excluding zero, same
+sign in all five seeds) on \textit{TP53} and \textit{EGFR} under both
+protocols and on \textit{STK11} under one. Second, one combination
+hurts: \fcmil{} falls $0.062$ below B2 on \textit{EGFR} with
+patient-preserved folds ($[-0.117,\,-0.003]$, negative in all five
+seeds). No other combination difference excludes zero, and none of the
+$36$ falls inside the $\pm0.02$ equivalence margin, so no gene can be
+called saturated any more than complementary. Elsewhere \piabmil{} and
+\fcmil{} stay within a fold's spread of B2, and their per-seed signs
+disagree in $33$ of the $36$ cells. Ranking these models by cohort mean
+would be ranking noise.
 
 \begin{table}[htbp]
 \centering
@@ -112,192 +114,181 @@ Generated from the same bootstrap output as the B3$-$B2 rows of
 \label{tab:luad_contrasts}
 \end{table}
 
-\subsection*{The pipeline is calibrated and its ceiling is low}
+\subsection*{The pipeline works, but its ceiling is low}
 
-Controls ran on three seeds under both protocols
-(\cref{tab:controls}). Permuting
-\textit{TP53} labels across patients returns $0.496\pm0.010$ on B2 and
-$0.487\pm0.015$ on B3, so nothing in the protocol manufactures
-discrimination. Independently of any mutation label, separating the
-$458$ tumour slides from the $62$ solid-tissue-normal sections the
-cohort excludes reaches $0.976\pm0.004$ on B2 and $0.968\pm0.013$
-site-preserved. The pattern channel clears chance too
-($0.800\pm0.022$), so its near-chance mutation values are an absent
-signal, not a broken classifier. \textit{TP53} reads $0.672\pm0.032$
-on the same three seeds. A cohort separable at $0.98$ on
-morphology stops at $0.66$ on genotype.
+Controls ran on three seeds under both protocols (\cref{tab:controls}).
+With \textit{TP53} labels shuffled across patients, B2 scores
+$0.496\pm0.010$ and B3 $0.487\pm0.015$, so the protocol does not create
+discrimination where there is none. Telling the $458$ tumour slides
+apart from the $62$ normal-tissue sections that the cohort excludes
+reaches $0.976\pm0.004$ on B2 and $0.968\pm0.013$ site-preserved. The
+pattern channel also succeeds at this task ($0.800\pm0.022$), so its
+near-chance results on mutations reflect missing signal, not a broken
+classifier. On the same three seeds \textit{TP53} reaches
+$0.672\pm0.032$. Features that separate tumour from normal tissue at
+$0.98$ stop at about $0.66$ for genotype.
 
-\subsection*{Three kinds of failure behind one Inconclusive label}
+\subsection*{One Inconclusive label, three different failures}
 
-Read alongside the per-gene biology, the six genes point towards two of
-the three regimes rather than onto a scale; the directions are given
-here, the adjudication in \cref{tab:luad_contrasts} confirms none of
-them, and no gene points towards regime~(ii), which the rule does read
-when planted into these features (Supplementary Note~7).
-The full taxonomy is drawn in \cref{fig:signal_tree}, and the mapping
-of each regime onto an atom of \cref{eq:pid} is in
-\cref{tab:pid_regimes}.
+Read together with each gene's biology, the six genes point towards two
+of the three regimes. These are directions only: none is confirmed by
+the intervals of \cref{tab:luad_contrasts}. No gene points towards
+regime~(ii), although the rule does detect it when it is planted into
+these features (Supplementary Note~7). \Cref{fig:signal_tree} draws the
+full taxonomy, and \cref{tab:pid_regimes} maps each regime onto a term
+of the decomposition (\cref{eq:pid}).
 
 \paragraph{Encoder saturation, regime~(i): TP53, not EGFR.}
-The embedding-only baseline B2 reaches $0.661$ and
-$0.582$ under patient-preserved folds while the pattern channel alone
-falls $0.082$ and $0.102$ below it---the predicted signature when the
-encoder already carries what the vocabulary names, TP53's high-grade
-nuclear pleomorphism and EGFR's lepidic-leaning low-grade
-phenotype. On \textit{TP53} fusion moves the \auroc{} by $\leq0.01$
-under both protocols; but the read requires an
-\emph{equivalence}, that fusion adds nothing rather than merely
-appearing to, and neither \piabmil{}$-$B2 nor \fcmil{}$-$B2 falls
-inside the $\pm0.02$ band, so even there it is directional.
+The encoder-only model B2 reaches $0.661$ on \textit{TP53} and $0.582$
+on \textit{EGFR} with patient-preserved folds, and the pattern channel
+alone falls $0.082$ and $0.102$ below it. This is what saturation
+predicts: the encoder already captures what the vocabulary describes,
+the nuclear pleomorphism of high-grade \textit{TP53}-mutant tumours and
+the lepidic-leaning, low-grade look of \textit{EGFR}-mutant ones. On
+\textit{TP53}, combining the channels moves \auroc{} by at most $0.01$
+under both protocols. But calling saturation requires showing that
+combining adds nothing, not merely that it appears to, and neither
+\piabmil{}$-$B2 nor \fcmil{}$-$B2 falls inside the $\pm0.02$ margin. So
+even \textit{TP53} is a direction, not a verdict.
 
-\textit{EGFR} fails the read outright: \fcmil{} sits $0.062$ below the
-encoder, interval excluding zero, so equivalence is not merely
-unsupported but contradicted. The contrast measures the aggregator
-over this encoder, not the gene: with UNI2-h it does not resolve
-(Supplementary Note~8).
+\textit{EGFR} fails outright: \fcmil{} sits $0.062$ below the encoder
+with an interval excluding zero, so ``adds nothing'' is not merely
+unsupported but contradicted. The loss belongs to the Choquet model on
+this encoder, not to the gene: with UNI2-h it disappears (Supplementary
+Note~8).
 
-\paragraph{Complementarity, regime~(ii): tested on KRAS and not
-supported.} The premise fails before the test does. On KRAS the
-literature predicts lepidic with solid, the proxy for invasive mucinous
-adenocarcinoma\cite{rekhtman2013krassolid}
-(\cref{fig:kras_lepidic_solid_proxy}); the fitted measure gives that
-pair a \emph{negative} index under both protocols, $-0.053$ and
-$-0.039$, all five seeds agreeing, and the pair it does select changes
-with the protocol, leaving no stable morphological hypothesis
-(\cref{tab:kras_interactions}). We tested the predicted pair anyway. A
-cohort-wide contrast cannot test a conditional statement, so
-we cut the $444$ patients into terciles of patient-level co-activation
-$\min(f_{\text{lep}}, f_{\text{sol}})$, using no mutation-side quantity.
-The pair co-occurs in $452$ of $458$ slides but at low magnitude
-(median $0.005$), leaving no discrete subpopulation to isolate,
-although co-activation tracks KRAS descriptively
-($\auroc\!=\!0.582$; prevalence $22.3\%$ to $33.1\%$ across terciles,
-risk ratio $1.48$ $[1.02,\,2.17]$). The
-conditional test returns nothing (\cref{tab:kras_coactivation}): no
-stratum interval excludes zero under either protocol, and the
-high${-}$low difference is $-0.024$ $[-0.117,\,{+}0.072]$
-patient-preserved and ${+}0.025$ $[-0.090,\,{+}0.141]$
-site-preserved---unresolved in both and disagreeing in sign, the
-pattern of no effect rather than of an effect too small to see. Two
-bounds explain that: at $n\!=\!444$ the design resolves only $0.135$
-\auroc{} ($0.165$ site-preserved) at $80\%$ power, several times any
-aggregator gain in this literature ($0.008$--$0.046$,
-\cref{tab:literature_power_audit}), and there was no gain to localise,
-since \fcmil{} scores $0.505$ on KRAS.
-What survives is the morphological association, which the model does not
-convert: the hand-computed co-activation feature tracks KRAS better than
-the trained aggregator. That admits two readings---a synergy the
-Choquet head fails to convert, or a marginal association no head
-would---and the cohort cannot separate them: the stratified contrast
-that could, \cref{tab:design_power} puts beyond roughly
-$9{,}000$ patients. The alternative is untested, not excluded.
+\paragraph{Complementarity, regime~(ii): tested on KRAS, not
+supported.} The literature expects lepidic and solid patterns to occur
+together in \textit{KRAS}-mutant tumours, as a proxy for invasive
+mucinous adenocarcinoma\cite{rekhtman2013krassolid}
+(\cref{fig:kras_lepidic_solid_proxy}). The fitted model does not support
+that premise. It gives the lepidic--solid pair a \emph{negative}
+interaction under both protocols ($-0.053$ and $-0.039$, all five seeds
+agreeing), and the pair it favours instead changes with the protocol
+(\cref{tab:kras_interactions}). We tested the predicted pair anyway.
+Because a cohort-wide difference cannot test a claim about a subgroup,
+we split the $444$ patients into thirds by how strongly both patterns
+are present, $\min(f_{\text{lep}}, f_{\text{sol}})$, a quantity computed
+without the mutation labels. The pair appears in $452$ of $458$ slides
+but weakly (median $0.005$), so there is no distinct subgroup to
+isolate. Still, this co-activation tracks \textit{KRAS} on its own
+(\auroc{} $0.582$; prevalence rising from $22.3\%$ to $33.1\%$ across
+thirds, risk ratio $1.48$ $[1.02,\,2.17]$). The subgroup test finds
+nothing (\cref{tab:kras_coactivation}): no third shows a gain whose
+interval excludes zero under either protocol, and the difference
+between the highest and lowest third is $-0.024$
+$[-0.117,\,{+}0.072]$ patient-preserved and ${+}0.025$
+$[-0.090,\,{+}0.141]$ site-preserved. Both are unresolved and they
+disagree in sign, the pattern expected from no effect rather than from
+a small one. Two limits explain this. With $444$ patients the design
+detects only $0.135$ \auroc{} ($0.165$ site-preserved) at $80\%$ power,
+several times any aggregator gain reported in this literature
+($0.008$--$0.046$, \cref{tab:literature_power_audit}); and there was no
+gain to locate, since \fcmil{} scores $0.505$ on \textit{KRAS}. What
+remains is an association the model does not use: the hand-computed
+co-activation feature tracks \textit{KRAS} better than the trained
+model. Whether this is a synergy the model fails to learn or an
+association no model would exploit, only a cohort of roughly $9{,}000$
+patients could decide (\cref{tab:design_power}); the alternative is
+untested, not excluded.
 
 \paragraph{Out-of-ontology, regime~(iii): STK11, with KEAP1 and RBM10
-below it.} For these three the pattern channel converts into no usable
-gain, for three different reasons, and only the first is
-out-of-ontology in the intended sense. STK11 (best $0.591$) is a
-\emph{label-space mismatch}: the embedding carries signal the vocabulary
-does not, B3 falling $0.092$ below B2 with an interval excluding zero,
-its driver being an immune-cold
-microenvironment\cite{skoulidis2018stk11pd1} that an ontology built for
-tumour-cell growth patterns cannot name. KEAP1 is a stronger null than
-the regime allows: every condition sits at or below $0.49$ under both
-protocols, so the NRF2 oxidative-stress
-axis\cite{li2011keap1papillary} is invisible to the vocabulary and
-to this encoder, though UNI2-h lifts B2 to $0.58$ (Supplementary Note~8). RBM10 (best $0.542$) is a \emph{collapse to prior} at
-$n_+\!=\!30$, where the across-seed spread exceeds every contrast we
-would want to read.
+below it.} For these three genes the pattern channel adds nothing
+useful, for three different reasons, and only \textit{STK11} is
+out-of-ontology in the intended sense. \textit{STK11} (best $0.591$) is
+a \emph{label-space mismatch}: the encoder carries signal the vocabulary
+lacks, with B3 $0.092$ below B2 and the interval excluding zero. Its
+hallmark is an immune-cold tumour
+microenvironment,\cite{skoulidis2018stk11pd1} which a vocabulary of
+tumour-cell growth patterns cannot describe. \textit{KEAP1} is a
+stronger null than the regime requires: with \ctranspath{} every model
+sits at or below $0.49$ under both protocols, so the NRF2
+oxidative-stress pathway\cite{li2011keap1papillary} is invisible to the
+vocabulary and to this encoder alike. \textit{RBM10} (best $0.542$)
+falls back to the prior: with $30$ positive patients the variation
+across seeds exceeds every difference we would want to read.
 
-This is where the decomposition earns its place: in separating kinds of
-failure that a leaderboard reports as one number. KEAP1 and RBM10 sit
-within $0.05$ \auroc{} on B2 and both would be called
-Inconclusive, yet they prescribe opposite next experiments: KEAP1's
-two channels are both at or below $0.49$, so more LUAD slides will not
-help and the deficit is the representation; RBM10 is unestimable
-rather than empty, its across-seed spread of $\pm0.031$ to $\pm0.055$
-at $n_+\!=\!30$ swamping the $\pm0.02$ contrasts, so the deficit is
-cohort size. KRAS adds a third kind, its pattern side tracking the
-target while the aggregator sits at
-chance. One Inconclusive label thus covers three states---empty,
-unestimable, unconverted---calling for a new representation, a larger cohort,
-and one larger by an order of magnitude (\cref{tab:design_power}).
+This is what the decomposition adds: it separates failures that a
+leaderboard reports as one number. \textit{KEAP1} and \textit{RBM10} lie
+within $0.05$ \auroc{} of each other on B2 and both would be called
+Inconclusive, yet they call for opposite next steps. For \textit{KEAP1}
+both channels are at chance, so more LUAD slides will not help; what is
+missing is a better representation. \textit{RBM10} is not empty but
+unestimable: its spread across seeds ($\pm0.031$ to $\pm0.055$ with
+$30$ positives) swamps the $\pm0.02$ differences, so what is missing is
+patients. \textit{KRAS} is a third case, its pattern side tracking the
+mutation while the model stays at chance. One Inconclusive label thus
+covers three states---empty, unestimable, unused---which call for a new
+representation, a larger cohort, and a cohort larger by an order of
+magnitude (\cref{tab:design_power}).
 
 \subsection*{The procedure transfers; the predictor does not}
 
 Nothing in the decomposition is specific to histology, so we ran the
-identical four conditions, directional rule and threshold in two further
-modalities and across cohorts within one
-(\cref{tab:crossdomain_merged}); only the vocabulary and the encoder
-change.
+same four models, decision rule and threshold in two other kinds of data
+and in a second LUAD cohort (\cref{tab:crossdomain_merged}). Only the
+vocabulary and the encoder change.
 
-In \textbf{glioma MRI}, the VASARI controlled
-terminology\cite{gutman2013vasari} replaces ANORAK, and the target is
-the one a decade of work has failed to predict. MGMT is an
-\emph{encoder-ceiling} test, and the distinction is
-load-bearing. The balanced BraTS cohort ($n\!=\!577$, ${\sim}52\%$
-methylated) excludes a data floor outright, and every condition sits at
-chance ($0.52$--$0.55$ over five seeds; the upper bound of the best,
-$0.59$, is below the $0.70$ threshold), so the verdict is Inconclusive and is resolved at
-full power: the instrument declines to certify the best-documented
-untranslatable target in medical machine learning. The regime is read
-from those levels, not from a contrast. The fusion contrasts have
-half-widths near $0.04$ under the seed-and-patient bootstrap and resolve
-nothing at the $\pm0.02$ margin
-(\cref{tab:crossdomain_contrasts}), so what $577$ cases establish is that
-no reader of this modality in the design reaches the target---the
-modality-ceiling form of (iii)---and not that fusion equals the
-encoder, which would need roughly $2{,}500$ cases to certify. The VASARI
-channel here is propagated rather than expert-scored, so the two sources
-are not independent readings: the null establishes that the target is
-unreachable from this modality by this encoder, not a falsification of
-the two-source framework, which this arm cannot test (Methods). A pilot on
-the $n\!\sim\!63$ TCGA-LGG subjects with expert-scored VASARI (IDH,
-1p/19q, a sex control) is reported in \cref{tab:glioma_domainb} and
-Supplementary Note~1; at that size its reads are directional only and
-we draw no regime from them.
+In \textbf{glioma MRI}, the VASARI terminology\cite{gutman2013vasari}
+replaces ANORAK, and the target is MGMT-promoter methylation, which a
+decade of work has failed to predict. This is a test of the encoder's
+ceiling. The BraTS cohort is large and balanced ($n\!=\!577$,
+${\sim}52\%$ methylated), so a shortage of positives cannot explain a
+failure, and every model sits at chance ($0.52$--$0.55$ over five seeds;
+the upper bound of the best, $0.59$, is below the $0.70$ threshold). The
+verdict is therefore Inconclusive with enough cases to settle it. This
+regime is read from the \auroc{} levels,
+not from a difference. The combination differences have half-widths
+near $0.04$ and resolve nothing at the $\pm0.02$ margin
+(\cref{tab:crossdomain_contrasts}). What $577$ cases establish is that no
+model in the design reaches the target from this kind of data---the
+modality-ceiling form of regime~(iii)---not that combining equals the
+encoder, which would need about $2{,}500$ cases to certify. Because the
+VASARI features here are propagated by a model rather than scored by
+experts, the two sources are not independent, and this arm cannot test
+the two-source framework itself (Methods). A pilot on the $n\!\sim\!63$ TCGA-LGG
+subjects with expert-scored VASARI (IDH, 1p/19q and a sex control) is
+reported in \cref{tab:glioma_domainb} and Supplementary Note~1; at that
+size its readings are directional and we draw no regime from them.
 
-In the \textbf{electrocardiogram}, the $71$ graded SCP-ECG statements of
-PTB-XL\cite{wagner2020ptbxl} supply an already-fuzzy vocabulary.
-Patient sex and age are recorded for every case and are not derivable
-from the statements, so they furnish a leakage-free pair. Both are
-Conclusive, and both meet the equivalence condition of the noise-aware
-rule: $\mathrm{PI}-\mathrm{B2}$ and $\mathrm{FC}-\mathrm{B2}$ fall inside
-$\pm0.02$ with intervals of half-width ${\approx}0.008$ over five seeds
-and $18{,}869$
-patients, so regime~(i) is adjudicated here---the one cohort in this
-work large enough to certify it---with the encoder-saturated signature
-that TP53 shows directionally in LUAD. The four fusion
-contrasts lie between $+0.000$ and $+0.003$, upper bounds at most
-$+0.011$ (\cref{tab:crossdomain_contrasts}): no gain
-excludes zero and none approaches the $0.02$ this literature claims for
-an aggregator change, so it is equivalence, not complementarity. No
-statement pair across all $\binom{71}{2}$ moves \fcmil{} off additive
-fusion ($\fcmil{}-\piabmil{}$ $-0.003$ and $-0.000$): the negative
-result the model-side signature is designed to report. The same cohort
-reproduces the one LUAD fusion loss in mirror image: with a diagnostic
-family as target, so that the vocabulary rather than the encoder
-carries the signal, both fusion arms trail it by
-$0.025$--$0.069$, five seeds of five (Supplementary Note~6). A fusion
-head degrading the dominant channel is thus measured where the cohort
-is not scarce; in LUAD it depends on the encoder.
+In the \textbf{electrocardiogram}, the $71$ graded SCP-ECG diagnostic
+statements of PTB-XL\cite{wagner2020ptbxl} provide a vocabulary that is
+already fuzzy. Patient sex and age are recorded for every case and
+cannot be derived from the statements, so they are two targets free of
+leakage. Both are Conclusive, and both meet the equivalence condition:
+PI$-$B2 and FC$-$B2 fall inside $\pm0.02$, with interval half-widths of
+about $0.008$ over five seeds and $18{,}869$ patients. Regime~(i) is
+therefore certified here, in the only cohort of this work large enough
+to do so, with the saturation pattern that \textit{TP53} shows only as a
+direction in LUAD. The four combination differences lie between
+$+0.000$ and $+0.003$, with upper bounds of at most $+0.011$
+(\cref{tab:crossdomain_contrasts}), far from the $0.02$ this
+literature claims for a new aggregator. No pair among all $\binom{71}{2}$
+statements moves \fcmil{} away from additive combination
+(\fcmil{}$-$\piabmil{} $-0.003$ and $-0.000$): the negative result the
+synergy test is designed to report. The same cohort also reproduces the
+LUAD combination loss in mirror image. When the target is a family of
+diagnoses, so that the vocabulary rather than the encoder carries the
+signal, both combination models trail the vocabulary-only model by
+$0.025$--$0.069$, on five seeds of five (Supplementary Note~6). A
+combination model that degrades the stronger channel is thus measured
+in a cohort that is not small; in LUAD it depends on the encoder.
 
-Across \textbf{cohorts}, the frozen TCGA-trained pipeline applied
-off-the-shelf to CPTAC-LUAD gives a clean negative on the targets whose
-positive-set size the cohort can estimate (\cref{tab:cptac_power}). \textit{TP53}'s
-\auroc{} falls from $0.661$ to
-$0.53$ ($95\%$ CI $0.42$--$0.64$), an interval excluding the TCGA point
-estimate; Reinhard stain normalisation does not recover it, so a global
-colour cast is not the driver. Under \ctranspath{} both cohorts return Inconclusive, so what
-the transfer establishes is not a change of verdict but that the value
-itself does not survive the move. Re-fitting the
-four conditions inside CPTAC with only the representation carried over
-reaches \textit{TP53} $0.698$, marginally \emph{above} the TCGA value,
-with the encoder-only baselines agreeing to $0.004$---so the coupling is
-present in the second cohort at full strength and what failed is the
-transported decision function alone. The
-regime stays unresolved: the deciding contrast spans zero, and
-separating two fitted conditions is a stricter demand than fitting
-either, which $106$ patients do not meet (\cref{tab:cptac_refit}).
+Across \textbf{cohorts}, the TCGA-trained pipeline applied without
+change to CPTAC-LUAD gives a clear negative on the targets with enough
+positives to estimate (\cref{tab:cptac_power}). \textit{TP53}'s \auroc{}
+falls from $0.661$ to $0.53$ ($95\%$ CI $0.42$--$0.64$), an interval
+that excludes the TCGA value. Reinhard stain normalisation does not
+recover it, so a global colour shift is not the cause. Both cohorts
+are Inconclusive under \ctranspath{}, so what fails to transfer is the
+value, not the verdict. Retraining the four models inside CPTAC, keeping only the encoder,
+reaches $0.698$ on \textit{TP53}, slightly \emph{above} the TCGA value,
+with the encoder-only models agreeing to within $0.004$. The link
+between morphology and \textit{TP53} is therefore fully present in the
+second cohort, and what failed is the transported decision function
+alone. The regime stays unresolved: the deciding difference spans zero,
+and telling two trained models apart demands more than fitting either,
+which $106$ patients do not provide (\cref{tab:cptac_refit}).
 
 \begin{table}[htbp]
 \centering
