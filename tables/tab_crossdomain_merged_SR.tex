@@ -14,7 +14,7 @@
   \textbf{Verdict} & \textbf{Regime} \\
  & encoder & vocabulary & concat & Choquet & & \\
 \midrule
-\multicolumn{7}{l}{\emph{(a) Glioma MRI $\rightarrow$ MGMT methylation.}
+\multicolumn{7}{l}{\emph{(a) Glioma MRI to MGMT methylation.}
   VASARI semantic MR features; BraTS~2021, $n\!=\!577$} \\
 \addlinespace[2pt]
 MGMT\textsuperscript{$\dagger$} &
@@ -25,7 +25,7 @@ MGMT\textsuperscript{$\dagger$} &
   Inconclusive & (iii) modality ceiling \\
 \addlinespace[2pt]
 \midrule
-\multicolumn{7}{l}{\emph{(b) Electrocardiogram $\rightarrow$ physiological
+\multicolumn{7}{l}{\emph{(b) Electrocardiogram to physiological
   state.} $71$ graded SCP-ECG statements; PTB-XL, $21{,}799$ records,
   $18{,}869$ patients} \\
 \addlinespace[2pt]
@@ -44,7 +44,7 @@ Age $\geq 65$ &
   Conclusive & (i) encoder-saturated \\
 \addlinespace[2pt]
 \midrule
-\multicolumn{7}{l}{\emph{(c) Cohort transfer, TCGA-LUAD $\rightarrow$
+\multicolumn{7}{l}{\emph{(c) Cohort transfer, TCGA-LUAD to
   CPTAC-LUAD.} \textit{TP53} ($n_+\!=\!55$), the one target both above} \\
 \multicolumn{7}{l}{\phantom{\emph{(c)} }the estimation floor and
   informative in TCGA} \\
@@ -68,7 +68,7 @@ per target in bold. The \emph{Verdict} thresholds the level at $0.70$;
 the \emph{Regime} is read from the between-condition contrasts of
 \cref{tab:crossdomain_contrasts}, never from the largest cell.
 \textsuperscript{$\dagger$}MGMT is scored on the balanced BraTS~2021
-cohort (${\sim}52\%$ methylated). The verdict is resolved at full power:
+cohort (about $52\%$ methylated). The verdict is resolved at full power:
 the upper bound of the best condition ($0.59$) lies below $0.70$. The
 regime is the one case read from levels rather than from a contrast:
 every condition, the encoder alone included, sits at chance, which is the
@@ -76,7 +76,7 @@ modality-ceiling form of (iii) (Methods). The VASARI channel is
 propagated from the annotated seed rather than expert-scored, so the
 claim rests on the unconstrained encoder remaining at chance, not on the
 strict empty-atom separation that expert VASARI licenses. The
-$n\!\sim\!63$ TCGA-LGG pilot with expert-scored VASARI (IDH, 1p/19q, sex
+$n\!\leq\!63$ TCGA-LGG pilot with expert-scored VASARI (IDH, 1p/19q, sex
 control) is \cref{tab:glioma_domainb}.
 \textbf{(c)}~$498$ slides from $106$ genotyped CPTAC patients; $95\%$
 CI from $2{,}000$ patient resamples.

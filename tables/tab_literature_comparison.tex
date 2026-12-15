@@ -15,25 +15,25 @@
 \midrule
 Coudray~et~al.\cite{coudray2018classification} &
   2018 & Nat.\ Med.\ & 382 & Inception-v3 e2e\textsuperscript{*} &
-  0.760 & 0.826 & 0.733 & 0.856 & 0.675 & --- \\
+  0.760 & 0.826 & 0.733 & 0.856 & 0.675 & n/a \\
 Kather~et~al.\cite{kather2020pancancer} &
   2020 & Nat.\ Cancer & 17{,}355 & ShuffleNet+att.\ &
-  0.65--0.72$^{\dagger}$ & 0.63--0.68$^{\dagger}$ & 0.60--0.65$^{\dagger}$ & --- & --- & --- \\
+  0.65--0.72$^{\dagger}$ & 0.63--0.68$^{\dagger}$ & 0.60--0.65$^{\dagger}$ & n/a & n/a & n/a \\
 Saldanha~et~al.\cite{saldanha2023npj} &
   2023 & npj Prec.\ Onc.\ & 676 & RetCCL+attMIL &
-  --- & 0.76\textsuperscript{\P} & --- &
-  --- & --- & --- \\
+  n/a & 0.76\textsuperscript{\P} & n/a &
+  n/a & n/a & n/a \\
 Zhao~et~al.\cite{zhao2025deepgem} (DeepGEM) &
   2025 & Lancet Onc.\ & 3{,}637 & co-supervised MIL &
-  0.82--0.96\textsuperscript{$\ddagger$} & 0.945\textsuperscript{$\ddagger$} & 0.82--0.96\textsuperscript{$\ddagger$} & --- & --- & --- \\
+  0.82--0.96\textsuperscript{$\ddagger$} & 0.945\textsuperscript{$\ddagger$} & 0.82--0.96\textsuperscript{$\ddagger$} & n/a & n/a & n/a \\
 Campanella~et~al.\cite{campanella2025eagle} (EAGLE) &
   2025 & Nat.\ Med.\ & 8{,}461 & FM fine-tuning &
-  --- & 0.890 & --- & --- & --- & --- \\
+  n/a & 0.890 & n/a & n/a & n/a & n/a \\
 Wang~et~al.\cite{wang2024chief} (CHIEF) &
   2024 & Nature & 60{,}530 & FM, pan-cancer &
-  ---\textsuperscript{\S} & $>$\,0.70 & --- & --- & --- & --- \\
+  n.r.\textsuperscript{\S} & $>$\,0.70 & n/a & n/a & n/a & n/a \\
 \midrule
-\multirow{3}{*}{\textbf{This work}} & \multirow{3}{*}{2026} & \multirow{3}{*}{---} & \multirow{3}{*}{\textbf{458}}
+\multirow{3}{*}{\textbf{This work}} & \multirow{3}{*}{2026} & \multirow{3}{*}{n/a} & \multirow{3}{*}{\textbf{458}}
   & B2 (encoder only)\textsuperscript{\textbardbl} & \textbf{0.661} & \textbf{0.582} & \textbf{0.517} & \textbf{0.591} & \textbf{0.488} & 0.536 \\
   & & & & \piabmil{} & 0.657 & 0.562 & 0.511 & 0.586 & 0.458 & 0.541 \\
   & & & & \fcmil{} & 0.652 & 0.519 & 0.505 & 0.586 & 0.483 & \textbf{0.542} \\
@@ -56,14 +56,14 @@ within the paper's stated LUAD range of $0.60$--$0.78$ (3-fold CV on TCGA).
 target genes are not individually reported in the source.
 \textsuperscript{$\ddagger$}DeepGEM reports an overall cross-gene AUC range
 on the public TCGA set (0.82--0.96) rather than per-gene values; EGFR is
-the strongest (${\approx}0.945$) and STK11 is not among its target genes.
+the strongest ($0.945$) and STK11 is not among its target genes.
 \textsuperscript{\S}CHIEF's validated LUAD-specific result is EGFR
 ($>0.70$ in held-out and independent sets); its strong TP53 signal is in
 other tumour types (low-grade glioma, adrenal, endometrial), not LUAD.
 EAGLE's 0.890 is the prospective silent-trial AUC (retrospective means:
 internal 0.847, external 0.870).
 Cohort sizes ($N$) are slide counts.
-``---'' indicates the gene was not reported in the corresponding study;
+n.r.\ indicates the gene was not reported in the corresponding study;
 Coudray is the only prior study reporting \textit{STK11} and \textit{KEAP1}
 individually, and \textit{RBM10} is reported by none of them.
 \textsuperscript{\textbardbl}Our rows are pooled out-of-fold \auroc{},

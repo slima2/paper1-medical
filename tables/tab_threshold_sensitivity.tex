@@ -21,12 +21,12 @@
   $\boldsymbol{0.70}$ & $\boldsymbol{0.75}$ \\
  & {\scriptsize pat.\ /\ site} & & & {\scriptsize (default)} & \\
 \midrule
-\textit{TP53}  & $.661$ / $.642$ & both      & pat.\ only & --- & --- \\
-\textit{EGFR}  & $.582$ / $.584$ & ---       & ---        & --- & --- \\
-\textit{STK11} & $.591$ / $.605$ & site only & ---        & --- & --- \\
-\textit{KEAP1} & $.488$ / $.488$ & ---       & ---        & --- & --- \\
-\textit{KRAS}  & $.517$ / $.509$ & ---       & ---        & --- & --- \\
-\textit{RBM10} & $.542$ / $.525$ & ---       & ---        & --- & --- \\
+\textit{TP53}  & $.661$ / $.642$ & both      & pat.\ only & n/a & n/a \\
+\textit{EGFR}  & $.582$ / $.584$ & n/a       & n/a        & n/a & n/a \\
+\textit{STK11} & $.591$ / $.605$ & site only & n/a        & n/a & n/a \\
+\textit{KEAP1} & $.488$ / $.488$ & n/a       & n/a        & n/a & n/a \\
+\textit{KRAS}  & $.517$ / $.509$ & n/a       & n/a        & n/a & n/a \\
+\textit{RBM10} & $.542$ / $.525$ & n/a       & n/a        & n/a & n/a \\
 \midrule
 \multicolumn{2}{l}{\emph{targets Conclusive}} & $2$ & $1$ & $\mathbf{0}$ & $0$ \\
 \bottomrule
@@ -71,8 +71,8 @@ Reproduced by \texttt{scripts/threshold\_sensitivity.py}.
 \textbf{a}, ``both'' means the gene clears the cut under both protocols,
 ``pat.\ only'' and ``site only'' under the one named. Under \ctranspath{} no
 target is Conclusive at the default $0.70$ or at $0.75$; at $0.65$ a single target
-clears, and on one protocol only; at $0.60$---below the conventional band for
-acceptable discrimination\cite{hosmer2000applied}---two clear, \textit{TP53}
+clears, and on one protocol only; at $0.60$, below the conventional band for
+acceptable discrimination\cite{hosmer2000applied}, two clear, \textit{TP53}
 under both protocols and \textit{STK11} under one. The
 central negative result is a property of the estimates under this encoder,
 not of the threshold: under UNI2-h \textit{TP53} clears $0.70$ on both
@@ -107,9 +107,9 @@ $\mathrm{FC}-\mathrm{B2}=-.062$, and site-preserved, $-.035$; \textit{KEAP1}
 patient-preserved, $\mathrm{PI}-\mathrm{B2}=-.030$; \textit{STK11}
 site-preserved, $\mathrm{PI}-\mathrm{B2}=-.034$; \textit{RBM10}
 site-preserved, $\mathrm{FC}-\mathrm{B2}=-.060$), where
-fusion is a point-estimate loss rather than a no-op---only the \textit{EGFR}
+fusion is a point-estimate loss rather than a no-op, only the \textit{EGFR}
 patient-preserved $\mathrm{FC}-\mathrm{B2}$ interval excludes zero, and only
-under \ctranspath{} (\cref{tab:e4_uni2h})---so no cohort size certifies
+under \ctranspath{} (\cref{tab:e4_uni2h}), so no cohort size certifies
 equivalence and the pre-registered regime label remains unresolved on that
 protocol rather than supported. The seven certifiable cells need $1{,}207$
 to $21{,}382$ patients (median $6{,}684$), the same order as the

@@ -166,7 +166,7 @@ def pipeline(fname, title, inp, enc, enc_note, zdim, voc, voc_note, pdim, outcom
     arrow(ax, 46.2, yE + 0.5, 51.5, 30, BLUE, 1.1)
     arrow(ax, 46.2, yP + 0.5, 51.5, 16, GOLD, 1.1)
 
-    ax.text(85, 41.8, "target  $\\rightarrow$  outcome", ha="center", size=9.5, weight="bold",
+    ax.text(85, 41.8, "target and outcome", ha="center", size=9.5, weight="bold",
             color=INK)
     n = len(outcomes)
     hgt = 34 / n
@@ -182,22 +182,22 @@ def pipeline(fname, title, inp, enc, enc_note, zdim, voc, voc_note, pdim, outcom
 def figs_pipelines():
     pipeline(
         "figures/pipeline_glioma_domainB.png",
-        "Glioma: multiparametric MRI $\\rightarrow$ genotype (VASARI vocabulary)",
+        "Glioma: multiparametric MRI to genotype (VASARI vocabulary)",
         "Multi-\nparametric\nMRI\n\nT1 · T1c\nT2 · FLAIR",
         "Encoder $\\mathbf{E}$\n2.5D CNN + ABMIL\nover axial slices",
         "(the position of CTransPath + ABMIL in LUAD)", "$\\mathbf{z}$\n128-d",
-        "VASARI features\n~30 semantic\nMR features",
-        "expert-scored on TCGA-LGG;\npropagated from that seed to BraTS", "$\\mathbf{P}$\n~30-d",
+        "VASARI features\n26 semantic\nMR features retained",
+        "expert-scored on TCGA-LGG;\npropagated from that seed to BraTS", "$\\mathbf{P}$\n26-d",
         [("MGMT methylation\nBraTS 2021, $n$ = 577\nall conditions 0.52$-$0.55\n"
           "Inconclusive $\\cdot$ (iii) modality ceiling", RED, RED_F, "-"),
-         ("IDH, 1p/19q (sex control)\nTCGA-LGG pilot, $n\\approx$ 63\n"
+         ("IDH, 1p/19q (sex control)\nTCGA-LGG pilot, $n \\leq$ 63\n"
           "directional only;\nno regime drawn", GREY, "#f7f7f7", "--")],
         "MGMT is read from levels: every condition, the encoder alone included, sits at chance "
         "with 577 cases, so the verdict is resolved at full power.\nThe pilot is an illustration "
         "(Supplementary Note 1); its fold spread is too wide for any regime read.")
     pipeline(
         "figures/pipeline_ecg_domainC.png",
-        "Electrocardiogram $\\rightarrow$ physiological state (PTB-XL)",
+        "Electrocardiogram to physiological state (PTB-XL)",
         "12-lead ECG\nraw signal\n(100 Hz)",
         "Encoder $\\mathbf{E}$\n1D CNN over\nthe raw signal",
         "(the position of CTransPath embeddings in LUAD)", "$\\mathbf{z}$\n128-d",
@@ -208,7 +208,7 @@ def figs_pipelines():
          ("Age $\\geq$ 65\nAUROC 0.825$-$0.828 $\\cdot$ Conclusive\n(i) encoder saturation, certified",
           GREEN, GREEN_F, "-")],
         "21,799 records from 18,869 patients. Both fusion-versus-encoder contrasts lie inside "
-        "$\\pm$0.02 (half-widths $\\approx$ 0.008),\nwhile the statement channel alone trails "
+        "$\\pm$0.02 (half-widths about 0.008),\nwhile the statement channel alone trails "
         "(B3 0.612 and 0.732): the equivalence signature of regime (i).")
 
 

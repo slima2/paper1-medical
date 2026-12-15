@@ -75,7 +75,7 @@ B3~$=$~\abmil{} on pattern probabilities only; PI~$=$~\piabmil{} concat
 fusion; FC~$=$~\fcmil{} $2$-additive Choquet. Best per gene in bold.
 The B3$-$B2 rows give the hierarchical bootstrap interval over seeds and
 patients, site-clustered in \textbf{b}; bold marks the genes on
-which it excludes zero---\textit{TP53}, \textit{EGFR} and \textit{STK11}
+which it excludes zero: \textit{TP53}, \textit{EGFR} and \textit{STK11}
 in \textbf{a}, and only \textit{TP53} and \textit{EGFR} in \textbf{b},
 where the \textit{STK11} interval reaches $+0.001$. One fusion contrast
 also resolves, and against the aggregator: \fcmil{}$-$B2 on
@@ -135,7 +135,7 @@ of the three regimes. These are directions only: none is confirmed by
 the intervals of \cref{tab:luad_contrasts}. No gene points towards
 regime~(ii), although the rule does detect it when it is planted into
 these features (Supplementary Note~7). \Cref{fig:signal_tree} draws the
-full taxonomy gene by gene, with the next step each read implies.
+taxonomy gene by gene.
 
 \paragraph{Encoder saturation, regime~(i): TP53, not EGFR.}
 The encoder-only model B2 reaches $0.661$ on \textit{TP53} and $0.582$
@@ -217,7 +217,7 @@ unestimable: its spread across seeds ($\pm0.031$ to $\pm0.055$ with
 $30$ positives) swamps the $\pm0.02$ differences, so what is missing is
 patients. \textit{KRAS} is a third case, its pattern side tracking the
 mutation while the model stays at chance. One Inconclusive label thus
-covers three states---empty, unestimable, unused---which call for a new
+covers three states (empty, unestimable, unused), calling for a new
 representation, a larger cohort, and a cohort larger by an order of
 magnitude (\cref{tab:design_power}).
 
@@ -232,7 +232,7 @@ In \textbf{glioma MRI}, the VASARI terminology\cite{gutman2013vasari}
 replaces ANORAK, and the target is MGMT-promoter methylation, which a
 decade of work has failed to predict. This is a test of the encoder's
 ceiling. The BraTS cohort is large and balanced ($n\!=\!577$,
-${\sim}52\%$ methylated), so a shortage of positives cannot explain a
+about $52\%$ methylated), so a shortage of positives cannot explain a
 failure, and every model sits at chance ($0.52$--$0.55$ over five seeds;
 the upper bound of the best, $0.59$, is below the $0.70$ threshold). The
 verdict is therefore Inconclusive with enough cases to settle it. This
@@ -240,12 +240,12 @@ regime is read from the \auroc{} levels,
 not from a difference. The combination differences have half-widths
 near $0.04$ and resolve nothing at the $\pm0.02$ margin
 (\cref{tab:crossdomain_contrasts}). What $577$ cases establish is that no
-model in the design reaches the target from this kind of data---the
-modality-ceiling form of regime~(iii)---not that combining equals the
+model in the design reaches the target from this kind of data, the
+modality-ceiling form of regime~(iii), not that combining equals the
 encoder, which would need about $2{,}500$ cases to certify. Because the
 VASARI features here are propagated by a model rather than scored by
 experts, the two sources are not independent, and this arm cannot test
-the two-source framework itself (Methods). A pilot on the $n\!\sim\!63$ TCGA-LGG
+the two-source framework itself (Methods). A pilot on the $n\!\leq\!63$ TCGA-LGG
 subjects with expert-scored VASARI (IDH, 1p/19q and a sex control) is
 reported in \cref{tab:glioma_domainb} and Supplementary Note~1; at that
 size its readings are directional and we draw no regime from them.
@@ -293,10 +293,10 @@ which $106$ patients do not provide (\cref{tab:cptac_refit}).
 \centering
 \input{tables/tab_crossdomain_merged_SR}
 \caption{\textbf{The procedure run unchanged in two further modalities
-and across cohorts.} \textbf{a}, Glioma MRI\,$\rightarrow$\,MGMT
+and across cohorts.} \textbf{a}, Glioma MRI to MGMT
 promoter methylation with the VASARI vocabulary: the verdict is resolved
 at full power and the regime is read from levels.
-\textbf{b}, Electrocardiogram\,$\rightarrow$\,physiological
+\textbf{b}, Electrocardiogram to physiological
 state with the graded SCP-ECG statements: the one cohort in which the
 equivalence condition of the rule is met. \textbf{c}, Cohort transfer from
 TCGA-LUAD to CPTAC-LUAD. Only the vocabulary and the encoder change

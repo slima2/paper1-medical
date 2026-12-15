@@ -15,12 +15,12 @@
 \midrule
 IDH            & $0.856{\pm}0.100$ & $0.840{\pm}0.120$ &
   $\mathbf{0.895}{\pm}0.084$ & $0.782{\pm}0.183$ & not adjudicated &
-  $\rightarrow$(i), directional \\
+  (i), directional \\
 1p/19q         & $0.601{\pm}0.037$ & $0.498{\pm}0.136$ &
   $\mathbf{0.741}{\pm}0.207$ & $0.658{\pm}0.121$ & not adjudicated &
-  $\rightarrow$(ii-a), directional \\
+  (ii-a), directional \\
 Sex \emph{(ctrl)} & $0.557{\pm}0.128$ & $0.304{\pm}0.106$ &
-  $0.644{\pm}0.212$ & $0.579{\pm}0.207$ & not adjudicated & --- \\
+  $0.644{\pm}0.212$ & $0.579{\pm}0.207$ & not adjudicated & none \\
 \midrule
 MGMT\textsuperscript{$\dagger$} & $0.539{\pm}0.013$ & $0.519{\pm}0.005$ &
   $0.524{\pm}0.022$ & $0.551{\pm}0.012$ & Inconclusive &
@@ -30,8 +30,8 @@ MGMT\textsuperscript{$\dagger$} & $0.539{\pm}0.013$ & $0.519{\pm}0.005$ &
 \begin{flushleft}\footnotesize
 IDH, 1p/19q and sex control: mean test $\auroc\pm$SD over the
 patient-disjoint folds of one run (five folds; four for IDH). At
-$n\!\sim\!63$ these rows are not adjudicated: the verdict is not
-assigned and the regime entries ($\rightarrow$) are directional
+$n\!\leq\!63$ these rows are not adjudicated: the verdict is not
+assigned and the regime entries are directional
 readings of the point estimates, not asserted regimes.
 MGMT: pooled out-of-fold $\auroc$ per
 seed, mean$\,\pm\,$SD across five seeds ($42$--$46$); pooling all five
@@ -43,7 +43,7 @@ neuroradiologist VASARI scores and a molecular call; IDH resolved on
 four folds, one test fold single-class);
 MGMT\textsuperscript{$\dagger$} is on the full BraTS~2021 cohort.
 Source channel $\mathbf{P}$: the $26$ VASARI features retained of the
-${\sim}30$ the terminology defines, after dropping those constant or
+about $30$ the terminology defines, after dropping those constant or
 unscored across the cohort (min--max
 rescaled); encoder channel $\mathbf{E}$: a 2.5D CNN with \abmil{} over
 axial slices of the four co-registered sequences. Conditions match the
@@ -55,9 +55,9 @@ why no regime is drawn from the pilot, and the MGMT propagation caveat
 are developed in the text.
 \par\smallskip
 \textsuperscript{$\dagger$}MGMT is scored on the full BraTS~2021 cohort
-($n\!=\!577$, ${\sim}52\%$ methylated, both classes far above the
+($n\!=\!577$, about $52\%$ methylated, both classes far above the
 estimation floor), with the VASARI channel \emph{propagated} from the
-annotated seed rather than expert-scored---not the TCGA-LGG cohort used
+annotated seed rather than expert-scored, not the TCGA-LGG cohort used
 for the other rows. The five seeds are the runs whose out-of-fold
 predictions feed the hierarchical bootstrap of
 \cref{tab:crossdomain_merged}. The seed-$42$ run alone gave fold means

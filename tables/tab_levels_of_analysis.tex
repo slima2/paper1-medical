@@ -27,7 +27,7 @@ Patient
   & patient (444)
   & Mutation label; fold membership (stratification is at this level);
     $P(\mathrm{mut})$ pooled over that patient's slides
-  & \emph{Licenses} the clinical decision---this is the unit a
+  & \emph{Licenses} the clinical decision; this is the unit a
     molecular test would be ordered for. \emph{Does not license}
     cohort claims, and inherits slide-level sampling of the tumour \\
 \midrule
@@ -41,7 +41,7 @@ Slide
     generalisation: one confident slide is not a cohort result \\
 \midrule
 Tile
-  & $224\!\times\!224$ px (all tiles; ${\sim}24{,}000$/slide)
+  & $224\!\times\!224$ px (all tiles; about $24{,}000$ per slide)
   & $\tilde{\mathbf{x}}$, $\cos\theta_k$; pattern probabilities
     $\mathbf{p}_i$; attention $\alpha_i$; per-tile SHAP
   & \emph{Licenses} where in the tissue the evidence sits.

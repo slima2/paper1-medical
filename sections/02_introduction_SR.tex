@@ -20,9 +20,9 @@ predict, and there are at least three different reasons. The
 information may not be visible in the source data at all; it may be
 visible but impossible to estimate with the few positive cases
 available; or it may be present only in a subgroup of patients and
-diluted in the average. Each calls for a different response---a new
-kind of data, more data of the same kind, or a narrower patient
-group---and a cohort-average \auroc{} cannot tell them apart. The cost
+diluted in the average. Each calls for a different response (new
+data types, more data, or a narrower patient
+group), yet a cohort-average \auroc{} cannot tell them apart. The cost
 shows in the literature. A decade of near-chance attempts to predict
 MGMT-promoter methylation from preoperative MRI has been read as
 repeated failure rather than as a finding, because there is no accepted
@@ -57,8 +57,8 @@ We do not estimate these information terms directly. With
 $512$-dimensional features and a few hundred patients that is not
 feasible, and where it has been tried the estimates agreed with model
 performance in only one of seven modality pairs.\cite{zhang2025evaluatingpid}
-Instead we train four models---encoder only, vocabulary only, and two
-ways of combining them---and read the regime from the \emph{sign} of the
+Instead we train four models (encoder only, vocabulary only, and two
+ways of combining them) and read the regime from the \emph{sign} of the
 \auroc{} differences between them. A difference counts only if its
 interval, from a bootstrap over training seeds and patients, excludes
 zero. The claim that combining adds nothing needs more: its interval

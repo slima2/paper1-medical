@@ -79,7 +79,7 @@ def elbow(x_from, y_from, x_to, y_to, color, dashed=False):
 
 
 # ---------------------------------------------------------------- title
-txt(50, 97.5, "What kind of problem is morphology $\\rightarrow$ mutation "
+txt(50, 97.5, "What kind of problem is morphology-to-mutation "
               "prediction for each gene?", size=13.5, weight="bold")
 txt(50, 94.2, "Three regimes, read as the atoms of the partial information "
               "decomposition of the pattern and embedding channels",
@@ -112,7 +112,7 @@ for x0, x1, edge, fk, dash, head, sub in REG:
     elbow((x0 + x1) / 2, 81.5, 50, 84.5, edge if not dash else GREY, dash)
     if dash:
         txt((x0 + x1) / 2, 74.5,
-            "EMPTY  —  no sub-form populated", size=6.6, weight="bold",
+            "EMPTY: no sub-form populated", size=6.6, weight="bold",
             color=GREY)
 
 # ---------------------------------------------------------------- sub-mechanisms

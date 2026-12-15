@@ -57,7 +57,7 @@ without the S prefix refer to the main article.
   empty (\cref{tab:kras_coactivation}). Regime~(iii), out-of-ontology
   (\textit{STK11}, \textit{KEAP1}, \textit{RBM10}): the vocabulary
   converts into no gain, for three different reasons that one
-  Inconclusive label conflates---label-space mismatch, a ceiling that
+  Inconclusive label conflates: label-space mismatch, a ceiling that
   under UNI2-h proves to be the encoder's rather than the modality's
   (\textit{KEAP1}; Supplementary Note~8) and collapse to prior. The cohort size each read would need for
   confirmation is in \cref{tab:design_power}. Each read implies a
@@ -132,14 +132,14 @@ without the S prefix refer to the main article.
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{pipeline_glioma_domainB}
-\caption{\textbf{The glioma MRI\,$\rightarrow$\,genotype pipeline as a
+\caption{\textbf{The glioma MRI-to-genotype pipeline as a
 one-to-one transfer of the LUAD architecture.} An unconstrained learned
-encoder $\mathbf{E}$---a 2.5D CNN with \abmil{} over axial MRI slices,
+encoder $\mathbf{E}$ (a 2.5D CNN with \abmil{} over axial MRI slices,
 occupying the position \ctranspath{} with tile-level \abmil{} holds in
-LUAD---and the expert source vocabulary $\mathbf{P}$---the VASARI semantic
+LUAD) and the expert source vocabulary $\mathbf{P}$ (the VASARI semantic
 MR features, expert-scored on the TCGA-LGG arm and propagated from the
 annotated seed for the BraTS MGMT arm, occupying the position ANORAK growth
-patterns hold in LUAD---feed
+patterns hold in LUAD) feed
 the same four conditions: B2 encoder only, B3 ontology only, PI concat
 fusion and FC $2$-additive Choquet. Measured outcomes are in
 \cref{tab:crossdomain_merged} (MGMT, full power) and
@@ -151,11 +151,11 @@ fusion and FC $2$-additive Choquet. Measured outcomes are in
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{pipeline_ecg_domainC}
-\caption{\textbf{The electrocardiogram\,$\rightarrow$\,physiological-state
+\caption{\textbf{The electrocardiogram-to-physiological-state
 pipeline running the identical four-condition protocol in a different
-modality family.} The encoder $\mathbf{E}$---a 1D convolutional network
-over the raw twelve-lead signal---and the source vocabulary
-$\mathbf{P}$---the $71$ graded SCP-ECG statements---feed B2, B3, PI and FC
+modality family.} The encoder $\mathbf{E}$ (a 1D convolutional network
+over the raw twelve-lead signal) and the source vocabulary
+$\mathbf{P}$ (the $71$ graded SCP-ECG statements) feed B2, B3, PI and FC
 exactly as \ctranspath{} embeddings and ANORAK patterns do in LUAD. Both
 targets are Conclusive and encoder-saturated: the fusion-versus-encoder
 contrasts fall inside the $\pm0.02$ equivalence margin
@@ -170,7 +170,7 @@ trails.}
 \centering
 \includegraphics[width=\linewidth]{glioma_example}
 \caption{\textbf{A real preoperative multiparametric MRI from a TCGA-LGG
-glioma} (IDH-mutant, 1p/19q-codeleted)---the four co-registered sequences
+glioma} (IDH-mutant, 1p/19q-codeleted): the four co-registered sequences
 (T1, T1-Gd, T2, FLAIR) the encoder $\mathbf{E}$ ingests, at the
 tumour-centroid axial slice with the expert segmentation contour (red).
 Below, the neuroradiologist VASARI scores for the same case, the source
@@ -233,7 +233,7 @@ shown per gene. No value is bolded \emph{across} studies: the protocols are not
 comparable, mixing held-out test sets with cross-validation and public
 with proprietary cohorts, so a column maximum would not identify a better
 method. A per-gene \auroc{} also does not answer the question this paper
-asks---whichever study reports the higher one, the number does not say
+asks: whichever study reports the higher one, the number does not say
 whether the signal lies inside the source ontology or outside it, and
 that is what decides whether the next experiment is a larger cohort, a
 richer vocabulary or a different modality. No study below reports a regime
@@ -379,7 +379,7 @@ reproduces the five-seed main arm to within $0.011$, which we report as
 replication rather than as proof of the pipeline, a burden the
 tumour arm now carries instead. The sex control neither passes nor
 fails: the design cannot resolve the effect it was chosen to detect, so
-it is reported as underpowered---the verdict
+it is reported as underpowered, the verdict
 \cref{tab:literature_power_audit} issues on the published literature,
 applied here to ourselves.}
 \label{tab:controls}
@@ -467,7 +467,7 @@ or a single instance change.}
 \centering
 \input{tables/tab_glioma_domainb}
 \caption{\textbf{Glioma MRI, full per-condition read-out.} The
-$n\!\sim\!63$ TCGA-LGG pilot with expert-scored VASARI (IDH, 1p/19q and
+$n\!\leq\!63$ TCGA-LGG pilot with expert-scored VASARI (IDH, 1p/19q and
 a patient-sex control) together with the full-power MGMT test on
 BraTS~2021 ($n\!=\!577$). Only the MGMT row is a main-text result
 (panel~(a) of \cref{tab:crossdomain_merged}); the pilot rows are
@@ -582,15 +582,15 @@ additional modalities}
 
 \paragraph{Glioma seed and propagation.}
 The VASARI-feature classifier is trained on the TCIA-annotated
-seed---$178$ LGG and $75$ GBM subjects carry expert scores, of which $63$
+seed ($178$ LGG and $75$ GBM subjects carry expert scores, of which $63$
 LGG also carry the co-registered preoperative MRI and molecular call the
-protocol needs---and propagated to the ${\sim}1{,}251$ BraTS~2021
+protocol needs) and propagated to the $1{,}251$ BraTS~2021
 subjects.\cite{baid2021brats} This occupies the position that the ANORAK
 pattern classifier, trained on the Zenodo seed and propagated to
 TCGA-LUAD, occupies in the LUAD two-channel architecture
 (\cref{fig:framework}b). Because the VASARI channel on BraTS is
 therefore \emph{propagated} rather than expert-scored (held-out feature
-$\auroc\!\lesssim\!0.6$), the MGMT claim in the main text rests on the
+$\auroc$ at most about $0.6$), the MGMT claim in the main text rests on the
 unconstrained encoder remaining at chance, not on the strict empty-atom
 versus data-floor separation that the expert-derived ANORAK vocabulary
 licenses for \textit{RBM10} in LUAD (and for \textit{KEAP1} under
@@ -605,8 +605,8 @@ standard deviation, the radiogenomic expectation for regime~(i). For
 $\mathrm{B3}\!=\!0.50$) while their concatenation recovers it
 ($\mathrm{PI}\!=\!0.74$), the signature of complementary unique atoms
 rather than of a synergistic one, which points towards sub-form~(ii-a).
-At $n\!\sim\!63$ the learned Choquet pair interactions shrink to
-$\lvert I_{jk}\rvert\!\lesssim\!0.005$, so the non-additive read is not
+At $n\!\leq\!63$ the learned Choquet pair interactions shrink to
+$\lvert I_{jk}\rvert$ no larger than about $0.005$, so the non-additive read is not
 available, and the across-seed spread (SD up to $0.21$ on the fusion
 arms) exceeds every contrast the regime rule would read. Both reads are therefore
 directional only; the pilot shows the protocol runs on expert-scored
@@ -649,7 +649,7 @@ rule exists to withhold. The level read is not a relaxation of the
 equivalence read but a stronger claim that happens to be available
 here: equivalence says fusion adds nothing to the encoder, whereas a
 ceiling says no condition in the design, the encoder included, reaches
-the threshold---which entails the former and is established by four
+the threshold, which entails the former and is established by four
 upper bounds rather than by two contrasts. It is stated as a general
 clause of the rule in the Methods and MGMT is the one target in this
 work to which it applies. It is not a falsification of the two-source
@@ -696,7 +696,7 @@ with $k$-fold cross-validation. Cohorts differ, mixing TCGA-LUAD with
 institutional collections that are not public. And target sets differ:
 this work reports six driver genes simultaneously under one protocol,
 whereas most prior work reports the one to five genes on which its
-method performs best---a selection step that has no counterpart here and
+method performs best, a selection step that has no counterpart here and
 that systematically favours the published numbers.
 The fourth is the largest and is ours rather than theirs: our values are
 scored under nested cross-validation, early stopping on an inner split
@@ -741,8 +741,8 @@ was not the modality carrying the answer.\cite{liang2023quantifying}
 That is the same shape of conclusion as our regime~(iii), and we take it
 as corroboration rather than as competition, because two things differ.
 The first is the \emph{axis}. Every application above decomposes across
-\emph{different} sources---pathology against genomics, pressure against
-respiration, gene against gene, contrast against contrast---whereas the
+\emph{different} sources (pathology against genomics, pressure against
+respiration, gene against gene, contrast against contrast) whereas the
 two channels here are two readings of \emph{one} modality, which is what
 allows the question to be whether a clinically legible vocabulary adds
 anything to an opaque encoder. The second is the \emph{purpose}. Those
@@ -765,8 +765,8 @@ decision.\cite{zhang2025evaluatingpid} Reading the atoms as directional
 signatures from trained contrasts is therefore not a concession to
 intractability but the more defensible instrument at these sample sizes.
 The bridge between $I_{jk}$ and the synergistic atom is used in one
-direction only and qualitatively---a supra-additive fuzzy measure on a
-pattern pair is the aggregator's way of paying for joint activation---and
+direction only and qualitatively (a supra-additive fuzzy measure on a
+pattern pair is the aggregator's way of paying for joint activation) and
 no claim here rests on the magnitude of either quantity.
 
 % ----------------------------------------------------------------------
@@ -791,7 +791,7 @@ Two inferences are therefore invalid, and we avoid both throughout.
 The \emph{upward} fallacy reads a Conclusive verdict as a licence to
 present every per-slide call as confident; the cohort mean is an
 average and says nothing about the tails.
-The \emph{downward} fallacy---the one that matters more here---reads
+The \emph{downward} fallacy (the one that matters more here) reads
 an Inconclusive verdict as evidence that the source modality carries
 no information about the target.
 It does not follow, because the cohort mean is taken over a
@@ -811,15 +811,15 @@ positive-set size; or
 \emph{(d)}~the gene-level label unions variants with different
 morphological correlates whose signals partly cancel.
 These share one cohort-mean signature and prescribe different
-remedies---a different source modality, a conditional readout, more
-slides of the same kind, a refined label---so the state is reported with
+remedies (a different source modality, a conditional readout, more
+slides of the same kind, a refined label) so the state is reported with
 its model-side evidence rather than the verdict alone. The conditional
 co-activation test of the Results is the readout state~\emph{(b)}
 prescribes, and on KRAS it returns empty
 (\cref{tab:kras_coactivation,tab:design_power}). State \emph{(d)} is not
-separable at the positive-set sizes available here---splitting
+separable at the positive-set sizes available here (splitting
 \textit{EGFR} by variant leaves every subset below the estimation
-floor---and is flagged in \cref{tab:levels_of_analysis} as an untested
+floor) and is flagged in \cref{tab:levels_of_analysis} as an untested
 confound on regime~(iii).
 
 % ----------------------------------------------------------------------
@@ -893,7 +893,7 @@ here at every step that could be checked.
 \paragraph{The per-slide tooling is not evaluated.}
 The released per-slide read-outs and the optional narrative layer
 (Methods) are software with architectural constraints on what the
-language agent \emph{can} emit---a fixed five-band fuzzy vocabulary for
+language agent \emph{can} emit: a fixed five-band fuzzy vocabulary for
 evidence strength and a closed entity/edge set drawn from NCIt and
 MONDO. They are not measurements of what a reader does with them: this
 study reports no reader study, no inter-rater agreement and no measured
@@ -902,9 +902,9 @@ effect on diagnostic decisions, and makes no claim about them.
 \paragraph{Label definition.}
 A gene-level binary label unions variants with potentially different
 morphological correlates, whose signals may partly cancel. This is not
-separable at the positive-set sizes available here---splitting
+separable at the positive-set sizes available here (splitting
 \textit{EGFR} by variant leaves every subset far below the estimation
-floor---so we flag it as an untested confound on regime~(iii) rather than
+floor) so we flag it as an untested confound on regime~(iii) rather than
 adjudicating it.
 
 \paragraph{Subgroups and fairness.}%
@@ -935,8 +935,8 @@ where the instrument demonstrably works. PTB-XL supplies one. This note
 reports an experiment run there for that purpose; it adds no claim about
 LUAD and none of the LUAD numbers depend on it.
 
-\paragraph{Design.} A diagnostic family $F$---myocardial infarction,
-hypertrophy, conduction disturbance---is removed from the $71$-statement
+\paragraph{Design.} A diagnostic family $F$ (myocardial infarction,
+hypertrophy, conduction disturbance) is removed from the $71$-statement
 source vocabulary, and the superclass ``any statement of $F$ present''
 becomes the target. The encoder still sees $F$ in the raw $12$-lead
 signal; the vocabulary has lost it but keeps the statements of the other
@@ -994,15 +994,15 @@ strongest pairs in the conduction-disturbance arm name a conduction
 statement, and seven of eight in the hypertrophy arm name a hypertrophy
 statement. No ablated arm names a statement that was zeroed, so the
 ablation is clean. What the ablated arms reach for instead is the
-form-level signature of the family they lost---abnormal QRS and Q waves
-for infarction, voltage criteria for hypertrophy---which is the
+form-level signature of the family they lost (abnormal QRS and Q waves
+for infarction, voltage criteria for hypertrophy) which is the
 mechanistically right substitution and the strongest evidence in this
 work that the layer reads structure rather than correlation.
 
 It stops at reproducibility, and the boundary is sharp. Not one pair in
 any of the three positive controls survives all five seeds with a
-consistent sign, while the infarction ablated arm---the hardest
-condition in the experiment---reproduces all eight of its strongest
+consistent sign, while the infarction ablated arm (the hardest
+condition in the experiment) reproduces all eight of its strongest
 pairs with standard deviations of $0.011$ to $0.055$. Where the
 vocabulary saturates, many fuzzy measures fit the label equally well and
 the one that is learned is not identified. This is why Methods reads an
@@ -1025,8 +1025,8 @@ test is to put complementarity into the LUAD data and ask whether the
 rule reads it, at the same $n$, on the same features, under the same
 adjudication. This note reports that test. It also records something
 the test found: with the vocabulary channel entering the fusion heads
-on its raw scale, neither head read it. The architecture---gated
-attention, the $2$-additive Choquet measure, the parameter count---was
+on its raw scale, neither head read it. The architecture (gated
+attention, the $2$-additive Choquet measure, the parameter count) was
 not changed; the scaling of that input and the initialisation of one
 linear head were, and the heads were re-validated here \emph{before}
 the LUAD arm of \cref{tab:mutation_luad_resultssec,tab:luad_contrasts}
@@ -1048,8 +1048,8 @@ configurations plant the regime the LUAD cohort does not show. Because
 at bag level the embedding already predicts the mean pattern vector,
 a unique vocabulary atom cannot be written into the label alone; it is
 written into the features, by mixing the tile probabilities of a
-\emph{carrier} subset of patients---$70\%$ of positives and $5\%$ of
-negatives---towards the two patterns with the lowest mean probability
+\emph{carrier} subset of patients ($70\%$ of positives and $5\%$ of
+negatives) towards the two patterns with the lowest mean probability
 in the cohort, lepidic and cribriform, in $20\%$ of tiles, with the
 embeddings left intact. \emph{(ii-a)} adds that carrier
 signal to the embedding-side label; \emph{(ii-b)} makes the label a
@@ -1067,8 +1067,8 @@ combination could read.
 
 \paragraph{What the first run found: the heads, not the rule.} Under
 the heads as first built, the additive configuration put the
-complementarity plainly in the features---LF $0.869$ against B3
-$0.817$ and B2 $0.757$---yet the concat head read $0.792$, below the
+complementarity plainly in the features (LF $0.869$ against B3
+$0.817$ and B2 $0.757$) yet the concat head read $0.792$, below the
 vocabulary arm alone, and the Choquet head $0.746$, level with the
 encoder. The rule returned (ii-a) on two seeds of five. On the
 synergistic configuration the Choquet head returned $0.499$, chance,
@@ -1078,8 +1078,8 @@ in the data. In the concat head the six pattern dimensions entered in
 their raw $[0,1]$ scale next to a $512$-d embedding, so the rare
 patterns, whose range is an order of magnitude narrower, carried
 almost no weight. In the Choquet head the integral was taken over the
-raw bag-mean simplex, whose coordinates are not commensurable---the
-patterns differ in baseline by more than an order of magnitude---so the
+raw bag-mean simplex, whose coordinates are not commensurable (the
+patterns differ in baseline by more than an order of magnitude) so the
 integral's internal sort was owned by the high-baseline patterns, and
 its six outputs then entered a $262$-d projection beside a $256$-d
 normalised embedding whose branch over-fitted and stopped training

@@ -105,8 +105,8 @@ slides, $76.4\%$ were scanned at $40\times$
 ($0.35\!\leq\!\mathrm{mpp}\!<\!0.75$; the remaining $1\%$ carry no
 resolution metadata), so a fixed $224$~px window spans
 about $56~\mu\text{m}$ of tissue on the former and about
-$112~\mu\text{m}$ on the latter, and \ctranspath{}---pretrained at
-$20\times$\cite{wang2022ctranspath}---sees the majority of our tiles at
+$112~\mu\text{m}$ on the latter, and \ctranspath{}, pretrained at
+$20\times$\cite{wang2022ctranspath}, sees the majority of our tiles at
 twice its training linear scale.
 Training and cross-validation run over this same mixture, so the
 within-cohort estimates reported here are internally consistent; the
@@ -127,11 +127,11 @@ with that input;\cite{wang2022ctranspath} UNI2-h
 % =====================================================================
 
 The six-pattern classifier was trained on the Zenodo-ANORAK
-dataset\cite{anorak2024,ANORAKZenodo}---$732$ expert-annotated
+dataset\cite{anorak2024,ANORAKZenodo}, $732$ expert-annotated
 tiles spanning lepidic, acinar, papillary, micropapillary,
 solid and cribriform, reduced to $637$ after exclusion of
-``other tissue'' (class~0) tiles---using a \ctranspath{}
-backbone\cite{wang2022ctranspath} and a fuzzy angular-margin head
+``other tissue'' (class~0) tiles. It combines a backbone,
+\ctranspath{},\cite{wang2022ctranspath} with a fuzzy angular-margin head
 (FuzzyArcLoss~V2, the computational-pathology extension of the
 angular-margin loss family introduced in
 ref.~\cite{limareina2025fuzzyarc}; its full derivation and loss-family
@@ -174,10 +174,10 @@ gated ABMIL\cite{ilse2018attention}); B3 ($6$-d pattern
 probabilities only); PI-ABMIL ($512+6$ concat); and
 FC-MIL ($512$-d embeddings to gated
 attention $+$ $6$-d patterns to a fuzzy Choquet head).
-Two further conditions of the superseded protocol---B1, a $7$-d
+Two further conditions of the superseded protocol (B1, a $7$-d
 slide-level pattern-fraction and entropy vector to
 XGBoost, and A, a one-hot of
-$\arg\max\mathbf{p}$---were not scored in the nested-cross-validation
+$\arg\max\mathbf{p}$) were not scored in the nested-cross-validation
 run and are reported nowhere in this paper. They are named here only so
 that the four-condition grid is not mistaken for the whole of the
 original design.
@@ -197,7 +197,7 @@ not read them; the semi-synthetic benchmark of Supplementary Note~7
 found this and the rescaling, which leaves the architecture untouched,
 was validated there before the LUAD arm
 was scored. Hidden dimension $256$, attention dimension $128$, two-layer
-attention; $\approx 199{,}553$ parameters total.
+attention; about $199{,}553$ parameters total.
 
 \paragraph{FC-MIL (2-additive fuzzy Choquet).}
 The slide-level pattern vector $\mathbf{P}\in\Delta^5$ is first mapped
@@ -233,8 +233,8 @@ $g(N)$ and the total monotonicity violation over the subset lattice)
 rather than correcting it. What the reads use survives this: $I_{jk}$
 enters the pre-activation additively, so its sign states whether the
 aggregator pays for the joint activation of patterns $j$ and $k$ beyond
-their separate activations (positive $\Rightarrow$ synergy, negative
-$\Rightarrow$ redundancy).
+their separate activations (positive values indicate synergy, negative
+ones redundancy).
 
 For the membership vector sorted in ascending order
 $\mu_{(1)}\!\leq\!\mu_{(2)}\!\leq\!\cdots\!\leq\!\mu_{(6)}$, the discrete
@@ -284,7 +284,7 @@ joint mutual information\cite{cover2006elements} into four
 non-negative atoms,
 \begin{equation}
 I\!\left(\mathbf{P},\mathbf{E};Y\right) \;=\;
-\Ired \;+\; \Iuni{\mathbf{P}} \;+\; \Iuni{\mathbf{E}} \;+\; \Isyn ,
+\Ired \;+\; \Iuni{\mathbf{P}} \;+\; \Iuni{\mathbf{E}} \;+\; \Isyn,
 \label{eq:pid}
 \end{equation}
 where $\Ired$ is the information available \emph{redundantly} from
@@ -297,7 +297,7 @@ four ways and in no other, so a taxonomy whose categories are the four
 atoms is complete by construction: it cannot harbour an unnoticed fifth
 regime, and it can name a category before any observed case occupies it.
 That is a property of the partition, and it survives the
-non-uniqueness of the decomposition---the competing definitions disagree
+non-uniqueness of the decomposition; the competing definitions disagree
 on how to apportion information among the atoms, not on how many atoms
 there are. Where naming one requires a definitional convention we follow
 Bertschinger~et~al.\cite{bertschinger2014unique} No numerical atom value
@@ -306,14 +306,14 @@ depends on that choice.
 \Cref{eq:pid} makes the three regimes mutually exclusive
 predictions rather than post-hoc descriptions: regime~(i) is
 $\Ired$-dominated, so any fusion of $\mathbf{P}$ into $\mathbf{E}$
-is a no-op; regime~(ii)---\emph{complementarity}---is the
+is a no-op; regime~(ii) (\emph{complementarity}) is the
 regime in which the pattern channel carries information the encoder
 does not, in either of two sub-forms, \emph{additive
 complementarity} (ii-a), $\Iuni{\mathbf{P}}>0$ with
 $\Isyn\!\approx\!0$, or \emph{non-additive synergy}, equivalently
 inter-pattern co-occurrence, (ii-b), $\Isyn>0$, which only a
 non-additive aggregator can realise;
-and regime~(iii)---\emph{out-of-ontology}---requires only that the
+and regime~(iii) (\emph{out-of-ontology}) requires only that the
 vocabulary-side atoms vanish,
 $\Iuni{\mathbf{P}}\!\approx\!\Isyn\!\approx\!0$, and says nothing about
 $\Ired$ or $\Iuni{\mathbf{E}}$, either of which may be large. Its strict
@@ -341,8 +341,8 @@ regime~(iii) says $\mathbf{P}$ restores none of it, which condemns the
 vocabulary and not the tissue. \textit{STK11} is the illustration: the
 encoder alone reaches $0.591$ on the same slides against $0.498$ for the
 vocabulary alone, a gap whose interval excludes zero, so the modality
-plainly carries something, and the remedy---tumour-infiltrating
-lymphocytes, budding, tumour--stroma ratio---is a new vocabulary over
+plainly carries something, and the remedy (tumour-infiltrating
+lymphocytes, budding, tumour--stroma ratio) is a new vocabulary over
 the \emph{same} H\&E rather than a new modality.
 
 Only the strict sub-state is a claim about the modality. When
@@ -355,8 +355,8 @@ left-hand side of \cref{eq:modality_ceiling}, and a total near the floor
 licenses the statement about $I(W;Y)$ only insofar as neither frozen
 channel is itself discarding the relevant signal. We therefore report a
 modality ceiling as the strongest evidence currently obtainable that one
-has been reached rather than as a proof, and its remedy---a source
-outside the modality altogether---follows from the evidence either way.
+has been reached rather than as a proof, and its remedy (a source
+outside the modality altogether) follows from the evidence either way.
 Glioma MGMT is the only target in this work whose total sits at the
 floor under every condition. For \textit{KEAP1} the case that the limit
 is the modality rather than the vocabulary rested on the biochemical
@@ -380,8 +380,8 @@ A reader of computational pathology will ask why the encoder is
 cohort of $444$ patients, the standard public LUAD cohort, is called
 scarce. The two questions have one answer. Every regime read in this
 paper is a statement about a \emph{contrast} between conditions that
-share the encoder---$\mathrm{PI}-\max(\mathrm{B2},\mathrm{B3})$,
-$\mathrm{FC}-\mathrm{PI}$, $\mathrm{B3}-\mathrm{B2}$---and what decides
+share the encoder, $\mathrm{PI}-\max(\mathrm{B2},\mathrm{B3})$,
+$\mathrm{FC}-\mathrm{PI}$, $\mathrm{B3}-\mathrm{B2}$, and what decides
 it is whether the interval around that contrast excludes zero or sits
 inside $\pm0.02$. That interval's half-width is set by the number of
 patients and positives through
@@ -442,7 +442,7 @@ aggregator, learned by gradient descent and read off the fitted fuzzy
 measure, whose semantics are fixed by the axioms above rather than
 inferred from the data. What it records is whether the aggregator found
 it worthwhile to pay for the joint activation of a pattern pair over and
-above their separate activations---a fact about the fitted decision
+above their separate activations, a fact about the fitted decision
 function, available exactly. Its bearing on \cref{eq:pid} is
 qualitative: an aggregator profits from a conjunction its additive
 counterpart cannot express only when there is something in the joint
@@ -465,7 +465,7 @@ the ablation instead
 interrogate a single fitted function: the split attributes that
 function's output, and the ablation reports what zeroing an input at
 inference costs a model that never saw that input at zero. That measures what
-the fitted function depends on, not what the channel contains---a redundant
+the fitted function depends on, not what the channel contains: a redundant
 channel can be load-bearing for one fit and still carry nothing the other
 channel lacks. The retrained-without-the-channel form of that question is
 already in the design, and it is precisely B2 and B3. We therefore rest every
@@ -488,13 +488,13 @@ channel is intractable at $n=444$ under any of those definitions
 (the estimator we specify but decline to use is given below
 \cref{tab:atom_operationalization}). Reading the
 \emph{sign} of contrasts between fully retrained models is what those two
-facts license---it is the correct response to a non-identified target, not a
+facts license: it is the correct response to a non-identified target, not a
 fallback forced by a small cohort. Instead each
 atom's \emph{presence} is read from the model-side signatures introduced
-above---the sign of the learned Choquet interaction $I_{jk}$ for
+above (the sign of the learned Choquet interaction $I_{jk}$ for
 $\Isyn$, the SHAP embedding/pattern split for $\Ired$ versus
 $\Iuni{\mathbf{E}}$, and the single-channel ablations for the
-unique atoms---together with the contrast among the four training
+unique atoms) together with the contrast among the four training
 conditions B2/B3/PI/FC (\cref{tab:atom_operationalization}). The regime is
 therefore assigned from the
 \emph{direction} of these signatures, never from a point estimate of an
@@ -503,9 +503,9 @@ atom or from the magnitude of any \auroc{}.
 \emph{The noise-aware rule.} Each regime is a claim about one deciding
 contrast, so it is that contrast whose uncertainty has to carry the
 claim. We resample hierarchically from the pooled out-of-fold
-predictions---seeds with replacement, then patients with replacement
+predictions (seeds with replacement, then patients with replacement
 within each drawn seed, clustered by site under the site-preserved
-protocol---recompute every condition's \auroc{} on each draw, and take
+protocol) recompute every condition's \auroc{} on each draw, and take
 the $2.5$th and $97.5$th percentiles of the contrast as its interval
 ($2{,}000$ draws). Resampling rather than retraining is what makes the
 replicate count affordable; the seed level carries the training-time
@@ -513,18 +513,18 @@ variance between the five retrainings and the patient level the
 sampling noise, and the contrast's interval carries both, which is the
 quantity the regime read depends on.
 Complementarity is then asserted only if its deciding contrast excludes
-zero---$\piabmil{}-\max(\mathrm{B2},\mathrm{B3})$ for the additive
+zero: $\piabmil{}-\max(\mathrm{B2},\mathrm{B3})$ for the additive
 sub-form, $\mathrm{FC}-\piabmil{}$ for the non-additive one. Referring
 the additive decider to the stronger single channel, which is what the
 level-based assignment below already does, is not a formality: where the
 vocabulary is the stronger arm a fusion head can clear B2 while trailing
 B3, and a decider that never looks at B3 reads that as complementarity
 when the honest read is that fusion loses to the better channel. The
-distinction is inert in the TCGA reads---B2 leads B3 in eleven of the
+distinction is inert in the TCGA reads, B2 leads B3 in eleven of the
 twelve cells under either encoder, and in each exception (\textit{KEAP1}
 site-preserved under \ctranspath{}, $\mathrm{B3}-\mathrm{B2}=+0.006$;
 \textit{RBM10} site-preserved under UNI2-h, $+0.026$) the interval spans
-zero and no fusion gain resolves---so no TCGA interval or verdict turns on
+zero and no fusion gain resolves, so no TCGA interval or verdict turns on
 it. In the CPTAC refit B3 edges B2, and the decider against the stronger
 channel is $+0.031$ natively and $+0.062$ field-of-view matched, smaller
 than the $\mathrm{PI}-\mathrm{B2}$ values reported there and equally
@@ -561,8 +561,8 @@ the reader to infer from null results. A comparison meeting neither
 condition returns no regime, which is what every LUAD target and the
 CPTAC transfer do (\cref{tab:luad_contrasts}). That the rule does
 return a regime when one is present at this $n$ and on these
-features---(ii-a) and (ii-b) on five seeds of five each when planted
-into the real LUAD embeddings and pattern probabilities---is shown in
+features, (ii-a) and (ii-b) on five seeds of five each when planted
+into the real LUAD embeddings and pattern probabilities, is shown in
 Supplementary Note~7 (\cref{tab:p1_semisynthetic}), which also
 records that the input scaling of the fusion heads was calibrated and
 validated there, with the architecture unchanged, before the LUAD arm
@@ -631,7 +631,7 @@ point estimate $\hat d$ and bootstrap half-width $h_{n_0}$ is certified
 inside $\pm\delta$ once $|\hat d| + h_{n_0}\sqrt{n_0/n} \le \delta$, so
 \begin{equation}
 n_{\mathrm{eq}} \;=\; n_0\left(\frac{h_{n_0}}{\delta-|\hat d|}\right)^{2},
-\qquad |\hat d|<\delta ,
+\qquad |\hat d|<\delta,
 \label{eq:equivalence_n}
 \end{equation}
 evaluated on the binding of the two gating contrasts. For \textit{TP53}
@@ -710,8 +710,8 @@ configuration to model-side signature is not one-to-one, and two collisions
 are consequential enough that we name them rather than leave them to be found.
 
 The first is internal to the taxonomy. Regimes~(i) and~(iii) share the
-same four-condition signature---no fusion arm adds anything, no pair
-interaction survives---and are separated by the single-channel
+same four-condition signature (no fusion arm adds anything, no pair
+interaction survives) and are separated by the single-channel
 evidence rather than by the fusion contrasts: under (i) each channel
 alone carries the target and the SHAP split places a shared quantity on
 both, whereas under (iii) the vocabulary channel alone is at chance and
@@ -742,8 +742,8 @@ encoder pretrained by a different group on a different corpus reaches
 $90.8$--$92.0\%$ on the same folds under a cached linear
 probe (companion manuscript under review, cited above). The embedding space already contains the
 vocabulary, and a modern encoder does not contain it better. That is what
-licenses reading $\mathrm{PI}\!\approx\!\mathrm{B2}$ as redundancy---%
-$\mathbf{E}$ carrying what $\mathbf{P}$ carries---rather than as an encoder
+licenses reading $\mathrm{PI}\!\approx\!\mathrm{B2}$ as redundancy (%
+$\mathbf{E}$ carrying what $\mathbf{P}$ carries) rather than as an encoder
 failing to see what the pathologist named. It does not license the stronger
 claim that a different encoder would leave every assignment intact:
 representing the vocabulary and carrying the target's morphology are distinct
@@ -778,10 +778,10 @@ learned $I_{jk}$, which is read off the fuzzy measure and not from any
 to corroborate the unique atoms it can legitimately evidence, and never
 to adjudicate synergy.
 
-The full mapping---every atom of \cref{eq:pid} against the model-side
+The full mapping (every atom of \cref{eq:pid} against the model-side
 signature that evidences it, the directional decision rule on the four
 training conditions, the interpretability level that exposes it and the
-regime it drives---is given in \cref{tab:atom_operationalization}. The signatures are
+regime it drives) is given in \cref{tab:atom_operationalization}. The signatures are
 read, not numerically estimated; atom names follow the Bertschinger
 convention.\cite{bertschinger2014unique}
 
@@ -818,10 +818,10 @@ unconstrained learned encoder of the same modality, both available far
 from pathology. Cohorts, source ontologies and expected regime
 assignments were fixed in advance (\cref{tab:crossdomain_protocol}).
 
-\paragraph{Glioma MRI $\rightarrow$ genotype.}
+\paragraph{Glioma MRI to genotype.}
 VASARI is a consensus-defined controlled terminology of roughly thirty
-semantic MR features---enhancement quality, necrosis, margin definition,
-oedema, ependymal contact, grey-level heterogeneity---published with
+semantic MR features (enhancement quality, necrosis, margin definition,
+oedema, ependymal contact, grey-level heterogeneity) published with
 per-subject scores and reported inter-observer agreement for the TCGA
 glioma collections.\cite{gutman2013vasari,vasari_tcia} Of these, $26$
 were retained after dropping features constant or unscored across the
@@ -835,7 +835,7 @@ MRI and a matched molecular call (up to $n\!=\!63$; IDH resolved on four
 folds, one test fold single-class); that pilot is reported in
 \cref{tab:glioma_domainb} and Supplementary Note~1 as directional reads
 only. MGMT is scored on the full BraTS 2021
-cohort\cite{baid2021brats} ($n\!=\!577$, ${\sim}52\%$ methylated), where
+cohort\cite{baid2021brats} ($n\!=\!577$, about $52\%$ methylated), where
 the VASARI channel is \emph{propagated} from the annotated seed rather
 than expert-scored; the MGMT claim therefore rests on the unconstrained
 encoder remaining at chance rather than on the strict empty-atom
@@ -846,10 +846,10 @@ above, with the same seed-and-patient hierarchical bootstrap as LUAD:
 each arm was trained with five seeds ($42$--$46$) and $2{,}000$ draws
 resample seeds with replacement and then patients within the pooled
 out-of-fold predictions of each drawn seed. No regime, additive or
-non-additive, is drawn from the $n\!\sim\!63$ pilot, where the learned
-pair interactions shrink to $\lvert I_{jk}\rvert\!\lesssim\!0.005$.
+non-additive, is drawn from the $n\!\leq\!63$ pilot, where the learned
+pair interactions shrink to $\lvert I_{jk}\rvert$ no larger than about $0.005$.
 
-\paragraph{Electrocardiogram $\rightarrow$ physiological state.}
+\paragraph{Electrocardiogram to physiological state.}
 PTB-XL supplies $21{,}799$ records from $18{,}869$ patients annotated by
 cardiologists with $71$ SCP-ECG statements, with the SNOMED-CT mapping
 of PTB-XL$+$.\cite{wagner2020ptbxl,strodthoff2023ptbxlplus} Two
@@ -865,8 +865,8 @@ from the statements, which is what makes them a leakage-free pair. Many
 patients contribute more than one record, so the bootstrap resamples
 patients and carries all of a patient's records together.
 Whether the regimes remain distinguishable at $10^{2}$ targets rather
-than six---as the published three-way partition of $108$ laboratory
-indicators poses\cite{xiao2025anyecglab}---is not a question this run
+than six, as the published three-way partition of $108$ laboratory
+indicators poses\cite{xiao2025anyecglab}, is not a question this run
 settles.
 
 % =====================================================================
@@ -879,7 +879,7 @@ CPTAC-LUAD carries all six target genes and is a genuine distribution
 shift rather than a resample of TCGA: it is enriched for never-smokers
 and \textit{EGFR}-mutant, demographically more diverse
 tumours.\cite{gillette2020cptacluad,cptacluad_data} We processed it
-off-the-shelf---the frozen TCGA-trained pipeline applied to the $498$
+off-the-shelf; the frozen TCGA-trained pipeline applied to the $498$
 slides from the $106$ genotyped patients with matched H\&E, with no stain
 normalisation, colour calibration or domain adaptation, and slide scores
 mean-pooled to the patient as stated in advance.
@@ -988,9 +988,9 @@ a population statement: a Conclusive verdict licenses no confident
 per-slide call, and an Inconclusive one does not imply that the modality
 carries no information about the target, since the mean is taken over a
 population that may be heterogeneous with respect to it. An Inconclusive
-verdict is compatible with four distinct states---source-side atoms
+verdict is compatible with four distinct states (source-side atoms
 empty, non-empty on a subpopulation, non-empty but unestimable, or a
-heterogeneous gene-level label---with different remedies; the four
+heterogeneous gene-level label) with different remedies; the four
 levels of analysis at which the quantities of this paper are estimated,
 and the claims each supports, are set out in Supplementary Note~4 and
 \cref{tab:levels_of_analysis}, and instantiated for the three modalities

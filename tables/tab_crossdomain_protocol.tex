@@ -25,7 +25,7 @@ Target domain
 \midrule
 Source ontology
   & ANORAK, 6 growth patterns\cite{anorak2024}
-  & VASARI, $\sim$30 semantic MR features\cite{gutman2013vasari,vasari_tcia}
+  & VASARI, about 30 semantic MR features\cite{gutman2013vasari,vasari_tcia}
   & SCP-ECG, 71 statements (44 diagnostic, 19 form, 12
     rhythm)\cite{wagner2020ptbxl} \\
 Ontology already graded?
@@ -40,7 +40,7 @@ Vocabulary renderer
   & Direct: statements are supplied per record \\
 Propagated to
   & 458 TCGA-LUAD slides (444 patients)
-  & $\sim$1{,}251 BraTS 2021 subjects\cite{baid2021brats}
+  & 1{,}251 BraTS 2021 subjects\cite{baid2021brats}
   & 21{,}799 PTB-XL records \\
 Target lexicon (KG)
   & NCIt $+$ MONDO
@@ -49,11 +49,11 @@ Target lexicon (KG)
 \midrule
 Regime (i) saturation
   & TP53 (directional; EGFR contradicted)
-  & IDH expected ($\auroc\!\approx\!0.88$ published\cite{chang2018radiogenomics});
-    pilot B2 $0.856$, PI $0.895$ at $n\!\sim\!63$, directional only
+  & IDH expected ($\auroc$ about $0.88$ published\cite{chang2018radiogenomics});
+    pilot B2 $0.856$, PI $0.895$ at $n\!\leq\!63$, directional only
   & \textbf{Sex} ($0.89$) and \textbf{age}$\,\geq\!65$ ($0.83$), both
     measured and certified (\cref{tab:crossdomain_merged}); NT-proBNP
-    ($\auroc\!\approx\!0.78$) as reported by\cite{xiao2025anyecglab},
+    ($\auroc$ about $0.78$) as reported by\cite{xiao2025anyecglab},
     not run here \\
 Regime (ii) complementarity
   & Not populated: the (ii-b) read on KRAS
@@ -61,14 +61,14 @@ Regime (ii) complementarity
     contrast is conditioned on co-activation
     (\cref{tab:kras_coactivation})
   & None drawn: 1p/19q was registered as additive (ii-a); the pilot
-    (PI $0.74$, $n\!\sim\!63$) points that way but is not adjudicated
+    (PI $0.74$, $n\!\leq\!63$) points that way but is not adjudicated
   & Not populated by the two measured targets; candidate pairs for the
     predicted ones, e.g.\ LVH$\times$strain \\
 Regime (iii) out-of-ontology
   & STK11, KEAP1 (KEAP1 encoder-dependent, \cref{tab:e4_uni2h});
     RBM10 estimation floor
   & \textbf{MGMT} (full BraTS cohort $n\!=\!577$: every condition at chance,
-    $\auroc\!\approx\!0.52$--$0.55$, Inconclusive; matches the published
+    $\auroc$ $0.52$--$0.55$, Inconclusive; matches the published
     $0.50$--$0.56$)\cite{kim2022mgmtvalidation,robinet2023mgmt,saeed2023mgmt}
   & Not populated by the two measured targets; troponin~I
     ($\auroc<0.55$) and $16$ of $108$ targets as reported
