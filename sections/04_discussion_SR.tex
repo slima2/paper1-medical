@@ -94,7 +94,7 @@ and why. An Inconclusive gene supports no diagnostic use, not even a
 hedged call or a ranked shortlist, until the deficit the decomposition
 names is repaired.
 
-Two features of the evidence are structural, and we state them plainly.
+Two features of the evidence are structural.
 First, no target in any cohort here falls in regime~(ii). The rule
 states what would place one there: \piabmil{}$-$B2 excluding zero with
 \fcmil{} matching \piabmil{} for the additive form, or an
@@ -128,18 +128,19 @@ regime assignment is therefore a property of the vocabulary, the encoder
 and the cohort together, not of the gene alone; calling one intrinsic to
 a gene would require agreement across cohorts.
 
-Four things are established here, one is a design argument, and two
-questions remain open. Established, first: the four-model protocol with
-its noise-aware rule returns a reading on every target, across three
-vocabularies and four encoders. It certifies equivalence where the
-cohort is large enough (the electrocardiogram) and, in the small cohorts
-public data offer, returns a justified null together with the sample
-size that would resolve it. Second, a learned combination model can
-degrade whichever channel carries the signal; this is certified on
-PTB-XL and depends on the encoder in LUAD, a caution for every reported
-fusion gain. Third, the synergy test can fail, and on \textit{KRAS} it
-returned nothing. Fourth, a predictor's collapse in a new cohort can be
-traced to the transported decision function rather than to the tissue.
+The three parts of the instrument are established as follows. First,
+the four-model protocol with its noise-aware rule certifies equivalence
+where the cohort is large enough (the electrocardiogram), returns a
+justified null and the sample size that would resolve it in small
+cohorts, and names a remedy that can be acted on
+(\textit{KEAP1}). Second, the synergy test can fail, and on
+\textit{KRAS} it returned nothing. Third, the procedure ports: across
+three vocabularies and four encoders it returns a reading on every
+target, and in a new cohort it traces a predictor's collapse to the
+transported decision function rather than to the tissue. One further
+finding is empirical: a learned combination model can degrade whichever
+channel carries the signal, certified on PTB-XL and encoder-dependent
+in LUAD, a caution for every reported fusion gain.
 The design argument is that stating the verdict in the pathologist's
 vocabulary is what lets a pathologist contest it; the per-slide tools
 released with the code (Methods) are not evaluated here, and we make no
@@ -153,8 +154,7 @@ patients would resolve and for which it gives the number (Methods,
 \cref{eq:design_n,eq:equivalence_n}), and a target at which every model
 sits at chance, which only a different representation might move, as
 \textit{KEAP1} shows. Our conclusion is not that this predictor beats
-published ones (it does not, and is not expected to at this cohort
-size) but that cross-domain medical prediction should be reported with a
+published ones (it does not) but that cross-domain medical prediction should be reported with a
 per-target Conclusive/Inconclusive verdict and its reason. Because the
 decomposition is not tied to histology, it applies unchanged to any task
 pairing an expert vocabulary with a learned encoder.
