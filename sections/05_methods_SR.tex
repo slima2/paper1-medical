@@ -212,30 +212,29 @@ more than an order of magnitude across patterns, and a Choquet integral
 over them is sorted by baseline rather than by evidence
 (Supplementary Note~7).
 A general fuzzy measure over $n\!=\!6$ patterns would require
-$2^{n}\!-\!2\!=\!62$ parameters; the 2-additive approximation
-reduces this to $6 + \binom{6}{2}\!=\!21$ parameters, fully
-determined by singletons and pairs:
+$2^{n}\!-\!2\!=\!62$ parameters; the $2$-additive form used here has
+$6 + \binom{6}{2}\!=\!21$, a singleton $v_k$ per pattern and an
+interaction $I_{jk}$ per pair:
 \begin{equation}
-g(A) = \sum_{k\in A}\phi_k \;+\; \sum_{\{j,k\}\subseteq A} I_{jk},
+g(A) = \sigma\Bigl(\,\sum_{k\in A}\sigma(v_k) \;+\;
+\sum_{\{j,k\}\subseteq A} I_{jk}\Bigr),
 \qquad A \subseteq \{1,\ldots,6\},
 \label{eq:fuzzy_measure}
 \end{equation}
-where the singletons $\phi_k$ are the M\"obius masses of the measure
-(intrinsic contribution of pattern $k$; its Shapley
-value\cite{shapley1953value} is $\phi_k+\tfrac12\sum_{j\neq k}I_{jk}$)
-and $I_{jk}$ are pairwise interaction indices
-(positive $\Rightarrow$ synergy, negative $\Rightarrow$ redundancy).
-We parameterise the singletons via a softmax
-$\phi_k = e^{\psi_k}/\sum_l e^{\psi_l}$ on a learnable vector
-$\psi\in\mathbb{R}^{6}$; the interactions are stored as a learnable
-upper-triangular matrix, centred to sum to zero so that $g(N)=1$ and
-rescaled so that no pattern's negative interactions exceed its singleton,
-which keeps $g$ monotone. An $L_1$ sparsity prior
-$\mathcal{R}_\text{int}=\lambda_I\sum_{j<k}|I_{jk}|$ ($\lambda_I=10^{-4}$)
-and a monotonicity penalty
-$\mathcal{R}_\text{mono} =
-\sum_{A\subseteq B}\max(0,\,g(A)\!-\!g(B))$ (weight $10^{-2}$), evaluated
-exactly over the $2^6$ subsets at every step, are added to the loss.
+with $\sigma$ the logistic function, singletons initialised uniform and
+interactions at zero, the additive prior. This is the parameterisation of
+record, shared with the released tooling so that the interaction indices
+it serves are the ones reported here. It is a squashed $2$-additive score
+rather than a normalised capacity: $g(\emptyset)\neq0$, $g(N)\neq1$ and
+monotonicity is not imposed, and the training loss is the class-weighted
+cross-entropy alone, with no sparsity or monotonicity term; the runner
+records each fitted measure's departure from a capacity ($g(\emptyset)$,
+$g(N)$ and the total monotonicity violation over the subset lattice)
+rather than correcting it. What the reads use survives this: $I_{jk}$
+enters the pre-activation additively, so its sign states whether the
+aggregator pays for the joint activation of patterns $j$ and $k$ beyond
+their separate activations (positive $\Rightarrow$ synergy, negative
+$\Rightarrow$ redundancy).
 
 For the membership vector sorted in ascending order
 $\mu_{(1)}\!\leq\!\mu_{(2)}\!\leq\!\cdots\!\leq\!\mu_{(6)}$, the discrete
@@ -251,8 +250,9 @@ The six per-pattern contributions $\mathbf{c}_s\in\mathbb{R}^{6}$ enter
 the gene logit through their own linear head, added to the logit of a
 gated-attention branch on the embeddings that is architecturally
 identical to B2: $\ell = \ell_{\mathrm{B2}}(\mathbf{z}_\mathrm{attn}) +
-\mathbf{w}^\top\mathbf{c}_s + b$. The head is initialised at
-$\mathbf{w}=\mathbf{1}$ with $b$ set to centre the pattern logit, and
+\mathbf{w}^\top(\gamma\,\mathbf{c}_s) + b$ with a fixed gain
+$\gamma=10$. The head is initialised at $\mathbf{w}=\mathbf{1}$ with
+$b=-\gamma/2$ to centre the pattern logit, and
 the fuzzy measure and the head train at ten times the base learning
 rate. Two consequences follow. $\fcmil{}-\mathrm{B2}$ is literally the
 contribution of the Choquet term, since the embedding branch is B2. And
@@ -423,9 +423,10 @@ $[-0.173,\,-0.023]$, patient-preserved) and its empty atom is the
 vocabulary's rather than the modality's.
 
 \paragraph{Correspondence with the Choquet interaction index.}
-For a $2$-additive fuzzy measure, \cref{eq:fuzzy_measure} assigns
-the pair $\{j,k\}$ a value that exceeds the sum of its singletons
-exactly when $I_{jk}>0$; the aggregator therefore pays for the
+For the $2$-additive measure of \cref{eq:fuzzy_measure}, the pair
+$\{j,k\}$ receives a pre-activation that exceeds the sum of its
+singletons exactly when $I_{jk}>0$, and since the logistic squash is
+monotone its measure then exceeds the additive value as well; the aggregator therefore pays for the
 \emph{joint} activation of patterns $j$ and $k$ over and above
 their separate
 activations.\cite{grabisch1996application}
