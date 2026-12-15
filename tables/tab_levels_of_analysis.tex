@@ -41,7 +41,7 @@ Slide
     generalisation: one confident slide is not a cohort result \\
 \midrule
 Tile
-  & $224\!\times\!224$ px ($\leq\!200$/slide)
+  & $224\!\times\!224$ px (all tiles; ${\sim}24{,}000$/slide)
   & $\tilde{\mathbf{x}}$, $\cos\theta_k$; pattern probabilities
     $\mathbf{p}_i$; attention $\alpha_i$; per-tile SHAP
   & \emph{Licenses} where in the tissue the evidence sits.
@@ -55,7 +55,8 @@ defined at the population level only.
 The consequence that matters clinically is that an Inconclusive
 verdict is compatible with four distinct states of the world, which
 the cohort mean cannot separate: information absent at every level
-(strict untranslatability, the KEAP1 candidate); information present
+(strict untranslatability; KEAP1 looked like this under \ctranspath{}
+but not under UNI2-h); information present
 in a morphologically defined \emph{subpopulation} and therefore
 diluted in the cohort average (KRAS, where the cohort mean is $0.517$
 yet TCGA-55-7815 carries $P=0.965$ with a per-slide Choquet--Shapley

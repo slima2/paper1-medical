@@ -41,9 +41,12 @@
     B2 $.591$, within a fold's spread
   & Micro-environment channels (TIL, budding, tumour--stroma ratio) \\
 \textit{KEAP1} & (iii) & $\Iuni{\mathbf{E}}$
-  & Every condition at or below $.49$ under both protocols: both
-    single channels empty and fusion does not lift them
-  & RNA-seq; NRF2 immunostaining \\
+  & Under \ctranspath{} every condition at or below $.49$ under both
+    protocols; under UNI2-h B2 rises to $.583$ and B3$-$B2 resolves at
+    $-.098$ $[-.173,-.023]$ (patient-preserved), so the ceiling was the
+    encoder's, not the modality's
+  & A stronger representation first, then a vocabulary that names what
+    it finds \\
 \textit{RBM10} & (iii) & Atoms not estimable
   & Pattern-only B3 ($.490$) does \emph{not} exceed embedding-only B2
     ($.536$); across-seed SD reaches $\pm.055$ at $n_+\!=\!30$,
@@ -74,14 +77,15 @@ All six rows carry an Inconclusive population verdict under
 \cref{tab:e4_uni2h}), and in this cohort that one label hides three different
 states (a fourth, a heterogeneous gene-level label, is flagged as an
 untested confound in \cref{tab:levels_of_analysis}): for
-\textit{KEAP1} the pattern-side atoms are empty, for \textit{RBM10}
+\textit{KEAP1} under \ctranspath{} the pattern-side atoms are empty, for \textit{RBM10}
 they are non-empty but unestimable at the available prevalence, and
 for \textit{KRAS} the pattern side carries a measurable association
 with the target while the contrast that would attribute it to the
 aggregator is unresolved by a margin this cohort cannot close.
 The three look identical in an AUROC table and imply different next
-experiments; only the first is untranslatability
-(\cref{tab:levels_of_analysis}).
+experiments; only the first is a candidate for untranslatability, and for
+\textit{KEAP1} it does not survive the change of encoder
+(\cref{tab:levels_of_analysis,tab:e4_uni2h}).
 \par\medskip
 Every regime in this column is the \emph{pre-registered expectation} against
 which the adjudication was run, not an established assignment: no LUAD cell
@@ -95,7 +99,7 @@ any cohort size (\emph{never} in \cref{tab:threshold_sensitivity}c) and
 the (iii) read on that protocol rests on the single-channel evidence
 alone---both B2 and B3 at chance. This is the one boundary at
 which the per-slide read-outs are load-bearing rather than illustrative
-(Methods), and for \textit{KEAP1} it is corroborated from outside the
-model by the biochemical rather than morphological character of the
-NRF2 axis.
+(Methods). Under UNI2-h the \textit{KEAP1} encoder rises to $0.583$,
+so the \ctranspath{} null is a property of that encoder, not of the
+H\&E slide (Supplementary Note~8).
 \end{flushleft}

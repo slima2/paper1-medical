@@ -6,7 +6,7 @@
 % Table tab:glioma_domainb and Supplementary Note 1; per-gene CPTAC transfer
 % values and the stain/field-of-view controls are Supplementary Tables.
 \footnotesize
-\setlength{\tabcolsep}{5pt}
+\setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular}{l cccc l l}
 \toprule
@@ -45,8 +45,9 @@ Age $\geq 65$ &
 \addlinespace[2pt]
 \midrule
 \multicolumn{7}{l}{\emph{(c) Cohort transfer, TCGA-LUAD $\rightarrow$
-  CPTAC-LUAD.} \textit{TP53} ($n_+\!=\!55$), the one target both above
-  the estimation floor and informative in TCGA} \\
+  CPTAC-LUAD.} \textit{TP53} ($n_+\!=\!55$), the one target both above} \\
+\multicolumn{7}{l}{\phantom{\emph{(c)} }the estimation floor and
+  informative in TCGA} \\
 \addlinespace[2pt]
 Frozen pipeline & \multicolumn{4}{c}{$0.53$ \ [0.42, 0.64]; \ $0.48$ after
   stain normalisation} & Inconclusive & not testable\textsuperscript{$\ddagger$} \\
@@ -87,9 +88,10 @@ assignment.
 only the representation carried over reaches \textit{TP53} $0.698$
 against the TCGA value of $0.661$, so the morphology-to-genotype coupling
 is present in the second cohort and the off-the-shelf collapse is a
-property of the transported decision function. The deciding contrast
-$\piabmil{}-\mathrm{B2}$ is $+0.032$ with a $95\%$ CI of $-0.041$ to
-$+0.102$, which spans zero, so no regime is asserted. Per-gene transfer
+property of the transported decision function. The deciding contrast,
+$\piabmil{}-\max(\mathrm{B2},\mathrm{B3})$, is $+0.031$; $\piabmil{}-\mathrm{B2}$
+is $+0.032$ with a $95\%$ CI of $-0.041$ to $+0.102$, which spans zero,
+so no regime is asserted. Per-gene transfer
 values and the stain-normalisation and field-of-view controls are in
 \cref{tab:cptac_transfer,tab:cptac_refit}.
 \end{flushleft}

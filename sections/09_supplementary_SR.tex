@@ -2,7 +2,7 @@
 % Supplementary Information — Scientific Reports build. Compiled as a
 % separate single PDF by supplementary_SR.tex (which supplies the
 % title-and-author first page the journal requires) and \input here.
-% Everything that is not one of the seven main display items is
+% Everything that is not one of the six main display items is
 % Supplementary Information: figures, then tables, then notes.
 %
 % Numbering and cross-referencing: items are numbered S1, S2, ... as the
@@ -20,8 +20,8 @@
 \crefalias{figure}{suppfigure}
 \crefalias{table}{supptable}
 
-\noindent\textbf{Contents.} Supplementary Figs.~S1--S9; Supplementary
-Tables~S1--S23; Supplementary Notes~1--8 (extended protocol for the two
+\noindent\textbf{Contents.} Supplementary Figs.~S1--S7; Supplementary
+Tables~S1--S22; Supplementary Notes~1--8 (extended protocol for the two
 additional modalities, including the glioma pilot and the MGMT
 full-power null; position against the published mutation-prediction
 literature; relation to prior information-decomposition work; levels
@@ -109,7 +109,12 @@ without the S prefix refer to the main article.
   tool and is not for clinical diagnosis. The cohort \auroc{} printed in
   the strip ($0.609$) is the earlier single-split estimate served by the
   deployment at the time of capture (Supplementary Note~2) and differs
-  from the nested cross-validation values of \cref{tab:mutation_luad_resultssec}.}
+  from the nested cross-validation values of \cref{tab:mutation_luad_resultssec}.
+  The same applies to the L4 panel, whose positive lepidic$\times$solid
+  index predates the run of record (negative under both protocols,
+  \cref{tab:kras_interactions}), and to the attention display, which
+  renders the 200 highest-attention tiles while the model scores every
+  tile of the slide.}
   \label{fig:ui_stack}
 \end{figure}
 
@@ -149,21 +154,8 @@ trails.}
 \label{fig:pipeline_ecg}
 \end{figure}
 
-% --- Supplementary Fig. 6 ---
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\linewidth]{two_channel_architecture}
-\caption{\textbf{The two-channel architecture in full.} Tile embeddings
-from the \ctranspath{} backbone of the ANORAK pattern classifier (frozen
-during MIL training; Methods) and $6$-d fuzzy pattern probabilities from
-that classifier's head. B2 and B3 read one channel each and \fcmil{} keeps
-the two disjoint until the classifier head, which is what makes the
-decomposition of \cref{eq:pid} well posed as a statement about two
-sources; \piabmil{} concatenates them per tile.}
-\label{fig:two_channels}
-\end{figure}
 
-% --- Supplementary Fig. 7 ---
+% --- Supplementary Fig. 6 ---
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{glioma_example}
@@ -177,7 +169,7 @@ patterns in LUAD.}
 \label{fig:glioma_example}
 \end{figure}
 
-% --- Supplementary Fig. 8 ---
+% --- Supplementary Fig. 7 ---
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{ecg_ptbxl_example}
@@ -192,17 +184,6 @@ leakage-free.\cite{wagner2020ptbxl}}
 \label{fig:ecg_ptbxl}
 \end{figure}
 
-% --- Supplementary Fig. 9 ---
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\linewidth]{pid_estimator}
-\caption{\textbf{Why the atoms are read as directional signatures rather
-than estimated numerically.} The spread of the per-fold single-channel
-\auroc{}s from which any plug-in atom estimate would be built, against
-the size of the pattern-side effect such an estimate would have to
-resolve.}
-\label{fig:pid_estimator}
-\end{figure}
 
 \FloatBarrier
 % ======================================================================
@@ -257,7 +238,8 @@ Note~2.}
 \input{tables/tab_cptac_transfer}
 \caption{\textbf{Cohort transfer to CPTAC-LUAD: the frozen TCGA-trained
 pipeline applied off-the-shelf} ($498$ slides, $106$ genotyped patients).
-Read this way the TCGA verdicts do not transfer. What fails, however, is
+Read this way the TCGA values do not transfer; the verdict, Inconclusive,
+is unchanged. What fails, however, is
 the transported decision function and not the tissue, so no assignment is
 licensed as near-intrinsic on this evidence, but neither is the coupling
 itself cohort-local. Per-gene values, the aggregator and
@@ -279,7 +261,7 @@ noise-aware rule are set out below the table.}
 \label{tab:cptac_refit}
 \end{table}
 
-% --- Supplementary Table 5 ---
+% --- Supplementary Table 1 ---
 \begin{table}[htbp]
 \centering
 \input{tables/tab_atom_operationalization}
@@ -292,7 +274,7 @@ Bertschinger convention.\cite{bertschinger2014unique}}
 \label{tab:atom_operationalization}
 \end{table}
 
-% --- Supplementary Table 6 ---
+% --- Supplementary Table 2 ---
 \begin{table}[htbp]
 \centering
 \input{tables/tab_kras_coactivation}
@@ -341,7 +323,7 @@ run.}
 \label{tab:kras_interactions}
 \end{table}
 
-% --- Supplementary Table 7 ---
+% --- Supplementary Table 3 ---
 \begin{table}[htbp]
 \centering
 \input{tables/tab_design_power}
@@ -357,7 +339,7 @@ size target of this kind.}
 \label{tab:design_power}
 \end{table}
 
-% --- Supplementary Table 8 ---
+% --- Supplementary Table 4 ---
 \begin{table}[htbp]
 \centering
 \input{tables/tab_literature_power_audit}
@@ -373,7 +355,7 @@ more between reimplementations than any claimed improvement.}
 \label{tab:literature_power_audit}
 \end{table}
 
-% --- Supplementary Table 9 ---
+% --- Supplementary Table 5 ---
 \begin{table}[htbp]
 \centering
 \input{tables/tab_controls}
@@ -393,7 +375,7 @@ applied here to ourselves.}
 \label{tab:controls}
 \end{table}
 
-% --- Supplementary Table 10 ---
+% --- Supplementary Table 6 ---
 \begin{table}[htbp]
 \centering
 \input{tables/tab_mutation_prevalence}
@@ -405,7 +387,7 @@ reported in Results.}
 \label{tab:mutation_prevalence}
 \end{table}
 
-% --- Supplementary Table 11 ---
+% --- Supplementary Table 7 ---
 \begin{table}[htbp]
 \centering
 \input{tables/tab_viz_folds_methods}
@@ -415,7 +397,7 @@ protocol used throughout.}
 \label{tab:viz_folds_methods}
 \end{table}
 
-% --- Supplementary Table 12 ---
+% --- Supplementary Table 8 ---
 \begin{table}[htbp]
 \centering
 \input{tables/tab_threshold_sensitivity}
@@ -436,7 +418,7 @@ other five none.}
 \label{tab:threshold_sensitivity}
 \end{table}
 
-% --- Supplementary Table 13 ---
+% --- Supplementary Table 9 ---
 \begin{table}[htbp]
 \centering
 \input{tables/tab_cptac_power}
@@ -449,7 +431,7 @@ in the genotyped-with-imaging subset ($n\!=\!106$) \textit{TP53} and
 \label{tab:cptac_power}
 \end{table}
 
-% --- Supplementary Table 14 ---
+% --- Supplementary Table 10 ---
 \begin{table}[htbp]
 \centering
 \input{tables/tab_pid_estimator}
@@ -460,17 +442,18 @@ assignment. No numerical atom value is reported anywhere in this work.}
 \label{tab:pid_estimator}
 \end{table}
 
-% --- Supplementary Table 15 ---
+% --- Supplementary Table 11 ---
 \begin{table}[htbp]
 \centering
 \input{tables/tab_crossdomain_protocol}
-\caption{Cohorts, source ontologies, encoders and pre-registered expected
-regime assignments for the two additional modalities, fixed before the
-read-outs were computed.}
+\caption{Cohorts, source ontologies, encoders and the regime
+expectations registered for the two additional modalities, beside what
+was measured. Only MGMT and the two electrocardiogram targets are
+adjudicated; the glioma pilot rows are directional.}
 \label{tab:crossdomain_protocol}
 \end{table}
 
-% --- Supplementary Table 16 ---
+% --- Supplementary Table 12 ---
 \begin{table}[htbp]
 \centering
 \input{tables/tab_levels_crossdomain}
@@ -480,7 +463,7 @@ or a single instance change.}
 \label{tab:levels_crossdomain}
 \end{table}
 
-% --- Supplementary Table 17 ---
+% --- Supplementary Table 13 ---
 \begin{table}[htbp]
 \centering
 \input{tables/tab_glioma_domainb}
@@ -515,15 +498,6 @@ unconverted).}
 \label{tab:pid_regimes}
 \end{table}
 
-% --- Supplementary Table 20 ---
-\begin{table}[htbp]
-\centering
-\input{tables/tab_ecg_domainc}
-\caption{Full per-condition electrocardiogram read-out with the
-directional-criterion discussion, condensed into panel~(b) of
-\cref{tab:crossdomain_merged}.}
-\label{tab:ecg_domainc}
-\end{table}
 
 % --- Supplementary Table: the PTB-XL ontology ablation (Note 6) ---
 \begin{table}[htbp]
@@ -570,8 +544,8 @@ atom configuration; the four conditions are then trained and
 adjudicated exactly as in \cref{tab:luad_contrasts}. \textbf{a}, pooled
 out-of-fold \auroc{} (mean over seeds) and, per seed, the read the rule
 returns against $\max(\mathrm{B2},\mathrm{B3})$; bold marks the read the
-construction calls for. LF, late fusion (the mean of the B2 and B3
-scores), is a reference, not one of the four conditions. For the three configurations with no
+construction calls for. LF, late fusion (the fold-wise rank average of the B2 and B3
+out-of-fold scores), is a reference, not one of the four conditions. For the three configurations with no
 complementary atom the correct answer at $n=444$ is \emph{no read},
 because the equivalence gate of Methods is out of reach at this size,
 and a (ii) there is a false positive. The original heads read the
@@ -635,7 +609,7 @@ protocol needs---and propagated to the ${\sim}1{,}251$ BraTS~2021
 subjects.\cite{baid2021brats} This occupies the position that the ANORAK
 pattern classifier, trained on the Zenodo seed and propagated to
 TCGA-LUAD, occupies in the LUAD two-channel architecture
-(\cref{fig:two_channels}). Because the VASARI channel on BraTS is
+(\cref{fig:framework}b). Because the VASARI channel on BraTS is
 therefore \emph{propagated} rather than expert-scored (held-out feature
 $\auroc\!\lesssim\!0.6$), the MGMT claim in the main text rests on the
 unconstrained encoder remaining at chance, not on the strict empty-atom
@@ -711,7 +685,7 @@ tree.\cite{strodthoff2023ptbxlplus} The measured pair reported in the
 main text is sex (pooled $\auroc\!=\!0.89$) and age$\,\geq\!65$ ($0.83$)
 under the best aggregator, against $0.61$ and $0.73$ for the statement
 channel alone, with $\mathrm{FC}-\mathrm{PI}\!=\!-0.003$ and $-0.000$
-respectively (\cref{tab:ecg_domainc}). This is the one arm in which the
+respectively (\cref{tab:crossdomain_contrasts}). This is the one arm in which the
 equivalence condition of the noise-aware rule is met: over five seeds
 and $18{,}869$
 patients the fusion-versus-encoder intervals have half-widths near
@@ -759,8 +733,8 @@ inside the source ontology or outside it, and that is precisely what
 decides whether the next experiment should be a larger cohort, a richer
 vocabulary or a different modality altogether. Two of our genes make the
 point: \textit{KEAP1} at $0.488$ and \textit{RBM10} at $0.542$ would be
-ranked in that order on any leaderboard, yet the decomposition shows
-their atom structures are opposite and their remedies are opposite.
+ranked in that order on any leaderboard, yet they call for opposite next
+steps.
 Under UNI2-h the order reverses ($0.595$ against $0.552$;
 \cref{tab:e4_uni2h}): the leaderboard moves with the encoder, and the
 decomposition says which channel moved. No
@@ -769,7 +743,8 @@ per-target verdict, so none of them can make that distinction, whatever
 their \auroc{}.
 
 % ----------------------------------------------------------------------
-\subsection*{Supplementary Note 3: relation to prior information-decomposition work}
+\subsection*{Supplementary Note 3: relation to prior work on information
+decomposition}
 % ----------------------------------------------------------------------
 
 % Relocated from the Methods of the article (a pointer paragraph remains
@@ -881,7 +856,7 @@ line, so our absolute values should be read as what is reachable from the
 most-used public cohort under a fully reproducible protocol, not as an
 upper bound on the task. Four of six genes sit at or below
 $n_+\!=\!100$ patients, and \textit{RBM10} at $n_+\!=\!30$ patients
-($32$ slides) is at the estimation floor by our own criterion.
+($32$ slides) falls just below the estimation floor by our own criterion.
 
 Scale binds harder still on the \emph{conditional} claims, and the KRAS
 analysis makes the bound explicit rather than rhetorical. A regime-(ii-b)
@@ -959,7 +934,7 @@ No performance was estimated within sociodemographic subgroups (sex,
 age, ancestry), and no fairness assessment was undertaken; tissue-source
 site enters only as the clustering unit of the site-preserved protocol.
 Two reasons. First, one positive set (\textit{RBM10}, $n_+\!=\!30$)
-already sits at the $n_+\!=\!32$ estimation floor and three more lie
+already falls just below the $n_+\!=\!32$ estimation floor and three more lie
 below $100$ patients, so any subgroup split would place most strata
 below the floor, and a subgroup \auroc{} at that size reports noise
 rather than disparity. Second, the output of this study is a cohort-level
@@ -1207,8 +1182,8 @@ than by the per-seed interval used here. The runner hashes of both head
 versions are released with the data
 (\texttt{data/p1\_runner\_sha256.txt}).
 
-\subsection*{Supplementary Note 8: the encoder ablation, and what a
-stronger encoder does and does not move}
+\subsection*{Supplementary Note 8: the encoder ablation with UNI2-h,
+and what a stronger encoder does and does not move}
 \label{note:encoder_ablation}
 
 The Methods argue that the encoder sets the \emph{level} of every

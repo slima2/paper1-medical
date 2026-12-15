@@ -49,10 +49,10 @@ Target lexicon (KG)
 \midrule
 Regime (i) saturation
   & TP53 (directional; EGFR contradicted)
-  & IDH ($\auroc\!\approx\!0.88$\cite{chang2018radiogenomics};
-    v1 pilot $0.90$)
+  & IDH expected ($\auroc\!\approx\!0.88$ published\cite{chang2018radiogenomics});
+    pilot B2 $0.856$, PI $0.895$ at $n\!\sim\!63$, directional only
   & \textbf{Sex} ($0.89$) and \textbf{age}$\,\geq\!65$ ($0.83$), both
-    measured (\cref{tab:ecg_domainc}); NT-proBNP
+    measured and certified (\cref{tab:crossdomain_merged}); NT-proBNP
     ($\auroc\!\approx\!0.78$) as reported by\cite{xiao2025anyecglab},
     not run here \\
 Regime (ii) complementarity
@@ -60,7 +60,8 @@ Regime (ii) complementarity
     (lepidic$\times$solid) is not supported once the FC${-}$PI
     contrast is conditioned on co-activation
     (\cref{tab:kras_coactivation})
-  & 1p/19q (additive ii-a, $0.74$ by concat fusion; non-additive deferred)
+  & None drawn: 1p/19q was registered as additive (ii-a); the pilot
+    (PI $0.74$, $n\!\sim\!63$) points that way but is not adjudicated
   & Not populated by the two measured targets; candidate pairs for the
     predicted ones, e.g.\ LVH$\times$strain \\
 Regime (iii) out-of-ontology
@@ -77,9 +78,9 @@ Falsification test
   & Non-additive aggregator gain must concentrate where the named
     pattern pair co-activates; on KRAS it does not
     (\cref{tab:kras_coactivation})
-  & Additive fusion recovers 1p/19q but not IDH or MGMT (MGMT at chance
-    in all conditions); the non-additive ii-b read on 1p/19q awaits a
-    larger cohort
+  & Registered: additive fusion should help on 1p/19q, not on IDH or
+    MGMT. MGMT sits at chance in all conditions at $n\!=\!577$; the
+    1p/19q pilot is too small to adjudicate
   & Non-additive aggregator wins only where a statement pair interacts:
     on sex and age no pair does
     ($\lvert\mathrm{FC}\!-\!\mathrm{PI}\rvert\!\leq\!0.003$) and both

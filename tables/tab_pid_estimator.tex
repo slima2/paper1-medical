@@ -19,7 +19,7 @@
 $I(\mathbf{P},\mathbf{E};Y)$ & total signal both channels carry about $Y$
   & Mutual information of the joint contingency table (pooled out-of-fold
     B3 and B2 logits, $Q\!=\!4$ quantile bins each)
-  & $\le\epsilon_0\Rightarrow$ (iii) \\
+  & $\le\epsilon_0\Rightarrow$ (iii), modality ceiling \\
 \addlinespace[2pt]
 $\Ired$ & information present \emph{redundantly} in both channels
   & Recovered by subtraction from \cref{eq:pid} once the unique atoms are
@@ -61,8 +61,8 @@ decomposition can prove an atom \emph{present} but reports its
 \emph{absence} only against the floor, never as an exact zero. At the
 per-fold variability of the single-channel conditions ($\pm 0.031$ to
 $\pm 0.081$ \auroc{}) the differences it would have to separate are no
-larger than its own sampling error, which is why every regime reported
-here---including the out-of-ontology call---is assigned by the
+larger than its own sampling error, which is why every regime read here,
+none of which is assigned in LUAD, comes from the
 directional rule of the Methods rather than by any numerical atom. The
 orthogonal magnitude test is the Conclusive verdict of
 \cref{eq:conclusive_verdict}.

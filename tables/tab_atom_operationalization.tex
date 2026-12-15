@@ -44,8 +44,9 @@ conditions (encoder only, vocabulary only, concat fusion, 2-additive
 Choquet); $I_{jk}$ is the learned Choquet pair-interaction index (L4).
 These are \emph{directional} signatures, not numerical estimates of the
 atoms; atom names follow the Bertschinger
-convention.\cite{bertschinger2014unique} The ``unestimable'' sub-state of regime~(iii)
-(e.g.\ \textit{RBM10}) arises when the total $I(\mathbf{P},\mathbf{E};Y)$
-itself sits near the estimation floor, so a non-empty pattern-side atom
-cannot be resolved from noise at the available positive-set size.
+convention.\cite{bertschinger2014unique} A target is \emph{unestimable} (e.g.\ \textit{RBM10}) when
+across-seed variance at its positive-set size swamps every contrast;
+this differs from the modality-ceiling sub-state of regime~(iii), in
+which the total $I(\mathbf{P},\mathbf{E};Y)$ itself sits at the floor
+(MGMT).
 \end{flushleft}

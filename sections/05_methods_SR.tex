@@ -119,7 +119,7 @@ Per-tile pen-marker, blur and artefact checks were re-applied at
 the tile level.
 A 4-channel input ($\text{RGB}\,+\,\text{tissue-mask}$) was passed
 to the \ctranspath{} encoder of the embedding channel, which was trained
-with that input (next section);\cite{wang2022ctranspath} UNI2-h
+with that input;\cite{wang2022ctranspath} UNI2-h
 (Supplementary Note~8) receives RGB only.
 
 % =====================================================================
@@ -485,8 +485,8 @@ agreed axiom set singles one out, so a point value for $\Isyn$ is not an
 identified quantity and would not become one at infinite $n$. Sample size
 compounds this rather than causing it: a direct estimate on the $512$-d
 channel is intractable at $n=444$ under any of those definitions
-(\cref{fig:pid_estimator}; the estimator we specify but decline to use
-is \cref{tab:pid_estimator}). Reading the
+(the estimator we specify but decline to use is
+\cref{tab:pid_estimator}). Reading the
 \emph{sign} of contrasts between fully retrained models is what those two
 facts license---it is the correct response to a non-identified target, not a
 fallback forced by a small cohort. Instead each
@@ -839,15 +839,15 @@ cohort\cite{baid2021brats} ($n\!=\!577$, ${\sim}52\%$ methylated), where
 the VASARI channel is \emph{propagated} from the annotated seed rather
 than expert-scored; the MGMT claim therefore rests on the unconstrained
 encoder remaining at chance rather than on the strict empty-atom
-separation that real VASARI licenses in LUAD. In both this arm and the
+separation that an expert-derived vocabulary licenses, as ANORAK does in
+LUAD. In both this arm and the
 electrocardiogram the regime is adjudicated by the noise-aware rule
 above, with the same seed-and-patient hierarchical bootstrap as LUAD:
 each arm was trained with five seeds ($42$--$46$) and $2{,}000$ draws
 resample seeds with replacement and then patients within the pooled
-out-of-fold predictions of each drawn seed. The non-additive sub-form
-(ii-b) of the 1p/19q complementarity is not resolved at $n\!\sim\!63$,
-where the learned pair interactions shrink to
-$\lvert I_{jk}\rvert\!\lesssim\!0.005$; we record that as deferred.
+out-of-fold predictions of each drawn seed. No regime, additive or
+non-additive, is drawn from the $n\!\sim\!63$ pilot, where the learned
+pair interactions shrink to $\lvert I_{jk}\rvert\!\lesssim\!0.005$.
 
 \paragraph{Electrocardiogram $\rightarrow$ physiological state.}
 PTB-XL supplies $21{,}799$ records from $18{,}869$ patients annotated by
@@ -906,10 +906,12 @@ The refit is within-cohort cross-validation and therefore establishes
 that CPTAC slides carry the signal, not that one model serves both
 cohorts. Regime adjudication follows the decision logic of the
 noise-aware rule above, with a paired patient bootstrap in place of the
-seed-and-patient one: the deciding contrast $\piabmil{}-\mathrm{B2}$ is $+0.032$ with a
-$2000$-sample paired-bootstrap $95\%$ CI of $-0.041$ to $+0.102$
-natively, and $+0.073$ ($-0.038$ to $+0.174$) under field-of-view
-matching. Both span zero, so the point-estimate read of (ii-a) is
+seed-and-patient one: the deciding contrast
+$\piabmil{}-\max(\mathrm{B2},\mathrm{B3})$ is $+0.031$ natively and
+$+0.062$ under field-of-view matching (B3 edges B2 in both), and
+$\piabmil{}-\mathrm{B2}$ is $+0.032$ with a $2000$-sample paired-bootstrap
+$95\%$ CI of $-0.041$ to $+0.102$ natively, and $+0.073$ ($-0.038$ to
+$+0.174$) under field-of-view matching. Both span zero, so the point-estimate read of (ii-a) is
 withheld. Clearing the $n_+\!=\!32$ estimation floor says a model can be
 \emph{fitted}; resolving a contrast between two fitted conditions is a
 stricter demand, because what must exceed sampling error is the
@@ -976,7 +978,7 @@ $0.727$ and $0.729$ and is Conclusive under both protocols, and no
 other gene is.
 This is a population-level signal-presence flag, \emph{not} a
 per-slide confidence threshold; the per-slide $P$-value (the
-softmax-normalised mutation probability of the gene-specific head)
+sigmoid output of the gene-specific head)
 is reported independently and inherits the calibration of the
 condition that produces it.
 

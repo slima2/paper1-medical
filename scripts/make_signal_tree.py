@@ -118,13 +118,13 @@ for x0, x1, edge, fk, dash, head, sub in REG:
 # ---------------------------------------------------------------- sub-mechanisms
 SUB = [
     (30.5, 42.0, GREY, "grey", True, "(ii-a) additive",
-     "concat fusion suffices;\nthis is the cell glioma\n1p/19q occupies"),
+     "concat fusion suffices;\ndetected only when\nplanted (Suppl. Note 7)"),
     (44.0, 55.5, GREY, "grey", True, "(ii-b) non-additive",
      "synergy: FC > PI and\n$I_{jk}>0$ on a stratum"),
     (59.5, 71.5, RED, "red", False, "label-space\nmismatch",
      "encoder sees it,\nvocabulary cannot name it"),
     (73.0, 84.5, RED, "red", False, "null below\nthe regime",
-     "invisible to the vocabulary\n$\\it{and}$ to the encoder"),
+     "invisible to the vocabulary\n$\\it{and}$ to CTransPath"),
     (86.0, 97.5, RED, "red", False, "collapse\nto prior",
      "too few positives to\nestimate anything"),
 ]
@@ -172,14 +172,14 @@ gene_box(86.0, 97.5, "RBM10", RED, "red", "$n_+$ = 30 $<$ 32,\nthe estimation "
          "floor", parent=91.75)
 
 # ---------------------------------------------------------------- verdict
-txt(50, 33.0, "Cohort verdict   (Hosmer$-$Lemeshow gate, AUROC threshold 0.70)",
+txt(50, 33.0, "Cohort verdict   (mean AUROC over five seeds, threshold 0.70)",
     size=9, weight="bold")
 
 box(2.5, 30.0, 19.5, 30.0, GREY, "#fafafa", dashed=True)
 txt(16.25, 27.6, "Conclusive   (AUROC $\\geq$ 0.70)", size=8.5, weight="bold",
     color=GREY)
 txt(16.25, 24.4, "none", size=10, weight="bold", color=GREY, style="italic")
-txt(16.25, 21.4, "the box was populated before the\ncohort was corrected",
+txt(16.25, 21.4, "no target under CTransPath;\nTP53 under UNI2-h (0.727 / 0.729)",
     size=6.2, color=GREY, style="italic")
 
 box(33.0, 97.5, 19.5, 30.0, "#3c4043", "#f1f3f4")
@@ -194,7 +194,7 @@ txt(65.25, 21.4, "all six targets, under both split protocols", size=6.8,
 # ---------------------------------------------------------------- footnote
 txt(50, 14.0,
     "Values are pooled out-of-fold AUROC, mean over five seeds "
-    "(tab_mutation_luad, patient-preserved panel). B2 = ABMIL on embeddings; "
+    "(main Table 2, patient-preserved panel; CTransPath). B2 = ABMIL on embeddings; "
     "B3 = ABMIL on patterns;\nPI = concat fusion; FC = 2-additive Choquet. "
     "The contrasts that resolve are B3$-$B2 on TP53, EGFR and STK11, and "
     "FC$-$B2 on EGFR, which is negative;\nno other fusion contrast resolves, "

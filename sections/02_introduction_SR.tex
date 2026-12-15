@@ -113,8 +113,8 @@ adenocarcinoma features at the same cohort size, both of its forms were
 detected on every seed (Supplementary Note~7).
 
 We build the instrument on lung adenocarcinoma (LUAD). The six ANORAK
-growth patterns\cite{anorak2024} supply the vocabulary and a pathology
-foundation model, \ctranspath{},\cite{wang2022ctranspath} the encoder.
+growth patterns\cite{anorak2024} supply the vocabulary, and the encoder
+is \ctranspath{},\cite{wang2022ctranspath} a pathology foundation model.
 The same procedure then runs unchanged on glioma MRI with the VASARI
 terminology\cite{gutman2013vasari} and on the electrocardiogram with the
 graded diagnostic statements of PTB-XL.\cite{wagner2020ptbxl} Finally,
@@ -145,13 +145,16 @@ verdict and the reason behind it, not a cohort mean.
   vocabulary is the six ANORAK growth patterns, is mapped by a
   multiple-instance translator onto a \emph{target} domain of somatic
   driver mutations; the per-target \auroc{} measures translational
-  faithfulness averaged over the cohort. \textbf{b}, The two channels the
-  aggregator receives. The morphology channel carries \ctranspath{} tile
-  embeddings $\mathbf{e}_i$ into a gated-attention aggregator; the
-  composition channel carries the $6$-d fuzzy pattern probabilities
-  $\mathbf{p}_i$ into a $2$-additive Choquet integral. Alone they are the
-  single-channel conditions B2 and B3; \piabmil{} concatenates them per
-  tile, and \fcmil{} keeps them disjoint until the classifier head, which
+  faithfulness averaged over the cohort. The values shown are the
+  encoder-only condition under patient-preserved folds
+  (\cref{tab:mutation_luad_resultssec}); all six are Inconclusive and no
+  regime is assigned. \textbf{b}, The four conditions and the two channels
+  they read: \ctranspath{} tile embeddings $\mathbf{e}_i$ and the $6$-d
+  fuzzy pattern probabilities $\mathbf{p}_i$. B2 and B3 apply gated
+  attention to one channel each; \piabmil{} concatenates them per tile;
+  \fcmil{} adds to the B2 branch a $2$-additive Choquet integral over the
+  slide's calibrated pattern memberships and keeps the two channels
+  disjoint until the classifier head, which
   is what makes \cref{eq:pid} well posed as a statement about two sources:
   in the single-channel conditions neither channel can route information
   through the other, so an empty pattern-side atom cannot be an artefact
