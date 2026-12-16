@@ -20,8 +20,8 @@
 \crefalias{figure}{suppfigure}
 \crefalias{table}{supptable}
 
-\noindent\textbf{Contents.} Supplementary Figs.~S1--S20; Supplementary
-Tables~S1--S11; Supplementary Notes~1--8 (extended protocol for the two
+\noindent\textbf{Contents.} Supplementary Figs.~S1--S25; Supplementary
+Tables~S1--S6; Supplementary Notes~1--8 (extended protocol for the two
 additional modalities, including the glioma pilot and the MGMT
 full-power null; position against the published mutation-prediction
 literature; relation to prior information-decomposition work; levels
@@ -31,13 +31,12 @@ benchmark on the LUAD features; the encoder ablation with UNI2-h). Equation, fig
 without the S prefix refer to the main article.
 
 \clearpage
-% ======================================================================
-\section*{Supplementary Figures}
-% ======================================================================
+\phantomsection\pdfbookmark[1]{Supplementary Figures}{suppfigs}
 
 % --- Supplementary Fig. 1: the LUAD signal tree (demoted from the main
 % text: every LUAD regime read is directional and unadjudicated) ---
-\begin{figure}[htbp]
+\begin{figure}[tp]
+  {\noindent\Large\bfseries Supplementary Figures\par}\vspace{10pt}
   \centering
   \includegraphics[width=\linewidth]{signal_tree}
   \caption{\textbf{Where the mutation signal lives, gene by gene: the
@@ -502,14 +501,124 @@ under the corrected heads one does, and it is a loss.}
 \label{tab:p1_semisynthetic}
 \end{figure}
 
+% --- exact-value records of the main figures, drawn as annotated matrices ---
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{sfig_luad_levels}
+\caption{\textbf{Mutation prediction on $458$ TCGA-LUAD slides from
+$444$ patients, five seeds, two outer protocols.} Pooled out-of-fold
+\auroc{}, mean $\pm$ SD across seeds, under nested cross-validation.
+B2~$=$~\abmil{} on \ctranspath{} embeddings (the ceiling baseline);
+B3~$=$~\abmil{} on pattern probabilities only; PI~$=$~\piabmil{} concat
+fusion; FC~$=$~\fcmil{} $2$-additive Choquet. Best per gene in bold.
+The B3$-$B2 row gives the hierarchical bootstrap interval over seeds and
+patients, site-clustered in \textbf{b}; an outline marks the genes on
+which it excludes zero: \textit{TP53}, \textit{EGFR} and \textit{STK11}
+in \textbf{a}, and only \textit{TP53} and \textit{EGFR} in \textbf{b},
+where the \textit{STK11} interval reaches $+0.001$. One fusion contrast
+also resolves, and against the aggregator: \fcmil{}$-$B2 on
+\textit{EGFR} in \textbf{a} is $-0.062$ $[-0.117,\,-0.003]$. No other
+fusion contrast (\piabmil{}$-$B2, \fcmil{}$-$B2,
+\fcmil{}$-$\piabmil{}) resolves on any gene under either protocol, and
+no equivalence is established either, at the $\pm0.02$ margin the
+regime reads require (\cref{tab:luad_contrasts,tab:threshold_sensitivity}).}
+\label{tab:mutation_luad_resultssec}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{sfig_luad_contrasts}
+\caption{\textbf{Every contrast the regime rule reads, with its
+interval.} For each gene and outer protocol, the four between-condition
+contrasts of the noise-aware rule (Methods): \piabmil{}$-$B2 decides
+additive complementarity (ii-a), and equals the rule's
+\piabmil{}$-\max(\mathrm{B2},\mathrm{B3})$ in every cell where B2 leads,
+eleven of twelve; \fcmil{}$-$B2 together with
+\piabmil{}$-$B2 must fall inside $\pm0.02$ for an equivalence read of
+regime (i) or (iii); \fcmil{}$-$\piabmil{} decides the non-additive
+sub-form (ii-b); and B3$-$B2 measures what the vocabulary omits. Each
+cell gives the pooled out-of-fold point contrast, its $95\%$
+hierarchical-bootstrap interval over seeds and patients ($2{,}000$
+draws; site-clustered in \textbf{b}), and the number of the five seeds
+on which the point contrast is positive. A black outline and bold type mark an interval
+excluding zero; an interval inside the $\pm0.02$ equivalence margin would
+be labelled as such, and no cell earns the label. The colour encodes the
+point contrast. Of $48$
+contrasts, six exclude zero: the five B3$-$B2 cells, and
+\fcmil{}$-$B2 on \textit{EGFR} under patient-preserved folds, which is
+negative. No contrast is equivalent to zero, which is why
+every LUAD regime read is reported as directional and unadjudicated.
+Values come from the same bootstrap output as the B3$-$B2 row of
+\cref{tab:mutation_luad_resultssec}.}
+\label{tab:luad_contrasts}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{sfig_e4_uni2h}
+\caption{\textbf{A stronger encoder raises the level and leaves the
+width.} Supplementary Note~8. The four conditions of
+\cref{tab:mutation_luad_resultssec} re-run with UNI2-h in place of
+\ctranspath{}, everything else fixed: tiles, pattern channel, labels,
+outer and inner folds, seeds and runner. \textbf{a}, seed-mean pooled
+out-of-fold \auroc{} of the encoder baseline B2 and of the best of the
+four conditions (named in small type) under each encoder (CTP,
+\ctranspath{}; UNI, UNI2-h). B3 does not use the encoder and reproduces
+to the last digit in all $60$ seed-level units, which is the check
+that nothing else moved. \textbf{b}, the $48$ contrasts of the regime
+rule under UNI2-h, hierarchical bootstrap over seeds and patients
+($2{,}000$ draws; site-clustered under site-preserved folds), in the
+format of \cref{tab:luad_contrasts}: point contrast, $95\%$ interval,
+seeds of five with a positive point contrast; an outline marks an
+interval excluding zero (in \textbf{a}, a level reaching $0.70$), and no
+interval lies inside the $\pm0.02$ margin.}
+\label{tab:e4_uni2h}
+\end{figure}
+{\footnotesize\noindent\textit{Notes.} \input{tables/notes_e4_uni2h}\par}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{sfig_crossdomain_levels}
+\caption{\textbf{The procedure run unchanged in two further modalities
+and across cohorts.} Glioma MRI to MGMT
+promoter methylation with the VASARI vocabulary: the verdict is resolved
+at full power and the regime is read from levels.
+Electrocardiogram to physiological
+state with the graded SCP-ECG statements: the one cohort in which the
+equivalence condition of the rule is met. Cohort transfer from
+TCGA-LUAD to CPTAC-LUAD. Only the vocabulary and the encoder change
+between the glioma and electrocardiogram rows, and only the cohort in the
+CPTAC rows; the four conditions, the directional regime rule and the
+Conclusive/Inconclusive threshold are identical throughout, which is the
+precise sense in which the procedure rather than the model transfers.
+The contrasts from which the regimes are read are
+\cref{tab:crossdomain_contrasts}.}
+\label{tab:crossdomain_merged}
+\end{figure}
+{\footnotesize\noindent\textit{Notes.} \input{tables/notes_crossdomain_merged}\par}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{sfig_crossdomain_contrasts}
+\caption{\textbf{Every contrast the regime rule reads in the cross-domain
+arms, with its interval.} The counterpart of \cref{tab:luad_contrasts}
+for the three full-power targets of \cref{tab:crossdomain_merged}:
+MGMT, where no contrast resolves and the regime is read from
+levels; sex and age from the electrocardiogram,
+where both fusion-versus-encoder contrasts fall inside the $\pm0.02$
+equivalence margin and regime~(i) is adjudicated.}
+\label{tab:crossdomain_contrasts}
+\end{figure}
+{\footnotesize\noindent\textit{Notes.} \input{tables/notes_crossdomain_contrasts}\par}
+
+
 \FloatBarrier
 \clearpage
-% ======================================================================
-\section*{Supplementary Tables}
-% ======================================================================
+\phantomsection\pdfbookmark[1]{Supplementary Tables}{supptabs}
 
 % --- Supplementary Table 1 ---
-\begin{table}[htbp]
+\begin{table}[tp]
+{\noindent\Large\bfseries Supplementary Tables\par}\vspace{10pt}
 \centering
 \input{tables/tab_levels_of_analysis}
 \caption{\textbf{The four levels of analysis, the quantities estimated at
@@ -598,115 +707,6 @@ or a single instance change.}
 \label{tab:levels_crossdomain}
 \end{table}
 
-
-
-% --- Supplementary Table: the encoder ablation (Note 8) ---
-\begin{table}[htbp]
-\centering
-\input{tables/tab_e4_uni2h}
-\caption{\textbf{A stronger encoder raises the level and leaves the
-width.} Supplementary Note~8. The four conditions of
-\cref{tab:mutation_luad_resultssec} re-run with UNI2-h in place of
-\ctranspath{}, everything else fixed: tiles, pattern channel, labels,
-outer and inner folds, seeds and runner. \textbf{a}, seed-mean pooled
-out-of-fold \auroc{} of the encoder baseline B2 and of the best of the
-four conditions (named in small type) under each encoder (CTP,
-\ctranspath{}; UNI, UNI2-h). B3 does not use the encoder and reproduces
-to the last digit in all $60$ seed-level units, which is the check
-that nothing else moved. \textbf{b}, the $48$ contrasts of the regime
-rule under UNI2-h, hierarchical bootstrap over seeds and patients
-($2{,}000$ draws; site-clustered under site-preserved folds), in the
-format of \cref{tab:luad_contrasts}: point contrast, $95\%$ interval,
-seeds of five with a positive point contrast; bold marks an interval
-excluding zero, and none lies inside the $\pm0.02$ margin.}
-\label{tab:e4_uni2h}
-\end{table}
-
-% --- Supplementary Table: moved from the main text (now shown as a figure) ---
-\begin{table}[htbp]
-\centering
-\input{tables/tab_mutation_luad}
-\caption{\textbf{Mutation prediction on $458$ TCGA-LUAD slides from
-$444$ patients, five seeds, two outer protocols.} Pooled out-of-fold
-\auroc{}, mean $\pm$ SD across seeds, under nested cross-validation.
-B2~$=$~\abmil{} on \ctranspath{} embeddings (the ceiling baseline);
-B3~$=$~\abmil{} on pattern probabilities only; PI~$=$~\piabmil{} concat
-fusion; FC~$=$~\fcmil{} $2$-additive Choquet. Best per gene in bold.
-The B3$-$B2 rows give the hierarchical bootstrap interval over seeds and
-patients, site-clustered in \textbf{b}; bold marks the genes on
-which it excludes zero: \textit{TP53}, \textit{EGFR} and \textit{STK11}
-in \textbf{a}, and only \textit{TP53} and \textit{EGFR} in \textbf{b},
-where the \textit{STK11} interval reaches $+0.001$. One fusion contrast
-also resolves, and against the aggregator: \fcmil{}$-$B2 on
-\textit{EGFR} in \textbf{a} is $-0.062$ $[-0.117,\,-0.003]$. No other
-fusion contrast (\piabmil{}$-$B2, \fcmil{}$-$B2,
-\fcmil{}$-$\piabmil{}) resolves on any gene under either protocol, and
-no equivalence is established either, at the $\pm0.02$ margin the
-regime reads require (\cref{tab:luad_contrasts,tab:threshold_sensitivity}).}
-\label{tab:mutation_luad_resultssec}
-\end{table}
-
-% --- Supplementary Table: moved from the main text (now shown as a figure) ---
-\begin{table}[htbp]
-\centering
-\input{tables/tab_luad_contrasts}
-\caption{\textbf{Every contrast the regime rule reads, with its
-interval.} For each gene and outer protocol, the four between-condition
-contrasts of the noise-aware rule (Methods): \piabmil{}$-$B2 decides
-additive complementarity (ii-a), and equals the rule's
-\piabmil{}$-\max(\mathrm{B2},\mathrm{B3})$ in every cell where B2 leads,
-eleven of twelve; \fcmil{}$-$B2 together with
-\piabmil{}$-$B2 must fall inside $\pm0.02$ for an equivalence read of
-regime (i) or (iii); \fcmil{}$-$\piabmil{} decides the non-additive
-sub-form (ii-b); and B3$-$B2 measures what the vocabulary omits. Each
-cell gives the pooled out-of-fold point contrast, its $95\%$
-hierarchical-bootstrap interval over seeds and patients ($2{,}000$
-draws; site-clustered in \textbf{b}), and the number of the five seeds
-on which the point contrast is positive. Bold marks an interval
-excluding zero; a superscript $\approx$ would mark an interval inside
-the $\pm0.02$ equivalence margin, and no cell earns one. Of $48$
-contrasts, six exclude zero: the five B3$-$B2 cells, and
-\fcmil{}$-$B2 on \textit{EGFR} under patient-preserved folds, which is
-negative. No contrast is equivalent to zero, which is why
-every LUAD regime read is reported as directional and unadjudicated.
-Generated from the same bootstrap output as the B3$-$B2 rows of
-\cref{tab:mutation_luad_resultssec}.}
-\label{tab:luad_contrasts}
-\end{table}
-
-% --- Supplementary Table: moved from the main text (now shown as a figure) ---
-\begin{table}[htbp]
-\centering
-\input{tables/tab_crossdomain_merged_SR}
-\caption{\textbf{The procedure run unchanged in two further modalities
-and across cohorts.} \textbf{a}, Glioma MRI to MGMT
-promoter methylation with the VASARI vocabulary: the verdict is resolved
-at full power and the regime is read from levels.
-\textbf{b}, Electrocardiogram to physiological
-state with the graded SCP-ECG statements: the one cohort in which the
-equivalence condition of the rule is met. \textbf{c}, Cohort transfer from
-TCGA-LUAD to CPTAC-LUAD. Only the vocabulary and the encoder change
-between panels \textbf{a} and \textbf{b}, and only the cohort in \textbf{c}; the four conditions, the directional regime rule and the
-Conclusive/Inconclusive threshold are identical throughout, which is the
-precise sense in which the procedure rather than the model transfers.
-The contrasts from which the regimes are read are
-\cref{tab:crossdomain_contrasts}.}
-\label{tab:crossdomain_merged}
-\end{table}
-
-% --- Supplementary Table: moved from the main text (now shown as a figure) ---
-\begin{table}[htbp]
-\centering
-\input{tables/tab_crossdomain_contrasts_SR}
-\caption{\textbf{Every contrast the regime rule reads in the cross-domain
-arms, with its interval.} The counterpart of \cref{tab:luad_contrasts}
-for the three full-power targets of \cref{tab:crossdomain_merged}:
-\textbf{a}, MGMT, where no contrast resolves and the regime is read from
-levels; \textbf{b}, \textbf{c}, sex and age from the electrocardiogram,
-where both fusion-versus-encoder contrasts fall inside the $\pm0.02$
-equivalence margin and regime~(i) is adjudicated.}
-\label{tab:crossdomain_contrasts}
-\end{table}
 
 
 \FloatBarrier

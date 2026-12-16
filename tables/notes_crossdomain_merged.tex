@@ -1,0 +1,33 @@
+% Notes to the Supplementary figure that replaced tables/tab_crossdomain_merged_SR.tex.
+MGMT and ECG rows: pooled out-of-fold $\auroc$ over five patient-disjoint
+folds and five seeds, with its $95\%$ hierarchical bootstrap interval
+($2{,}000$ draws resampling seeds and then patients, as in LUAD; for the ECG
+all records of a resampled patient travel together). Conditions as in LUAD:
+$\mathrm{B2}$ encoder only, $\mathrm{B3}$ source vocabulary only,
+$\mathrm{PI}$ concat fusion, $\mathrm{FC}$ encoder $+$ $2$-additive Choquet
+over the vocabulary; best per target in bold. The verdict thresholds the
+level at $0.70$; the regime is read from the between-condition contrasts of
+\cref{tab:crossdomain_contrasts}, never from the largest value.
+MGMT is scored on the balanced BraTS~2021 cohort (about $52\%$ methylated).
+The verdict is resolved at full power: the upper bound of the best condition
+($0.59$) lies below $0.70$. The regime is the one case read from levels
+rather than from a contrast: every condition, the encoder alone included,
+sits near chance, which is the modality-ceiling form of (iii) (Methods). The
+VASARI channel is propagated from the annotated seed rather than
+expert-scored, so the claim rests on the unconstrained encoder remaining at
+chance, not on the strict empty-atom separation that expert VASARI licenses.
+The $n\!\leq\!63$ TCGA-LGG pilot with expert-scored VASARI (IDH, 1p/19q, sex
+control) is \cref{tab:glioma_domainb}.
+CPTAC rows: $498$ slides from $106$ genotyped CPTAC patients; $95\%$ CI from
+$2{,}000$ patient resamples. The frozen arm applies one transported predictor
+per gene and therefore cannot express a regime, which is a contrast across
+four conditions; it tests the decision function, not the assignment.
+Re-fitting the four conditions inside CPTAC with only the representation
+carried over reaches \textit{TP53} $0.698$ against the TCGA value of $0.661$,
+so the morphology-to-genotype coupling is present in the second cohort and
+the off-the-shelf collapse is a property of the transported decision
+function. The deciding contrast, $\piabmil{}-\max(\mathrm{B2},\mathrm{B3})$,
+is $+0.031$; $\piabmil{}-\mathrm{B2}$ is $+0.032$ with a $95\%$ CI of $-0.041$
+to $+0.102$, which spans zero, so no regime is asserted. Per-gene transfer
+values and the stain-normalisation and field-of-view controls are in
+\cref{tab:cptac_transfer,tab:cptac_refit}.
