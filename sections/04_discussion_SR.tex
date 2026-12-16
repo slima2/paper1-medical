@@ -50,19 +50,20 @@ the slide carries signal, but not in the vocabulary's terms. The
 instrument named the bottleneck, and acting on it moved the gene.
 
 The model that combines patterns non-additively did not win on
-accuracy. Its interaction weights give a pathologist something to
-check, but only as far as the pattern labels hold: on whole slides the
-micropapillary label absorbs most non-tumour tiles (Methods). For
+accuracy. What its interaction weights did provide is reasoning that
+can be checked against what is known, and here the check is
+informative. For
 \textit{KRAS} the published correlates are a single pattern, solid
 growth, and mucinous histology, which the vocabulary does not name;
 lepidic growth goes with \textit{EGFR} instead, and no pattern pair is
 predicted.\cite{rekhtman2013krassolid} The model's two largest positive
 pairs, micropapillary$\times$solid and cribriform$\times$micropapillary,
 swap places between fold protocols, and neither gains where it is
-present (\cref{fig:encoder_kras}c). We report this rather than the
+present (\cref{fig:encoder_kras}c), so the model itself shows that no
+pair is a synergy. We report this rather than the
 largest cell of
-\cref{tab:luad_contrasts} on purpose. The $0.025$ gain of
-\fcmil{} over \piabmil{} on \textit{KEAP1}, for example, is the size of
+\cref{tab:luad_contrasts}: the $0.025$ gain of
+\fcmil{} over \piabmil{} on \textit{KEAP1} is the size of
 difference the literature reports as a finding, and the bootstrap does
 not support it. A model that states where the slide cannot answer is
 more useful than one that hides it.\cite{rudin2019stop}
