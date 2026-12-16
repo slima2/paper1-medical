@@ -1,0 +1,56 @@
+% Notes to the Supplementary figure that replaced tables/tab_controls.tex
+% (moved verbatim from that table's footnote block).
+Pooled out-of-fold \auroc{}, three seeds, both protocols. B2 and B3 are
+the conditions of \cref{tab:mutation_luad_resultssec}. Labels are
+permuted at the patient level, so a slide never carries a label drawn
+from its own patient. The tumour-versus-normal
+arm scores $506$ patients, the $444$ of the main cohort against the
+$62$ solid-tissue-normal sections excluded from it (Methods), and no
+patient contributes to both classes, so the patient-level pooling is the
+same operation as for every other target. All other targets score the $444$.
+\par\medskip
+\emph{The negative control passes.} All four permuted-label read-outs lie within
+$0.019$ of chance, and every one contains $0.5$ in its analytic
+$95\%$ interval. Nothing in the protocol manufactures discrimination.
+\par\medskip
+\emph{The positive control passes, on both channels.} Tumour versus
+normal reaches $0.976$ patient-preserved (analytic $95\%$ CI
+$0.965$--$0.988$, $81$ standard errors from chance) and $0.968$
+site-preserved. This is the control that establishes the pipeline
+learns, and it was chosen because it is the one discrimination H\&E is
+certain to support, so a failure here would have been unambiguous. The
+pattern channel clears chance too, at $0.800$ ($0.752$--$0.848$) and
+$0.763$: the ANORAK head is functional, which forecloses the reading
+that its near-chance mutation values in
+\cref{tab:mutation_luad_resultssec} reflect a broken classifier rather
+than an absent signal. Neither number licenses any inference about
+mutation prediction. A cohort where the intended target is separable at
+$0.98$ and \textit{TP53} stops at $0.66$ is a cohort in which the
+machinery works and the target is hard, which is precisely the
+distinction the controls exist to draw.
+\par\medskip
+\emph{\textit{TP53} replicates the main arm.} At $0.672$
+patient-preserved it sits $0.011$ from the five-seed estimate of
+\cref{tab:mutation_luad_resultssec} ($0.661\pm0.033$), and
+site-preserved the gap is $0.005$ ($0.645$ vs.\ $0.640$). Three seeds
+run for a different purpose therefore reproduce the main arm. We report
+this as replication rather than as evidence that the pipeline learns,
+which would use the measurement to certify the instrument that produced
+it; the tumour arm carries that burden instead.
+\par\medskip
+\emph{The sex control is uninformative, and we say so.} Patient sex was
+prespecified before the tumour arm existed, on the expectation that it
+is recoverable from H\&E. It is not, here: $0.539$
+($0.485$--$0.593$, $p\!=\!0.15$) on the embedding channel and $0.494$ on
+the pattern channel, with the site-preserved arm lower still. The design
+cannot settle this either way: at $n_+\!=\!238$ the smallest deviation
+from chance it resolves at $80\%$ power is $0.077$, so any true sex
+effect below $0.577$ was always going to return this result. It is
+therefore neither passed nor failed but underpowered, which is the same
+verdict this paper issues on the aggregator gains of
+\cref{tab:literature_power_audit} and we see no principled reason to
+exempt ourselves from it. One inference does survive: because sex is not
+recoverable from these embeddings at this scale, the \textit{TP53} and
+\textit{EGFR} signal in \cref{tab:mutation_luad_resultssec} cannot be a
+demographic shortcut. A control that fails to establish what it was
+chosen to establish can still exclude something else.

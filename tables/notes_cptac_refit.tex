@@ -1,0 +1,28 @@
+% Notes to the Supplementary figure that replaced tables/tab_cptac_refit.tex
+% (moved verbatim from that table's footnote block).
+Pooled out-of-fold AUROC over $5$ patient-disjoint folds on the $106$
+genotyped CPTAC patients ($498$ slides). Only the \emph{representation} is
+carried over from TCGA; the aggregation conditions are re-fitted inside CPTAC,
+which is the comparison the frozen-pipeline test of \cref{tab:cptac_transfer}
+cannot make. The native arm reaches $0.698$ against the TCGA value of $0.661$,
+and its encoder-only baseline ($0.665$) lands within $0.004$ of the TCGA
+encoder-only baseline ($0.661$). The morphology-to-genotype coupling for
+\textit{TP53} is therefore present in CPTAC at fully comparable strength (if
+anything marginally stronger) and the off-the-shelf collapse to $0.53$ is a
+property of the transported decision function, not of the encoder or of the
+tissue.
+The FOV-matched arm (open circles) is a negative control for the
+scanner-magnification account (TCGA-LUAD is $76.4\%$ $40\times$, CPTAC-LUAD
+$98.6\%$ $20\times$): matching the physical field of view lowers every
+condition and inflates fold-to-fold spread (B2 ranges $0.373$--$0.918$ across
+folds, against $0.587$--$0.791$ natively), so scale mismatch is not the
+mechanism, though the centre-crop is itself lossy and the arm is not evidence
+in the opposite direction either.
+Regime adjudication follows the noise-aware rule of the Methods: the deciding
+contrast $\piabmil{}-\max(\mathrm{B2},\mathrm{B3})$ is $+0.031$ natively and
+$+0.062$ FOV-matched (B3 edges B2 in both); $\piabmil{}-\mathrm{B2}$, shown
+above, has a $2000$-sample paired-bootstrap $95\%$ CI of $-0.041$ to $+0.102$ natively and $-0.038$ to $+0.174$
+FOV-matched. Both span zero, so the point-estimate read of (ii-a) is
+\emph{not} separable from noise and no regime is asserted; the cohort neither
+confirms nor contradicts the directional TCGA expectation of~(i), which
+was itself never assigned.

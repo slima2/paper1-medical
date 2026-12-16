@@ -1,0 +1,27 @@
+% Notes to the Supplementary figure that replaced tables/tab_kras_coactivation.tex
+% (moved verbatim from that table's footnote block).
+Terciles of patient-level lepidic$\,\times\,$solid co-activation, defined as
+$\min(f_{\text{lep}}, f_{\text{sol}})$ over the slide's hard pattern
+assignment and averaged across a patient's slides
+($n\!=\!444$ patients, $458$ slides). The cut uses only the ANORAK pattern
+head, so it is independent of every mutation-side quantity reported here and
+cannot have been chosen to favour the contrast. Strata are disjoint in
+co-activation range (low ends at $0.0028$, mid begins at $0.0028$, high begins
+at $0.0098$) and disjoint in patients, so the two bootstrap distributions in
+the high${-}$low difference are independent and their elementwise difference is a valid
+interval for the difference.
+Regime~(ii-b) predicts that FC${-}$PI grows with co-activation. It does not.
+None of the six stratum intervals excludes zero, and the high${-}$low
+difference is $-0.024$ patient-preserved against ${+}0.025$ site-preserved:
+the two protocols disagree in sign, which is what a null looks like and not
+what an effect too small to resolve looks like, since a real effect would at
+least agree on direction. In the high tercile, where the premise should hold
+best, FC${-}$PI is $-0.028$ and $-0.003$. The design could only have
+resolved a difference of $0.135$ ($0.165$ under site preservation) at
+$80\%$ power, so this is a bounded null and not a refutation
+(\cref{tab:design_power}).
+The stratifying variable is itself associated with the target, co-activation
+alone predicts KRAS at $\auroc\!=\!0.582$ $[0.522,\,0.641]$, with prevalence
+rising monotonically across terciles (risk ratio high\,vs\,low $1.48$
+$[1.02,\,2.17]$, Cochran--Armitage $p\!=\!0.038$), so the null concerns the
+aggregator, not the morphology.

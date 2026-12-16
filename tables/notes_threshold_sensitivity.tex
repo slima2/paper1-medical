@@ -1,0 +1,56 @@
+% Notes to the Supplementary figure that replaced tables/tab_threshold_sensitivity.tex
+% (moved verbatim from that table's footnote block).
+Two parameters carry every categorical claim in this paper and neither is
+estimated: the Conclusive cut of \cref{eq:conclusive_verdict} and the
+equivalence margin $\delta$ gating regimes~(i) and~(iii). Both are swept here.
+Reproduced by \texttt{scripts/threshold\_sensitivity.py}.
+\par\medskip
+\textbf{a}, ``both'' means the gene clears the cut under both protocols,
+``pat.\ only'' and ``site only'' under the one named. Under \ctranspath{} no
+target is Conclusive at the default $0.70$ or at $0.75$; at $0.65$ a single target
+clears, and on one protocol only; at $0.60$, below the conventional band for
+acceptable discrimination\cite{hosmer2000applied}, two clear, \textit{TP53}
+under both protocols and \textit{STK11} under one. The
+central negative result is a property of the estimates under this encoder,
+not of the threshold: under UNI2-h \textit{TP53} clears $0.70$ on both
+protocols ($0.727$ / $0.729$, \cref{tab:e4_uni2h}).
+\par\medskip
+\textbf{b}, equivalence is established at margin $\delta$ when \emph{both}
+gating intervals satisfy $\max(|\mathrm{ci}_{\mathrm{lo}}|,
+|\mathrm{ci}_{\mathrm{hi}}|)\!\leq\!\delta$; ``binding'' is the larger of the
+two, so it is the smallest margin at which that cell would be declared. No
+cell is established at $\delta\!\in\!\{.01,.02\}$, so nothing moves at or
+below the default. One cell appears at $\delta=.03$, \textit{TP53}
+site-preserved ($.029$), and a second at $\delta=.05$, \textit{TP53}
+patient-preserved ($.044$); both relaxations buy the same gene, the one whose
+saturation read the main text already reports as directional. We treat
+neither as a live alternative, on the same grounds that fix the margin in the
+first place: $\delta=.03$ is already above the median aggregator gain in the
+audited literature ($.016$) and $\delta=.05$ exceeds its largest ($.046$,
+\cref{tab:literature_power_audit}), so either would certify as equivalent a
+difference this field reports as real. Within the range the literature makes
+defensible, no equivalence is established and the regime reads do not move.
+\par\medskip
+\textbf{c}, the number of patients at which the default margin would become
+certifiable for that gene and protocol, with the present point estimates
+held fixed and the interval shrinking as $\sqrt{444/n}$:
+$|\text{point}| + \text{half-width}\sqrt{444/n} \leq .02$, taking the larger
+requirement of the two gating contrasts (\cref{eq:equivalence_n}, Methods, with a worked example). It is the cohort needed to \emph{decide} whether fusion adds
+anything to the encoder, not a cohort at which the \auroc{} would rise;
+the size at which a conditional (ii-b) gain of a stipulated magnitude would
+be detectable is \cref{tab:design_power}. \emph{never} marks the five cells whose point estimate already lies
+outside $\pm.02$ on one of the two gating contrasts (\textit{EGFR} patient-preserved,
+$\mathrm{FC}-\mathrm{B2}=-.062$, and site-preserved, $-.035$; \textit{KEAP1}
+patient-preserved, $\mathrm{PI}-\mathrm{B2}=-.030$; \textit{STK11}
+site-preserved, $\mathrm{PI}-\mathrm{B2}=-.034$; \textit{RBM10}
+site-preserved, $\mathrm{FC}-\mathrm{B2}=-.060$), where
+fusion is a point-estimate loss rather than a no-op, only the \textit{EGFR}
+patient-preserved $\mathrm{FC}-\mathrm{B2}$ interval excludes zero, and only
+under \ctranspath{} (\cref{tab:e4_uni2h}), so no cohort size certifies
+equivalence and the pre-registered regime label remains unresolved on that
+protocol rather than supported. The seven certifiable cells need $1{,}207$
+to $21{,}382$ patients (median $6{,}684$), the same order as the
+$9{,}000$--$13{,}400$ the
+conditional regime test requires (\cref{tab:design_power}); the framework is
+adjudicable at that scale and not at this one, which is the design statement
+this figure exists to make explicit.

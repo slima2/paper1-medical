@@ -2,7 +2,7 @@
 % Supplementary Information — Scientific Reports build. Compiled as a
 % separate single PDF by supplementary_SR.tex (which supplies the
 % title-and-author first page the journal requires) and \input here.
-% Everything that is not one of the six main display items is
+% Everything that is not one of the five main display items is
 % Supplementary Information: figures, then tables, then notes.
 %
 % Numbering and cross-referencing: items are numbered S1, S2, ... as the
@@ -20,8 +20,8 @@
 \crefalias{figure}{suppfigure}
 \crefalias{table}{supptable}
 
-\noindent\textbf{Contents.} Supplementary Figs.~S1--S7; Supplementary
-Tables~S1--S20; Supplementary Notes~1--8 (extended protocol for the two
+\noindent\textbf{Contents.} Supplementary Figs.~S1--S20; Supplementary
+Tables~S1--S11; Supplementary Notes~1--8 (extended protocol for the two
 additional modalities, including the glioma pilot and the MGMT
 full-power null; position against the published mutation-prediction
 literature; relation to prior information-decomposition work; levels
@@ -74,28 +74,30 @@ without the S prefix refer to the main article.
   \label{fig:signal_tree}
 \end{figure}
 
-% --- Supplementary Fig. 2: the KRAS morphological proxy (demoted from
-% the main text: the conditional synergy test it illustrates is a null) ---
+% --- Supplementary Fig. 2: the KRAS premise beside what was measured
+% (redrawn from data by scripts/make_supp_figures_SR.py) ---
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\linewidth]{kras_lepidic_solid_proxy}
+  \includegraphics[width=\linewidth]{fig_kras_premise}
   \caption{\textbf{The pattern pair the literature predicts for KRAS,
-  and what the fitted measure does with it.} Left, the three
-  components of a KRAS-driven invasive mucinous adenocarcinoma slide
-  (a tumour-cell layer growing along alveoli, dense sheet-like masses,
-  extracellular mucin). Right, what the $6$-d ANORAK vector retains of
-  it: lepidic and solid light up together, and the mucin has no
-  pattern. This is the histological proxy for invasive mucinous
-  adenocarcinoma, the KRAS-enriched subtype,\cite{rekhtman2013krassolid}
-  and therefore the pair a synergy claim on KRAS would have to name. The
-  $2$-additive measure does not name it: it assigns the pair a
-  \emph{negative} index under both cross-validation protocols, $-0.053$
-  and $-0.039$ with all five seeds agreeing in sign, and the pair it does
-  select differs between the two
-  (\cref{tab:kras_interactions}). The figure is retained because the
-  morphological premise is what the conditional test of
-  \cref{tab:kras_coactivation} stratifies on, independently of the
-  measure; that test returns empty at this cohort size.}
+  beside what the cohort and the fitted measure show.} \textbf{a}, the
+  textbook premise, drawn for illustration and not from data: in invasive
+  mucinous adenocarcinoma, the KRAS-enriched
+  subtype,\cite{rekhtman2013krassolid} a tumour-cell layer growing along
+  alveoli (lepidic) co-occurs with dense sheet-like masses (solid), and the
+  extracellular mucin that defines the subtype has no ANORAK pattern. This
+  is the pair a synergy claim on KRAS would have to name. \textbf{b}, what
+  TCGA-LUAD shows. The pair is present in almost every slide, but at
+  fractions far below those of the archetype in panel~a. Its co-activation
+  nevertheless tracks KRAS on its own (\cref{tab:kras_coactivation}), so
+  the morphological premise holds in direction. The $2$-additive measure
+  does not name it: it assigns the pair a \emph{negative} index under both
+  cross-validation protocols, with all five seeds agreeing in sign, and the
+  pair it does select differs between the two
+  (\cref{tab:kras_interactions}). The conditional test, which stratifies on
+  the premise independently of the measure, returns empty at this cohort
+  size (\cref{tab:kras_coactivation}). What fails is the aggregator step,
+  not the morphology.}
   \label{fig:kras_lepidic_solid_proxy}
 \end{figure}
 
@@ -195,7 +197,308 @@ leakage-free.\cite{wagner2020ptbxl}}
 \end{figure}
 
 
+% --- Supplementary Figs. 8 onward: numerical read-outs drawn as figures
+% (scripts/make_supp_figures_SR.py); every plotted value is printed on
+% the figure. Labels keep their tab: prefix so cross-references are stable.
 \FloatBarrier
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{sfig_cptac_transfer}
+\caption{\textbf{Cohort transfer to CPTAC-LUAD: the frozen TCGA-trained
+pipeline applied off-the-shelf} ($498$ slides, $106$ genotyped patients).
+Diamonds, the TCGA value; filled circles with bars, the CPTAC
+patient-level \auroc{} with its $2000$-sample bootstrap $95\%$ CI; open
+circles, the same read-out after Reinhard stain normalisation; crosses,
+the slide-level read-out. Shaded genes fall below the $n_+\!=\!32$
+estimation floor; the TCGA regime of each gene is given in
+\cref{tab:cptac_power}. Read this way the TCGA values do not transfer; the
+verdict, Inconclusive, is unchanged. What fails, however, is the
+transported decision function and not the tissue, so no assignment is
+licensed as near-intrinsic on this evidence, but neither is the coupling
+itself cohort-local. The aggregator and stain-normalisation controls and
+the power caveat are set out below the figure.}
+\label{tab:cptac_transfer}
+\end{figure}
+{\footnotesize\noindent\textit{Notes.} \input{tables/notes_cptac_transfer}\par}
+\medskip
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{sfig_cptac_refit}
+\caption{\textbf{Re-fitting the four conditions inside CPTAC-LUAD, with
+only the representation carried over from TCGA} (\textit{TP53},
+$n_+\!=\!55$). This is the comparison the frozen-pipeline transfer of
+\cref{tab:cptac_transfer} cannot make, and it separates the two readings
+that transfer alone leaves open. \textbf{a}, pooled out-of-fold \auroc{}
+over five patient-disjoint folds, on native tiles (filled) and on tiles
+whose field of view is matched to a $40\times$ TCGA tile (open); the
+dashed lines mark the TCGA value and the Conclusive threshold, and the
+shaded band is the interval of the frozen transfer. \textbf{b}, the
+deciding contrast with its paired-bootstrap $95\%$ CI; the blue band is
+the $\pm0.02$ equivalence margin. The field-of-view control and the regime
+adjudication under the noise-aware rule are set out below the figure.}
+\label{tab:cptac_refit}
+\end{figure}
+{\footnotesize\noindent\textit{Notes.} \input{tables/notes_cptac_refit}\par}
+\medskip
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{sfig_kras_coactivation}
+\caption{\textbf{The conditional test of regime~(ii-b) on KRAS.} If a
+lepidic$\,\times\,$solid synergy were driving the Choquet head, its
+advantage over additive fusion would concentrate where the two patterns
+co-occur. We stratify on that co-occurrence even though the fitted
+measure does not name the pair (\cref{tab:kras_interactions}), because
+it is the hypothesis the pathology literature makes and the one a reader
+would want tested. \textbf{a}, KRAS prevalence across terciles of
+patient-level co-activation ($148$ patients each). \textbf{b}, FC${-}$PI
+per tercile and the high${-}$low difference under both protocols, with
+hierarchical bootstrap $95\%$ intervals; the blue band is the $\pm0.02$
+margin. Cutting the cohort by a model-independent measure of the
+co-occurrence does not reproduce the prediction: the contrast is flat
+across strata and the high${-}$low difference disagrees in sign between
+the two protocols. The stratifying variable is itself associated with
+KRAS (panel~a), so what fails is the aggregator step, not the
+morphological premise.}
+\label{tab:kras_coactivation}
+\end{figure}
+{\footnotesize\noindent\textit{Notes.} \input{tables/notes_kras_coactivation}\par}
+\medskip
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{sfig_kras_interactions}
+\caption{\textbf{The full $2$-additive measure learned on KRAS, under
+both cross-validation protocols and across the five seeds.} All $15$
+pairwise interaction indices (mean $\pm$ SD across seeds), which are
+parameters of the fitted measure and shared by every slide the model
+scores rather than estimated per case. The numbers at the right of each
+panel are the mean index and how many of the five seeds agree on its
+sign, which establishes that what follows is not sampling noise. Orange
+marks the pair the pathology literature predicts for KRAS,
+lepidic$\,\times\,$solid: the measure gives it a negative index, that is
+redundancy rather than synergy, and unanimously so under both protocols.
+Red marks the largest positive index under each protocol, which is what
+the (ii-b) criterion of Methods selects, and it is not the same pair.
+Note how little separates the leading pairs: under the patient-preserved
+protocol the two sit at ${+}.113$ and ${+}.110$, a gap far inside the
+across-seed SD of $.037$, so which one the criterion returns is itself
+arbitrary. An interpretability read-out that names a different
+morphological hypothesis depending on how the folds were drawn does not
+support a structural claim, which is why the KRAS synergy cell is
+reported empty on the premise and not only on the conditional contrast
+of \cref{tab:kras_coactivation}. Reproduced by
+\texttt{scripts/make\_supp\_figures\_SR.py} from the published run.}
+\label{tab:kras_interactions}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{sfig_design_power}
+\caption{\textbf{What cohort size a conditional regime claim requires.}
+Prospective design calculation for the contrast of
+\cref{tab:kras_coactivation}: target effects are stipulated a priori and
+the variance is taken from the hierarchical bootstrap at $n\!=\!444$, so
+this is design guidance rather than post-hoc power on the observed null.
+\textbf{a}, patients, and KRAS-positive patients, required to resolve a
+stipulated high${-}$low difference $\delta$ at two-sided
+$\alpha\!=\!0.05$ and $80\%$ power. \textbf{b}, the smallest $\delta$
+resolvable as the cohort grows; the shaded band is the range of
+aggregator gains reported in the audited literature
+(\cref{tab:literature_power_audit}). At TCGA-LUAD scale only implausibly
+large effects are resolvable, which is why we report the KRAS conditional
+result as a bounded null and why we recommend that interaction-level
+claims be pre-registered against a size target of this kind.}
+\label{tab:design_power}
+\end{figure}
+{\footnotesize\noindent\textit{Notes.} \input{tables/notes_design_power}\par}
+\medskip
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{sfig_literature_power_audit}
+\caption{\textbf{Reported aggregator gains against the resolution of the
+designs that report them.} For each audited claim, the reported gain
+$\Delta$ (circle) and the minimum effect its own design could detect at
+$80\%$ power (MDE, end of the bar); every circle lies short of its bar
+end, that is $\Delta/\mathrm{MDE}\!<\!1$. The last two rows give the MDE
+of this study for its best- and worst-powered gene. The power argument of
+\cref{tab:design_power} is not specific to this cohort. Applying the same
+calculation to published mutation-prediction results, using each study's
+own AUROC and class counts, places every audited gain below the minimum
+effect its design could detect, and none of those studies reports an
+interval or a test. Two independent lines from within the field agree:
+where comparisons are formally tested most are not significant, and the
+same aggregator varies more between reimplementations than any claimed
+improvement.}
+\label{tab:literature_power_audit}
+\end{figure}
+{\footnotesize\noindent\textit{Notes.} \input{tables/notes_literature_power_audit}\par}
+\medskip
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{sfig_controls}
+\caption{\textbf{Control grid: tumour versus normal, permuted labels,
+patient sex and \textit{TP53}, on three seeds under both protocols.}
+Dots, the three seeds; bars, their mean, with mean $\pm$ SD printed at the
+right; the dotted and dashed lines mark chance and the Conclusive
+threshold. The negative control lands on chance everywhere and the
+positive control clears it on both channels, so the low absolute values
+of \cref{tab:mutation_luad_resultssec} are a property of the cohort and
+encoder rather than of a defect in the pipeline. \textit{TP53}
+reproduces the five-seed main arm to within $0.011$, which we report as
+replication rather than as proof of the pipeline, a burden the tumour arm
+now carries instead. The sex control neither passes nor fails: the design
+cannot resolve the effect it was chosen to detect, so it is reported as
+underpowered, the verdict \cref{tab:literature_power_audit} issues on the
+published literature, applied here to ourselves.}
+\label{tab:controls}
+\end{figure}
+{\footnotesize\noindent\textit{Notes.} \input{tables/notes_controls}\par}
+\medskip
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{sfig_mutation_prevalence}
+\caption{Mutation prevalence in the analysable TCGA-LUAD cohort
+($n\!=\!458$ tumour slides from $444$ patients, derived in Methods from
+the $687$-image inventory), with the number of positive slides per gene.
+The verdict per gene is in \cref{tab:viz_folds_methods}.}
+\label{tab:mutation_prevalence}
+\end{figure}
+{\footnotesize\noindent\textit{Notes.} \input{tables/notes_mutation_prevalence}\par}
+\medskip
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{sfig_threshold_sensitivity}
+\caption{\textbf{Sensitivity of every categorical claim to the two free
+thresholds.} The Conclusive cut of \cref{eq:conclusive_verdict} and the
+equivalence margin that gates regimes~(i) and~(iii) are the only two
+parameters in the framework that are set rather than estimated. Both are
+swept here. \textbf{a}, best \auroc{} per gene and protocol against the
+candidate cuts; \textbf{b}, the binding interval bound of the two gating
+contrasts against the candidate margins; \textbf{c}, the cohort at which
+the default margin would become certifiable (log scale). No LUAD target
+is Conclusive at any cut at or above $0.65$ except \textit{TP53} on one
+protocol (\ctranspath{}; Supplementary Note~8 for UNI2-h), and no regime
+read changes over $\delta\!\in\!\{.01,.02\}$; the one cell that would
+become equivalent at $\delta=.03$ and the second at $.05$ are both
+\textit{TP53}, at margins above what the audited literature reports as a
+real gain. At this cohort size the binding constraint is interval width
+rather than the margin: the seven certifiable cells would need
+$1{,}207$ to $21{,}382$ patients (median $6{,}684$) before equivalence
+could be certified at $\pm.02$, and the other five none.}
+\label{tab:threshold_sensitivity}
+\end{figure}
+{\footnotesize\noindent\textit{Notes.} \input{tables/notes_threshold_sensitivity}\par}
+\medskip
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{sfig_cptac_power}
+\caption{Observed positive-set sizes for the six target genes in the
+CPTAC-LUAD cohort-transfer test, from the non-silent mutation frequencies
+in cBioPortal \texttt{luad\_cptac\_2020} ($n\!=\!110$); grey bars fall
+below the floor, and the TCGA-LUAD read of each gene is given at the
+right. These fix, in advance of the imaging read-out, which targets the
+transfer can estimate: in the genotyped-with-imaging subset
+($n\!=\!106$) \textit{TP53} and \textit{EGFR} clear the $n_+\!=\!32$
+floor and \textit{KRAS} sits at it.}
+\label{tab:cptac_power}
+\end{figure}
+{\footnotesize\noindent\textit{Notes.} \input{tables/notes_cptac_power}\par}
+\medskip
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{sfig_glioma_domainb}
+\caption{\textbf{Glioma MRI, full per-condition read-out.} Mean
+\auroc{} $\pm$ SD for the four conditions on the $n\!\leq\!63$ TCGA-LGG
+pilot with expert-scored VASARI (IDH, 1p/19q and a patient-sex control)
+and on the full-power MGMT test on BraTS~2021 ($n\!=\!577$). Only the MGMT
+read-out is a main-text result (panel~(a) of \cref{tab:crossdomain_merged}),
+Inconclusive, with regime~(iii), a modality ceiling, read from the levels.
+The pilot targets are directional reads at a cohort size that cannot
+adjudicate a regime (Supplementary Note~1): the point estimates suggest
+(i) for IDH, (ii-a) for 1p/19q and none for the sex control, and no regime
+is asserted from them.}
+\label{tab:glioma_domainb}
+\end{figure}
+{\footnotesize\noindent\textit{Notes.} \input{tables/notes_glioma_domainb}\par}
+\medskip
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{sfig_p2_ablation}
+\caption{\textbf{Withholding a diagnostic family from the source
+vocabulary, on a cohort where the instrument resolves.} Supplementary
+Note~6. Three families, each run with its statement columns zeroed
+(\emph{ablated}: the test) and intact (\emph{full}: a positive control
+whose label is by construction a function of the vocabulary), five
+seeds, $21{,}799$ records from $18{,}869$ patients, the same protocol
+as panel~(b) of \cref{tab:crossdomain_merged}. \textbf{a}, pooled
+\auroc{} of the four conditions: the vocabulary (B3) beats the encoder in
+five of the six conditions, which is the situation LUAD never presents.
+\textbf{b}, the same decider taken against the encoder alone (circles,
+with $95\%$ intervals) and against the better of the two single channels
+(squares): the first declares additive complementarity on two of the
+three ablated arms, the second withdraws both, because the fusion arm
+trails the vocabulary it was supposed to complement. Interval half-widths
+of $0.003$ to $0.012$ put the $\pm0.02$ equivalence margin (blue band)
+within reach here, which is the regime the design calculation of
+\cref{tab:design_power} predicts at $9{,}000$--$13{,}400$ patients.
+\textbf{c}, the interpretability check the withheld family makes
+possible. Two of the three positive controls name their own family in
+seven of eight of their strongest pairs; no ablated arm names a statement
+that was removed. The empty red bars are the finding: in no positive
+control does a single pair survive all five seeds, while the
+myocardial-infarction ablated arm reproduces all eight, so the fitted
+measure is identified where the task is hard and under-determined where
+the vocabulary saturates. Reproduced by
+\texttt{scripts/make\_supp\_figures\_SR.py}.}
+\label{tab:p2_ablation}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{sfig_p1_semisynthetic}
+\caption{\textbf{Does the rule read regime~(ii) on these features, at
+this $n$, when it is there?} Supplementary Note~7. The real tile
+embeddings and pattern probabilities of the $458$-slide, $444$-patient
+cohort are kept and the label is replaced by one generated from a known
+atom configuration; the four conditions are then trained and adjudicated
+exactly as in \cref{tab:luad_contrasts}. \textbf{a}, per seed, the read
+the rule returns against $\max(\mathrm{B2},\mathrm{B3})$, the outlined
+segment being the read the construction calls for; at the right, pooled
+out-of-fold \auroc{} (mean over seeds). LF, late fusion (the fold-wise
+rank average of the B2 and B3 out-of-fold scores), is a reference, not one
+of the four conditions. For the three configurations with no
+complementary atom the correct answer at $n=444$ is \emph{no read},
+because the equivalence gate of Methods is out of reach at this size, and
+a (ii) there is a false positive. The original heads read the additive
+configuration on two seeds of five and the synergistic one on none; the
+corrected heads read both on every seed, and B2 and B3, which the
+correction does not touch, reproduce to three decimals. The
+first-correction rows record the intermediate version, whose Choquet head
+started at zero and therefore passed no gradient to the fuzzy measure at
+initialisation. \textbf{b}, half-width of the per-seed patient bootstrap
+interval on the two regime-(ii) configurations as the cohort is
+subsampled (grey, the four contrasts; black, their mean), against the
+value the $n^{-1/2}$ rescaling of Methods predicts from the smallest size.
+\textbf{c}, the two fusion-versus-encoder contrasts of
+\cref{tab:luad_contrasts} on the real labels under both head versions,
+hierarchical bootstrap over seeds and patients; black marks an interval
+excluding zero. Under the original heads no fusion contrast resolves;
+under the corrected heads one does, and it is a loss. Reproduced by
+\texttt{scripts/make\_supp\_figures\_SR.py}.}
+\label{tab:p1_semisynthetic}
+\end{figure}
+
+\FloatBarrier
+\clearpage
 % ======================================================================
 \section*{Supplementary Tables}
 % ======================================================================
@@ -242,35 +545,6 @@ Note~2.}
 \label{tab:literature_comparison}
 \end{table}
 
-% --- Supplementary Table 3 ---
-\begin{table}[htbp]
-\centering
-\input{tables/tab_cptac_transfer}
-\caption{\textbf{Cohort transfer to CPTAC-LUAD: the frozen TCGA-trained
-pipeline applied off-the-shelf} ($498$ slides, $106$ genotyped patients).
-Read this way the TCGA values do not transfer; the verdict, Inconclusive,
-is unchanged. What fails, however, is
-the transported decision function and not the tissue, so no assignment is
-licensed as near-intrinsic on this evidence, but neither is the coupling
-itself cohort-local. Per-gene values, the aggregator and
-stain-normalisation controls and the power caveat are set out below the
-table.}
-\label{tab:cptac_transfer}
-\end{table}
-
-% --- Supplementary Table 4 ---
-\begin{table}[htbp]
-\centering
-\input{tables/tab_cptac_refit}
-\caption{\textbf{Re-fitting the four conditions inside CPTAC-LUAD, with
-only the representation carried over from TCGA.} This is the comparison
-the frozen-pipeline transfer of \cref{tab:cptac_transfer} cannot make, and it
-separates the two readings that transfer alone leaves open. The recovered
-values, the field-of-view control and the regime adjudication under the
-noise-aware rule are set out below the table.}
-\label{tab:cptac_refit}
-\end{table}
-
 % --- Supplementary Table 5 ---
 \begin{table}[htbp]
 \centering
@@ -284,118 +558,8 @@ Bertschinger convention.\cite{bertschinger2014unique}}
 \label{tab:atom_operationalization}
 \end{table}
 
-% --- Supplementary Table 6 ---
-\begin{table}[htbp]
-\centering
-\input{tables/tab_kras_coactivation}
-\caption{\textbf{The conditional test of regime~(ii-b) on KRAS.} If a
-lepidic$\,\times\,$solid synergy were driving the Choquet head, its
-advantage over additive fusion would concentrate where the two patterns
-co-occur. We stratify on that co-occurrence even though the fitted
-measure does not name the pair (\cref{tab:kras_interactions}), because
-it is the hypothesis the pathology literature makes and the one a reader
-would want tested. Cutting the cohort by a model-independent measure of
-the co-occurrence does not reproduce the prediction: the contrast is
-flat across strata and the high${-}$low difference disagrees in sign
-between the two protocols. The stratifying variable is itself associated
-with KRAS, so what fails is the aggregator step, not the morphological
-premise.}
-\label{tab:kras_coactivation}
-\end{table}
-
 % --- Supplementary Table: the full KRAS measure (replaces the earlier
 % single-protocol rendering of the same object as a figure) ---
-\begin{table}[htbp]
-\centering
-\input{tables/tab_kras_interactions}
-\caption{\textbf{The full $2$-additive measure learned on KRAS, under
-both cross-validation protocols and across the five seeds.} All $15$
-pairwise interaction indices, which are parameters of the fitted measure
-and shared by every slide the model scores rather than estimated per
-case. Two columns carry the reading. \emph{Seeds} is how many of the
-five agree on the sign, and it establishes that what follows is not
-sampling noise. The pair in italics is the one the pathology
-literature predicts for KRAS, lepidic$\,\times\,$solid: the measure
-gives it a negative index, that is redundancy rather than synergy, and
-unanimously so under both protocols. The pairs marked $\dagger$ are the
-largest positive index under each protocol, which is what the (ii-b)
-criterion of Methods selects, and they are not the same pair. Note how
-little separates them: under the patient-preserved protocol the two sit
-at ${+}.113$ and ${+}.110$, a gap far inside the across-seed SD of
-$.037$, so which one the criterion returns is itself arbitrary. An
-interpretability read-out that names a different morphological
-hypothesis depending on how the folds were drawn does not support a
-structural claim, which is why the KRAS synergy cell is reported empty
-on the premise and not only on the conditional contrast of
-\cref{tab:kras_coactivation}. Reproduced by
-\texttt{scripts/make\_kras\_interactions\_table.py} from the published
-run.}
-\label{tab:kras_interactions}
-\end{table}
-
-% --- Supplementary Table 7 ---
-\begin{table}[htbp]
-\centering
-\input{tables/tab_design_power}
-\caption{\textbf{What cohort size a conditional regime claim requires.}
-Prospective design calculation for the contrast of
-\cref{tab:kras_coactivation}: target effects are stipulated a priori and
-the variance is taken from the hierarchical bootstrap at $n\!=\!444$, so
-this is design guidance rather than post-hoc power on the observed null.
-At TCGA-LUAD scale only implausibly large effects are resolvable, which
-is why we report the KRAS conditional result as a bounded null and why
-we recommend that interaction-level claims be pre-registered against a
-size target of this kind.}
-\label{tab:design_power}
-\end{table}
-
-% --- Supplementary Table 8 ---
-\begin{table}[htbp]
-\centering
-\input{tables/tab_literature_power_audit}
-\caption{\textbf{Reported aggregator gains against the resolution of the
-designs that report them.} The power argument of
-\cref{tab:design_power} is not specific to this cohort. Applying the same
-calculation to published mutation-prediction results, using each study's own
-AUROC and class counts, places every audited gain below the minimum effect
-its design could detect, and none of those studies reports an interval or a
-test. Two independent lines from within the field agree: where comparisons
-are formally tested most are not significant, and the same aggregator varies
-more between reimplementations than any claimed improvement.}
-\label{tab:literature_power_audit}
-\end{table}
-
-% --- Supplementary Table 9 ---
-\begin{table}[htbp]
-\centering
-\input{tables/tab_controls}
-\caption{\textbf{Control grid: tumour versus normal, permuted labels,
-patient sex and \textit{TP53}, on three seeds under both protocols.} The
-negative control lands on chance everywhere and the positive control
-clears it on both channels, so the low absolute values of
-\cref{tab:mutation_luad_resultssec} are a property of the cohort and
-encoder rather than of a defect in the pipeline. \textit{TP53}
-reproduces the five-seed main arm to within $0.011$, which we report as
-replication rather than as proof of the pipeline, a burden the
-tumour arm now carries instead. The sex control neither passes nor
-fails: the design cannot resolve the effect it was chosen to detect, so
-it is reported as underpowered, the verdict
-\cref{tab:literature_power_audit} issues on the published literature,
-applied here to ourselves.}
-\label{tab:controls}
-\end{table}
-
-% --- Supplementary Table 10 ---
-\begin{table}[htbp]
-\centering
-\input{tables/tab_mutation_prevalence}
-\caption{Mutation prevalence in the analysable TCGA-LUAD cohort
-($n\!=\!458$ tumour slides from $444$ patients, derived in Methods from
-the $687$-image inventory). The verdict per gene is in
-\cref{tab:viz_folds_methods}.}
-\label{tab:mutation_prevalence}
-\end{table}
-
 % --- Supplementary Table 11 ---
 \begin{table}[htbp]
 \centering
@@ -404,40 +568,6 @@ the $687$-image inventory). The verdict per gene is in
 six target genes under the five-fold patient-stratified cross-validation
 protocol used throughout.}
 \label{tab:viz_folds_methods}
-\end{table}
-
-% --- Supplementary Table 12 ---
-\begin{table}[htbp]
-\centering
-\input{tables/tab_threshold_sensitivity}
-\caption{\textbf{Sensitivity of every categorical claim to the two free
-thresholds.} The Conclusive cut of \cref{eq:conclusive_verdict} and the
-equivalence margin that gates regimes~(i) and~(iii) are the only two
-parameters in the framework that are set rather than estimated. Both are swept
-here. No LUAD target is Conclusive at any cut at or above $0.65$ except
-\textit{TP53} on one protocol (\ctranspath{}; Supplementary Note~8
-for UNI2-h), and no regime read changes over
-$\delta\!\in\!\{.01,.02\}$; the one cell that would become equivalent at
-$\delta=.03$ and the second at $.05$ are both \textit{TP53}, at margins
-above what the audited literature reports as a real gain. At this cohort
-size the binding constraint is interval width rather than the margin: the
-seven certifiable cells would need $1{,}207$ to $21{,}382$ patients (median
-$6{,}684$) before equivalence could be certified at $\pm.02$, and the
-other five none.}
-\label{tab:threshold_sensitivity}
-\end{table}
-
-% --- Supplementary Table 13 ---
-\begin{table}[htbp]
-\centering
-\input{tables/tab_cptac_power}
-\caption{Observed positive-set sizes for the six target genes in the
-CPTAC-LUAD cohort-transfer test, from the non-silent mutation frequencies
-in cBioPortal \texttt{luad\_cptac\_2020} ($n\!=\!110$). These fix, in
-advance of the imaging read-out, which targets the transfer can estimate:
-in the genotyped-with-imaging subset ($n\!=\!106$) \textit{TP53} and
-\textit{EGFR} clear the $n_+\!=\!32$ floor and \textit{KRAS} sits at it.}
-\label{tab:cptac_power}
 \end{table}
 
 
@@ -462,90 +592,7 @@ or a single instance change.}
 \label{tab:levels_crossdomain}
 \end{table}
 
-% --- Supplementary Table 16 ---
-\begin{table}[htbp]
-\centering
-\input{tables/tab_glioma_domainb}
-\caption{\textbf{Glioma MRI, full per-condition read-out.} The
-$n\!\leq\!63$ TCGA-LGG pilot with expert-scored VASARI (IDH, 1p/19q and
-a patient-sex control) together with the full-power MGMT test on
-BraTS~2021 ($n\!=\!577$). Only the MGMT row is a main-text result
-(panel~(a) of \cref{tab:crossdomain_merged}); the pilot rows are
-directional reads at a cohort size that cannot adjudicate a regime
-(Supplementary Note~1), and no regime is asserted from them.}
-\label{tab:glioma_domainb}
-\end{table}
 
-
-
-% --- Supplementary Table: the PTB-XL ontology ablation (Note 6) ---
-\begin{table}[htbp]
-\centering
-\input{tables/tab_p2_ablation}
-\caption{\textbf{Withholding a diagnostic family from the source
-vocabulary, on a cohort where the instrument resolves.} Supplementary
-Note~6. Three families, each run with its statement columns zeroed
-(\emph{ablated}: the test) and intact (\emph{full}: a positive control
-whose label is by construction a function of the vocabulary), five
-seeds, $21{,}799$ records from $18{,}869$ patients, the same protocol
-as panel~(b) of \cref{tab:crossdomain_merged}. \textbf{a}, the B3
-column is bold where the vocabulary beats the encoder, which happens in
-five of the six conditions and is the situation LUAD never presents. The
-last two columns are the same decider taken against the encoder alone
-and against the better of the two single channels: the first declares
-additive complementarity on two of the three ablated arms, the second
-withdraws both, because the fusion arm trails the vocabulary it was
-supposed to complement. Interval half-widths of $0.003$ to $0.012$ put
-the $\pm0.02$ equivalence margin within reach here, which is the regime
-the design calculation of \cref{tab:design_power} predicts at
-$9{,}000$--$13{,}400$ patients.
-\textbf{b}, the interpretability check the withheld family makes
-possible. Two of the three positive controls name their own family in
-seven of eight of their strongest pairs; no ablated arm names a
-statement that was removed. The bold zeros are the finding: in no
-positive control does a single pair survive all five seeds, while the
-myocardial-infarction ablated arm reproduces all eight, so the fitted measure is
-identified where the task is hard and under-determined where the
-vocabulary saturates. Reproduced by
-\texttt{scripts/make\_p2\_ablation\_table.py}.}
-\label{tab:p2_ablation}
-\end{table}
-
-% --- Supplementary Table: the semi-synthetic LUAD benchmark (Note 7) ---
-\begin{table}[htbp]
-\centering
-\input{tables/tab_p1_semisynthetic}
-\caption{\textbf{Does the rule read regime~(ii) on these features, at
-this $n$, when it is there?} Supplementary Note~7. The real tile
-embeddings and pattern probabilities of the $458$-slide, $444$-patient
-cohort are kept and the label is replaced by one generated from a known
-atom configuration; the four conditions are then trained and
-adjudicated exactly as in \cref{tab:luad_contrasts}. \textbf{a}, pooled
-out-of-fold \auroc{} (mean over seeds) and, per seed, the read the rule
-returns against $\max(\mathrm{B2},\mathrm{B3})$; bold marks the read the
-construction calls for. LF, late fusion (the fold-wise rank average of the B2 and B3
-out-of-fold scores), is a reference, not one of the four conditions. For the three configurations with no
-complementary atom the correct answer at $n=444$ is \emph{no read},
-because the equivalence gate of Methods is out of reach at this size,
-and a (ii) there is a false positive. The original heads read the
-additive configuration on two seeds of five and the synergistic one on
-none; the corrected heads read both on every seed, and B2 and B3,
-which the correction does not touch, reproduce to three decimals. The
-intermediate row records the first correction, whose Choquet head
-started at zero and therefore passed no gradient to the fuzzy measure at
-initialisation.
-\textbf{b}, half-width of the per-seed patient bootstrap interval on
-the two regime-(ii) configurations as the cohort is subsampled; the
-last column is the value the $n^{-1/2}$ rescaling of Methods predicts
-from the smallest size. \textbf{c}, the two fusion-versus-encoder
-contrasts of \cref{tab:luad_contrasts} on the real labels under both
-head versions, hierarchical bootstrap over seeds and patients; bold
-marks an interval excluding zero. Under the original heads no fusion
-contrast resolves; under the corrected heads one does, and it is a
-loss. Reproduced by
-\texttt{scripts/make\_p1\_semisynthetic\_table.py}.}
-\label{tab:p1_semisynthetic}
-\end{table}
 
 % --- Supplementary Table: the encoder ablation (Note 8) ---
 \begin{table}[htbp]
