@@ -46,8 +46,8 @@ cohort is $40\%$ FFPE. We retain the mixture deliberately and state it
 plainly, because a frozen majority is a transferability hazard rather
 than a neutral composition detail. Three considerations decide it.
 First, arithmetic: filtering to FFPE leaves $183$ slides, at which
-\textit{RBM10} would carry roughly $13$ positives and four of six genes
-would fall below the estimation floor defined below, so the
+\textit{RBM10} would carry roughly $13$ positives and three of six genes
+would fall below the estimation floor defined below, with a fourth at it, so the
 FFPE-only cohort cannot support per-gene adjudication at all and the
 choice is between a mixed cohort and no cohort.
 Second, direction of bias: frozen sections carry freezing artefact,
@@ -323,7 +323,7 @@ separately as a \emph{modality ceiling}.
 
 \paragraph{The ceiling is the modality, not the encoder.}
 Both channels are deterministic functions of the same whole-slide image
-$W$: $\mathbf{E}=f(W)$ under the frozen \ctranspath{} encoder and
+$W$: $\mathbf{E}=f(W)$ under the fixed, ANORAK-fine-tuned \ctranspath{} encoder and
 $\mathbf{P}=g(W)$ under the frozen ANORAK pattern classifier. The data
 processing inequality\cite{cover2006elements} therefore bounds the
 entire left-hand side of \cref{eq:pid} by a quantity that belongs to the
@@ -568,11 +568,14 @@ records that the input scaling of the fusion heads was calibrated and
 validated there, with the architecture unchanged, before the LUAD arm
 was scored with them. One read is taken from
 levels rather than contrasts: when every condition, the encoder alone
-included, has an interval whose upper bound lies below the Conclusive
-threshold, no reader of the modality in the design reaches the target,
-which is the modality-ceiling form of (iii); it needs no contrast and
+included, sits near chance with an interval far below the Conclusive
+threshold, on a cohort whose positive class is large enough that a
+shortage of positives cannot explain the failure, no reader of the
+modality in the design reaches the target, which is the modality-ceiling
+form of (iii); it needs no contrast and
 is the only regime read in this work that a fusion-versus-encoder
-equivalence does not gate (glioma MGMT, \cref{tab:crossdomain_merged}).
+equivalence does not gate (glioma MGMT, $301$ of $577$ positive, best
+upper bound $0.59$; \cref{tab:crossdomain_merged}).
 This is the rule referred
 to as noise-aware throughout, and it is what stops a difference smaller
 than the fold-to-fold spread from being promoted to a structural claim.
@@ -651,7 +654,7 @@ between conditions, that is, the ability to say whether fusion adds to
 the encoder, adds nothing, or costs. The regime reads exist to separate
 the targets whose problem is data from those whose problem is not:
 regime~(iii) in its modality-ceiling form is adjudicated from levels and
-is already decided at $n\!=\!444$ (glioma MGMT), and no cohort size
+is already decided at $n\!=\!577$ (glioma MGMT), and no cohort size
 changes it; the LUAD regime reads are undecided because their deciding
 contrasts are wider than the margin, and \cref{eq:design_n,eq:equivalence_n}
 say exactly how much data would decide them. A cohort-size

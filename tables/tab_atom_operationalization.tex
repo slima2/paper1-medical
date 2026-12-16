@@ -20,7 +20,7 @@ $\Ired$
 $\Iuni{\mathbf{E}}$
   & Encoder-only far exceeds vocabulary-only; zeroing the embedding costs
     most of the \auroc{}, zeroing the pattern channel almost none
-  & $\mathrm{B2}\!\gg\!\mathrm{B3}$; asymmetric L5 ablation
+  & $\mathrm{B2}\!\gg\!\mathrm{B3}$ with B3 at chance; asymmetric L5 ablation
   & L3, L5 & (iii) \\
 $\Iuni{\mathbf{P}}$
   & Additive concat fusion recovers signal neither channel carries alone
@@ -62,8 +62,8 @@ marginals, and $\Ired$ and $\Isyn$ follow by subtraction from
 (total) from $2{,}000$ patient-level bootstrap resamples. Because each
 logit is a deterministic function of its channel, every entry would be a
 \emph{lower} bound on the atom of the full channel, so absence could be
-reported only against the floor. At the per-fold spread of the
-single-channel conditions ($\pm0.031$ to $\pm0.081$ \auroc{}) the
+reported only against the floor. At the seed-to-seed spread of the
+single-channel conditions ($\pm0.017$ to $\pm0.060$ \auroc{}) the
 differences it would have to separate are no larger than its own
 sampling error, which is why no numerical atom is reported anywhere in
 this work.

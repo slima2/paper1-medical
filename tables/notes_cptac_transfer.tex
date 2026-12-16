@@ -10,7 +10,7 @@ CPTAC AUROC is the patient-level read-out (slides mean-pooled, the
 pre-registered aggregation) with a $2000$-sample bootstrap $95\%$ CI; the
 slide-level read-out (crosses; $n\!=\!498$, each slide inheriting its patient's genotype)
 and the max, top-$2$, top-$3$ and largest-slide aggregators (not shown) place
-every gene within $\pm0.06$ of the plotted patient-level value, so the collapse is not an
+every gene within $\pm0.07$ of the plotted patient-level value, so the collapse is not an
 artefact of patient-level pooling. No off-the-shelf CPTAC AUROC exceeds $0.62$.
 Only \textit{TP53} is both well powered and high enough in TCGA for the
 transfer to be informative, and there its interval excludes the TCGA point
@@ -26,8 +26,7 @@ direction; and \textit{STK11}, \textit{KEAP1} and \textit{RBM10} are
 underpowered here. The transfer conclusion therefore rests on \textit{TP53}
 alone, and only for \textit{TP53} was there a value worth losing. The Reinhard read-out (open circles)
 repeats the patient-level read-out after Reinhard stain normalisation of every
-tile to a representative TCGA-LUAD reference
-(\texttt{--stain-method reinhard}): it does not recover transfer
+tile to a representative TCGA-LUAD reference: it does not recover transfer
 (\textit{TP53} $0.48$ at the patient level, at most $0.54$ across the other
 five read-outs, its $95\%$ CI still excluding the TCGA point; no aggregator
 recovers the TCGA value for any gene), so the collapse is not a global

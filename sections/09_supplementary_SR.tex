@@ -55,16 +55,18 @@ without the S prefix refer to the main article.
   empty in LUAD, and its non-additive sub-form (ii-b), tested on
   \textit{KRAS} by the conditional co-activation contrast, returns
   empty (\cref{tab:kras_coactivation}). Regime~(iii), out-of-ontology
-  (\textit{STK11}, \textit{KEAP1}, \textit{RBM10}): the vocabulary
-  converts into no gain, for three different reasons that one
-  Inconclusive label conflates: label-space mismatch, a ceiling that
-  under UNI2-h proves to be the encoder's rather than the modality's
-  (\textit{KEAP1}; Supplementary Note~8) and collapse to prior. The cohort size each read would need for
-  confirmation is in \cref{tab:design_power}. Each read implies a
+  (\textit{STK11}, \textit{KEAP1}): the vocabulary converts into no
+  gain, for two different reasons, label-space mismatch and a ceiling
+  that under UNI2-h proves to be the encoder's rather than the
+  modality's (\textit{KEAP1}; Supplementary Note~8). \textit{RBM10}
+  sits below the estimation floor, where no regime is assigned (dashed
+  grey). The cohort size each read would need for confirmation is in
+  \cref{tab:threshold_sensitivity}c, and for the \textit{KRAS}
+  conditional test in \cref{tab:design_power}. Each read implies a
   different next step: for \textit{TP53} a stronger encoder, the
   vocabulary not being the deficit; for \textit{EGFR} an aggregator that
-  stops discarding encoder signal; for \textit{KRAS} a cohort about ten
-  times larger before the conditional test can resolve; for
+  stops discarding encoder signal; for \textit{KRAS} a cohort some twenty to
+  thirty times larger before the conditional test can resolve; for
   \textit{STK11} micro-environment channels (tumour-infiltrating
   lymphocytes, budding, tumour--stroma ratio); for \textit{KEAP1} a
   stronger representation first, then a vocabulary that names what it
@@ -234,7 +236,9 @@ over five patient-disjoint folds, on native tiles (filled) and on tiles
 whose field of view is matched to a $40\times$ TCGA tile (open); the
 dashed lines mark the TCGA value and the Conclusive threshold, and the
 shaded band is the interval of the frozen transfer. \textbf{b}, the
-deciding contrast with its paired-bootstrap $95\%$ CI; the blue band is
+additive contrast $\mathrm{PI}-\mathrm{B2}$ with its paired-bootstrap
+$95\%$ CI (the deciding contrast against the better single channel is
+smaller, B3 edging B2); the blue band is
 the $\pm0.02$ equivalence margin. The field-of-view control and the regime
 adjudication under the noise-aware rule are set out below the figure.}
 \label{tab:cptac_refit}
@@ -288,8 +292,7 @@ arbitrary. An interpretability read-out that names a different
 morphological hypothesis depending on how the folds were drawn does not
 support a structural claim, which is why the KRAS synergy cell is
 reported empty on the premise and not only on the conditional contrast
-of \cref{tab:kras_coactivation}. Reproduced by
-\texttt{scripts/make\_supp\_figures\_SR.py} from the published run.}
+of \cref{tab:kras_coactivation}.}
 \label{tab:kras_interactions}
 \end{figure}
 
@@ -305,7 +308,7 @@ this is design guidance rather than post-hoc power on the observed null.
 stipulated high${-}$low difference $\delta$ at two-sided
 $\alpha\!=\!0.05$ and $80\%$ power. \textbf{b}, the smallest $\delta$
 resolvable as the cohort grows; the shaded band is the range of
-aggregator gains reported in the audited literature
+aggregator gains reported in the audited benchmark
 (\cref{tab:literature_power_audit}). At TCGA-LUAD scale only implausibly
 large effects are resolvable, which is why we report the KRAS conditional
 result as a bounded null and why we recommend that interaction-level
@@ -325,10 +328,11 @@ $80\%$ power (MDE, end of the bar); every circle lies short of its bar
 end, that is $\Delta/\mathrm{MDE}\!<\!1$. The last two rows give the MDE
 of this study for its best- and worst-powered gene. The power argument of
 \cref{tab:design_power} is not specific to this cohort. Applying the same
-calculation to published mutation-prediction results, using each study's
-own AUROC and class counts, places every audited gain below the minimum
-effect its design could detect, and none of those studies reports an
-interval or a test. Two independent lines from within the field agree:
+calculation to the eight gains reported by one recent benchmark that
+publishes its class counts (Brattoli et al.\cite{brattoli2025asymtransdec}),
+using its own AUROCs and class counts, places every audited gain below
+the minimum effect its design could detect, and the study reports no
+interval or test. Two independent lines from within the field agree:
 where comparisons are formally tested most are not significant, and the
 same aggregator varies more between reimplementations than any claimed
 improvement.}
@@ -386,7 +390,7 @@ is Conclusive at any cut at or above $0.65$ except \textit{TP53} on one
 protocol (\ctranspath{}; Supplementary Note~8 for UNI2-h), and no regime
 read changes over $\delta\!\in\!\{.01,.02\}$; the one cell that would
 become equivalent at $\delta=.03$ and the second at $.05$ are both
-\textit{TP53}, at margins above what the audited literature reports as a
+\textit{TP53}, at margins above what the audited benchmark reports as a
 real gain. At this cohort size the binding constraint is interval width
 rather than the margin: the seven certifiable cells would need
 $1{,}207$ to $21{,}382$ patients (median $6{,}684$) before equivalence
@@ -419,7 +423,8 @@ floor and \textit{KRAS} sits at it.}
 \auroc{} $\pm$ SD for the four conditions on the $n\!\leq\!63$ TCGA-LGG
 pilot with expert-scored VASARI (IDH, 1p/19q and a patient-sex control)
 and on the full-power MGMT test on BraTS~2021 ($n\!=\!577$). Only the MGMT
-read-out is a main-text result (panel~(a) of \cref{tab:crossdomain_merged}),
+read-out enters the main text (\cref{fig:crossdomain}a; values in
+panel~(a) of \cref{tab:crossdomain_merged}),
 Inconclusive, with regime~(iii), a modality ceiling, read from the levels.
 The pilot targets are directional reads at a cohort size that cannot
 adjudicate a regime (Supplementary Note~1): the point estimates suggest
@@ -448,17 +453,17 @@ with $95\%$ intervals) and against the better of the two single channels
 three ablated arms, the second withdraws both, because the fusion arm
 trails the vocabulary it was supposed to complement. Interval half-widths
 of $0.003$ to $0.012$ put the $\pm0.02$ equivalence margin (blue band)
-within reach here, which is the regime the design calculation of
-\cref{tab:design_power} predicts at $9{,}000$--$13{,}400$ patients.
+within reach here, as the per-gene cohort sizes of \cref{tab:threshold_sensitivity}c
+(about $1{,}200$ to $21{,}400$ patients) predict.
 \textbf{c}, the interpretability check the withheld family makes
-possible. Two of the three positive controls name their own family in
+possible; a pair can name both the family and a form statement, so the
+bars of one arm need not sum to eight. Two of the three positive controls name their own family in
 seven of eight of their strongest pairs; no ablated arm names a statement
 that was removed. The empty red bars are the finding: in no positive
 control does a single pair survive all five seeds, while the
 myocardial-infarction ablated arm reproduces all eight, so the fitted
 measure is identified where the task is hard and under-determined where
-the vocabulary saturates. Reproduced by
-\texttt{scripts/make\_supp\_figures\_SR.py}.}
+the vocabulary saturates.}
 \label{tab:p2_ablation}
 \end{figure}
 
@@ -481,7 +486,8 @@ because the equivalence gate of Methods is out of reach at this size, and
 a (ii) there is a false positive. The original heads read the additive
 configuration on two seeds of five and the synergistic one on none; the
 corrected heads read both on every seed, and B2 and B3, which the
-correction does not touch, reproduce to three decimals. The
+correction does not touch, reproduce the original run to three decimals
+(the first-correction rows differ by at most $0.003$). The
 first-correction rows record the intermediate version, whose Choquet head
 started at zero and therefore passed no gradient to the fuzzy measure at
 initialisation. \textbf{b}, half-width of the per-seed patient bootstrap
@@ -492,8 +498,7 @@ value the $n^{-1/2}$ rescaling of Methods predicts from the smallest size.
 \cref{tab:luad_contrasts} on the real labels under both head versions,
 hierarchical bootstrap over seeds and patients; black marks an interval
 excluding zero. Under the original heads no fusion contrast resolves;
-under the corrected heads one does, and it is a loss. Reproduced by
-\texttt{scripts/make\_supp\_figures\_SR.py}.}
+under the corrected heads one does, and it is a loss.}
 \label{tab:p1_semisynthetic}
 \end{figure}
 
@@ -515,7 +520,7 @@ slide-level and tile-level objects; neither transfers to the other. KRAS is the
 canonical illustration, and in both directions: a confident per-slide
 call does not lift the population verdict, and a population-level
 interaction weight does not descend into per-case evidence
-(\cref{tab:kras_coactivation}). Only the name of the unit and whether it is a bag
+(\cref{tab:kras_interactions}). Only the name of the unit and whether it is a bag
 or a single instance change when the framework moves to glioma MRI or to
 the electrocardiogram, which is the precise sense in which the framework,
 and not the model weights, transfers.}
@@ -530,7 +535,8 @@ and not the model weights, transfers.}
 mutation-prediction competition on LUAD.} This work reports six driver
 genes simultaneously on the public TCGA-LUAD cohort under one protocol;
 prior work typically reports one to five genes on either the
-same public cohort or on proprietary cohorts an order of magnitude larger.
+same public cohort or on proprietary cohorts one to two orders of
+magnitude larger.
 Within \textbf{This work}, bold marks the best of the three conditions
 shown per gene. No value is bolded \emph{across} studies: the protocols are not
 comparable, mixing held-out test sets with cross-validation and public
@@ -565,8 +571,8 @@ Bertschinger convention.\cite{bertschinger2014unique}}
 \centering
 \input{tables/tab_viz_folds_methods}
 \caption{Conclusive/Inconclusive verdict bands and their assignment to the
-six target genes under the five-fold patient-stratified cross-validation
-protocol used throughout.}
+six target genes under the nested cross-validation protocol used
+throughout.}
 \label{tab:viz_folds_methods}
 \end{table}
 
@@ -578,7 +584,7 @@ protocol used throughout.}
 \caption{Cohorts, source ontologies, encoders and the regime
 expectations registered for the two additional modalities, beside what
 was measured. Only MGMT and the two electrocardiogram targets are
-adjudicated; the glioma pilot rows are directional.}
+adjudicated; the glioma pilot entries are directional.}
 \label{tab:crossdomain_protocol}
 \end{table}
 
@@ -612,8 +618,7 @@ rule under UNI2-h, hierarchical bootstrap over seeds and patients
 ($2{,}000$ draws; site-clustered under site-preserved folds), in the
 format of \cref{tab:luad_contrasts}: point contrast, $95\%$ interval,
 seeds of five with a positive point contrast; bold marks an interval
-excluding zero, and none lies inside the $\pm0.02$ margin. Reproduced by
-\texttt{scripts/make\_e4\_table.py}.}
+excluding zero, and none lies inside the $\pm0.02$ margin.}
 \label{tab:e4_uni2h}
 \end{table}
 
@@ -776,7 +781,7 @@ $\pm0.02$ margin ($\mathrm{PI}-\mathrm{B2}$ $-0.015$,
 $\mathrm{FC}-\mathrm{B2}$ $+0.012$, $\mathrm{FC}-\mathrm{PI}$ $+0.027$,
 $\mathrm{B3}-\mathrm{B2}$ $-0.021$; \cref{tab:crossdomain_contrasts}). The
 regime is therefore read from levels, every condition at chance, and
-not from an equivalence that would need roughly $2{,}500$ cases; the
+not from an equivalence that would need roughly $34{,}000$ cases; the
 point read $\mathrm{FC}>\mathrm{PI}$, positive in all five seeds yet
 with an interval spanning zero, is exactly the kind of difference the
 rule exists to withhold. The level read is not a relaxation of the
@@ -978,7 +983,7 @@ stratum, which spends the cohort twice: once on the stratification and
 once on the contrast. At the variance observed here, $444$ patients
 resolve a stratified FC${-}$PI difference of $0.135$ \auroc{} at $80\%$
 power, and $0.165$ once folds respect tissue-source site. Detecting the
-$0.03$ that the largest aggregator gains in this literature would imply
+$0.03$ mid-range of the aggregator gains this literature reports
 requires on the order of $9{,}000$ patients patient-preserved and
 $13{,}400$ site-preserved, with roughly $2{,}500$ KRAS-positive patients
 at the observed $27.9\%$ patient-level prevalence
@@ -1085,9 +1090,11 @@ hierarchical bootstrap as the electrocardiogram arm of
 \paragraph{The instrument works at this size, and the design calculation
 predicted it.} Interval half-widths here are $0.003$ to $0.012$, so the
 $\pm0.02$ equivalence margin sits well above them and the gate is
-reachable for the first time in this work. That is not a lucky draw: the
-conditional regime test needs between $9{,}000$ and $13{,}400$ patients
-by \cref{tab:design_power}, and PTB-XL has $18{,}869$. The claim that
+reachable for the first time in this work. That is not a lucky draw: certifying
+equivalence on a LUAD gene needs about $1{,}200$ to $21{,}400$ patients
+by \cref{tab:threshold_sensitivity}c, and the conditional regime test
+$9{,}000$ to $13{,}400$ by \cref{tab:design_power}; PTB-XL has
+$18{,}869$. The claim that
 the framework is adjudicable but not at LUAD scale is therefore a
 measured property of the design rather than an inference from its own
 null results.
@@ -1122,7 +1129,7 @@ not an artefact of a scarce cohort.
 
 \paragraph{What the interpretability layer recovers, and where it stops.}
 The withheld family's membership is known, so for once the answer L4
-ought to give is known in advance (\cref{tab:p2_ablation}b). Two of the
+ought to give is known in advance (\cref{tab:p2_ablation}c). Two of the
 three positive controls recover their own family: seven of the eight
 strongest pairs in the conduction-disturbance arm name a conduction
 statement, and seven of eight in the hypertrophy arm name a hypertrophy
@@ -1292,8 +1299,7 @@ nominal rate but a reminder that a one-seed interval omits training
 variance; this is one reason every contrast in the main text is
 adjudicated by a hierarchical bootstrap over seeds and patients rather
 than by the per-seed interval used here. The runner hashes of both head
-versions are released with the data
-(\texttt{data/p1\_runner\_sha256.txt}).
+versions are released with the data.
 
 \subsection*{Supplementary Note 8: the encoder ablation with UNI2-h,
 and what a stronger encoder does and does not move}
@@ -1324,14 +1330,13 @@ rather than recomputed; the outer and inner folds, the five seeds and
 the two protocols are the published ones; and the runner is
 byte-identical to the one that produced the fusion columns of
 \cref{tab:mutation_luad_resultssec} (Supplementary Note~7): it is
-released as \texttt{scripts/pattern\_informed\_abmil\_benchmark\_v3\_record.py},
-its sha256 is listed in \texttt{data/p1\_runner\_sha256.txt}, and the
-same hash is recorded for every gene--seed--protocol run in
-\texttt{data/e4\_uni2h\_bootstrap\_receipt.json}.
+released with the code, its sha256 is released with the data, and the
+same hash is recorded for every gene--seed--protocol run in the released
+bootstrap receipt.
 The four conditions were retrained in full ($1{,}200$
 seed--protocol--gene--condition--fold units) and adjudicated with the same hierarchical bootstrap. B3, which
 never sees the encoder, reproduces to the last digit in all $60$
-seed-level units (\cref{tab:e4_uni2h}a), so the comparison isolates the
+seed-level units, so the comparison isolates the
 encoder.
 
 \paragraph{The level moves.} B2 rises on eleven of twelve
@@ -1394,6 +1399,4 @@ arms apart by more than the $0.04$--$0.10$ half-widths would, and the
 \textit{EGFR} additive contrast shows that such a move is not
 implausible. The patient-level out-of-fold predictions, the per-seed
 and hierarchical contrasts and the bootstrap receipt are released with
-the data (\texttt{data/e4\_uni2h\_*}), and the extraction and launch
-scripts with the code (\texttt{scripts/extract\_embeddings\_multi.py},
-\texttt{scripts/run\_e4\_dgx.sh}).
+the data, and the embedding extraction with the code.

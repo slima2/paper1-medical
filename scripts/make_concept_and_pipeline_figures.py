@@ -36,6 +36,31 @@ def arrow(ax, x0, y0, x1, y1, color=GREY, lw=1.6):
                                  mutation_scale=13, color=color, lw=lw))
 
 
+def check_fit(fig, ax, name, pad_px=4):
+    """Warn when a text runs outside (or within pad_px of) the smallest box
+    that contains its centre."""
+    fig.canvas.draw()
+    r = fig.canvas.get_renderer()
+    boxes = [p.get_window_extent(r) for p in ax.patches
+             if isinstance(p, FancyBboxPatch)]
+    bad = 0
+    for t in ax.texts:
+        if not t.get_text().strip():
+            continue
+        tb = t.get_window_extent(r)
+        cx, cy = (tb.x0 + tb.x1) / 2, (tb.y0 + tb.y1) / 2
+        inside = [b for b in boxes if b.x0 <= cx <= b.x1 and b.y0 <= cy <= b.y1]
+        if not inside:
+            continue
+        b = min(inside, key=lambda b: b.width * b.height)
+        if (tb.x0 < b.x0 + pad_px or tb.x1 > b.x1 - pad_px
+                or tb.y0 < b.y0 + pad_px or tb.y1 > b.y1 - pad_px):
+            bad += 1
+            print(f"  {name}: text does not fit its box: {t.get_text()!r}")
+    if not bad:
+        print(f"  {name}: all texts fit their boxes")
+
+
 def canvas(w, h):
     fig, ax = plt.subplots(figsize=(w, h))
     ax.set_xlim(0, 100)
@@ -58,8 +83,8 @@ def fig1():
                                 ec=BLUE, fc="#eef3fb", lw=1.8))
     ax.text(15.5, top - 2.5, "SOURCE DOMAIN", ha="center", size=11, weight="bold", color=BLUE)
     ax.text(15.5, top - 5.6, "tissue morphology (H&E)", ha="center", size=9.5)
-    ax.text(15.5, top - 8.4, "expert vocabulary: 6 ANORAK growth patterns",
-            ha="center", size=8, style="italic")
+    ax.text(15.5, top - 6.9, "expert vocabulary:\n6 ANORAK growth patterns",
+            ha="center", va="top", size=8, style="italic", linespacing=1.1)
     for i, p in enumerate(["lepidic", "acinar", "papillary", "micropapillary", "solid",
                            "cribriform"]):
         box(ax, 7, top - 13.2 - i * 3.3, 17, 2.5, p, BLUE, "white", size=8.5, lw=1)
@@ -77,8 +102,8 @@ def fig1():
                                 ec=RED, fc="#fdf3f3", lw=1.8))
     ax.text(83.5, top - 2.5, "TARGET DOMAIN", ha="center", size=11, weight="bold", color=RED)
     ax.text(83.5, top - 5.6, "somatic driver mutations", ha="center", size=9.5)
-    ax.text(83.5, top - 8.4, "encoder-only (B2) AUROC, patient-preserved",
-            ha="center", size=7.5, style="italic")
+    ax.text(83.5, top - 6.9, "encoder-only (B2) AUROC,\npatient-preserved",
+            ha="center", va="top", size=8, style="italic", linespacing=1.1)
     genes = [("TP53", .661), ("EGFR", .582), ("STK11", .591), ("KRAS", .517),
              ("RBM10", .536), ("KEAP1", .488)]
     for i, (g, v) in enumerate(genes):
@@ -87,7 +112,7 @@ def fig1():
         ax.text(73.5, y + 1.25, g, va="center", size=9, weight="bold", style="italic")
         ax.text(93.5, y + 1.25, f"{v:.3f}", va="center", ha="right", size=9)
     ax.text(83.5, top - 32, "all six Inconclusive (< 0.70); no regime assigned",
-            ha="center", size=7.5, color=RED)
+            ha="center", size=7, color=RED)
 
     # panel b
     yb = top - 38
@@ -125,6 +150,7 @@ def fig1():
             "hierarchical-bootstrap interval;\nin FC-MIL the two channels meet only at the classifier head, so FC$-$B2 is the "
             "contribution of the Choquet term alone.",
             ha="center", va="top", size=8, color=GREY, style="italic")
+    check_fit(fig, ax, "Fig. 1")
     fig.savefig("figures/domain_translation_concept.png", dpi=300, bbox_inches="tight",
                 facecolor="white")
     plt.close(fig)
@@ -175,6 +201,7 @@ def pipeline(fname, title, inp, enc, enc_note, zdim, voc, voc_note, pdim, outcom
         box(ax, 73, y, 25, hgt - 2, t, ec, fc, size=7.8, ls=ls)
         arrow(ax, 70.2, 25, 72.8, y + (hgt - 2) / 2, "#9aa3b0", 1.0)
     ax.text(50, 3, footer, ha="center", va="top", size=7.8, style="italic", color=GREY)
+    check_fit(fig, ax, fname)
     fig.savefig(fname, dpi=260, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 

@@ -44,8 +44,8 @@ PTB-XL v1.0.3 (\url{https://physionet.org/content/ptb-xl/1.0.3/}) and
 PTB-XL$+$ v1.0.1
 (\url{https://physionet.org/content/ptb-xl-plus/1.0.1/}) are
 open-access on PhysioNet.
-The download and preparation scripts for both domains are released
-with the manuscript source (see Code availability).
+The code that downloads and prepares both domains is released with
+the manuscript source (see Code availability).
 The per-contrast bootstrap output behind \cref{tab:luad_contrasts} and
 the B3$-$B2 rows of \cref{tab:mutation_luad_resultssec}; the
 seed-and-patient bootstrap output behind panels~(a) and~(b) of
@@ -55,8 +55,7 @@ and the per-seed read-outs behind the ontology ablation
 (\cref{tab:p1_semisynthetic}), with the runner hashes of both fusion-head
 versions, are released as CSV files with the manuscript source, as are
 the per-seed out-of-fold predictions, bootstrap contrasts and run receipt
-of the UNI2-h encoder ablation (\cref{tab:e4_uni2h}) together with its
-extraction and launch scripts. The UNI2-h weights are distributed by
+of the UNI2-h encoder ablation (\cref{tab:e4_uni2h}). The UNI2-h weights are distributed by
 their authors under gated access and are not redistributed.
 
 \section*{Code availability}
@@ -66,9 +65,9 @@ service, LLM explanation agent, Helm charts for Kubernetes deployment)
 \ifanon
 is published in a public GitHub repository under an open-source
 licence, and a live, publicly accessible deployment is maintained.
-The manuscript source (LaTeX), all figures, the figure-generation and
-analysis scripts, and the acquisition and preparation scripts for the
-two cross-domain instantiations are in a second public repository.
+The manuscript source (LaTeX), all figures, the analysis code and the
+data acquisition and preparation code for the two cross-domain
+instantiations are in a second public repository.
 Because the repository and deployment addresses identify the authors,
 they are withheld from this file for double-anonymised peer review:
 they are given in the cover letter, and an anonymised archive of the
@@ -78,9 +77,9 @@ is published at \url{https://github.com/slima2/lchai} under an
 open-source licence. A live, publicly accessible deployment is at
 \url{https://lchai.gptfy.biz} (anonymous read-only credentials
 available on request).
-The manuscript source (LaTeX), all figures, the figure-generation and
-analysis scripts, and the acquisition and preparation scripts for the
-two cross-domain instantiations (retrieval of the VASARI feature scores
+The manuscript source (LaTeX), all figures, the analysis code and the
+data acquisition and preparation code for the two cross-domain
+instantiations (retrieval of the VASARI feature scores
 and of the TCGA-GBM/TCGA-LGG/UPENN-GBM series through the NCI Imaging
 Data Commons for domain~B; construction of the graded $71$-d SCP-ECG
 source-vocabulary channel from PTB-XL and PTB-XL$+$ for domain~C) are

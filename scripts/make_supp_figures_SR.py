@@ -101,7 +101,7 @@ def fig_kras_premise():
          "co-activation min($f_{lep}$, $f_{sol}$) > 0 in 452 of 458 slides;\n"
          "median 0.005; tercile cuts at 0.0028 and 0.0098", GREY),
         ("Co-activation tracks KRAS on its own",
-         "AUROC 0.582 [0.522, 0.641]; prevalence 22.3% \u2192 28.4% \u2192 33.1%\n"
+         "AUROC 0.582 [0.522, 0.641]; prevalence 22.3%, 28.4% and 33.1%\n"
          "across terciles; risk ratio high vs low 1.48 [1.02, 2.17]", BLUE),
         ("The fitted measure does not reward the pair",
          "FC-MIL interaction index \u22120.053 (patient-preserved) and\n"
@@ -141,7 +141,7 @@ def fig_cptac_transfer():
     fig, ax = plt.subplots(figsize=(180 * MM, 70 * MM))
     reference_lines(ax)
     ax.axvspan(2.5, 5.5, color="#f1f3f4", zorder=0, lw=0)
-    ax.text(4.0, 0.205, "below the $n_+$ = 32 estimation floor (underpowered)",
+    ax.text(4.0, 0.735, "below the $n_+$ = 32 estimation floor (underpowered)",
             ha="center", va="bottom", fontsize=6, color=GREY)
     for i in range(len(GENES)):
         ax.plot(i - 0.24, tcga[i], "D", ms=4, color=GREY, mew=0)
@@ -183,9 +183,9 @@ def fig_cptac_refit():
     ax.axhline(0.53, color=GREY, lw=0.7, ls="-.", zorder=1)
     ax.axhline(0.661, color=GREY, lw=0.7, ls="--", zorder=1)
     ax.axhline(0.70, color=RED, lw=0.7, ls="--", zorder=1)
-    ax.text(0.5, 0.527, "frozen transfer 0.53 [0.42, 0.64]", ha="center",
+    ax.text(0.5, 0.521, "frozen transfer 0.53 [0.42, 0.64]", ha="center",
             va="top", fontsize=5.8, color=GREY)
-    ax.text(1.5, 0.658, "TCGA 0.661", ha="center", va="top", fontsize=5.8,
+    ax.text(1.5, 0.654, "TCGA 0.661", ha="center", va="top", fontsize=5.8,
             color=GREY)
     for i, c in enumerate(CONDS):
         ax.plot(i - 0.12, native[c], "o", ms=5, color=COND_COL[c], mew=0)
@@ -223,7 +223,7 @@ def fig_cptac_refit():
     ax.set_ylim(-0.6, 1.6)
     ax.set_xlim(-0.08, 0.33)
     ax.set_xlabel("PI$-$B2, $\\Delta$AUROC (95% CI)")
-    ax.set_title("Deciding contrast: spans zero, no regime", fontsize=7)
+    ax.set_title("PI$-$B2: spans zero, no regime", fontsize=7)
     ax.spines["left"].set_visible(False)
     ax.tick_params(axis="y", length=0)
     panel_label(ax, "b", x=-0.30)
@@ -409,7 +409,7 @@ def fig_design_power():
     ax.plot(deltas, kras, "s--", ms=3, lw=0.8, color=GREY,
             label="KRAS$^+$ patients (27.9%), patient-preserved")
     ax.axhline(444, color=RED, lw=0.7, ls=":")
-    ax.text(0.099, 470, "this study, $n$ = 444", ha="right", va="bottom",
+    ax.text(0.021, 470, "this study, $n$ = 444", ha="left", va="bottom",
             fontsize=5.8, color=RED)
     ax.set_yscale("log")
     ax.set_xlabel("Target effect $\\delta$ (FC$-$PI, high $-$ low tercile)")
@@ -448,23 +448,24 @@ def fig_design_power():
 
 
 def fig_literature_power_audit():
-    rows = [("ALK", 70, 0.009, 0.049), ("BRAF", 100, 0.041, 0.044),
-            ("EGFR", 275, 0.015, 0.023), ("ERBB2", 78, 0.046, 0.057),
-            ("KRAS", 184, 0.017, 0.033), ("METex14", 88, 0.023, 0.047),
-            ("architecture (six-task mean)", 94, 0.014, 0.045),
-            ("tissue stratification (six-task mean)", 94, 0.008, 0.045)]
+    # ratio is the unrounded value of the audit, not delta/mde of the rounded columns
+    rows = [("ALK", 70, 0.009, 0.049, 0.18), ("BRAF", 100, 0.041, 0.044, 0.94),
+            ("EGFR", 275, 0.015, 0.023, 0.65), ("ERBB2", 78, 0.046, 0.057, 0.81),
+            ("KRAS", 184, 0.017, 0.033, 0.51), ("METex14", 88, 0.023, 0.047, 0.49),
+            ("architecture (six-task mean)", 94, 0.014, 0.045, 0.31),
+            ("tissue stratification (six-task mean)", 94, 0.008, 0.045, 0.18)]
     ours = [("This work, TP53 (best powered)", 220, 0.037),
             ("This work, RBM10 (worst)", 30, 0.105)]
     fig, ax = plt.subplots(figsize=(180 * MM, 72 * MM))
     labels = []
     y = len(rows) + len(ours) + 0.5
-    for name, npos, delta, mde in rows:
+    for name, npos, delta, mde, ratio in rows:
         y -= 1
         ax.plot([0, mde], [y, y], color=LIGHT, lw=3.5, solid_capstyle="butt")
         ax.plot(mde, y, "|", ms=8, color=GREY, mew=1.2)
         ax.plot(delta, y, "o", ms=4.5, color=BLUE, mew=0)
         ax.text(0.122, y, f"\u0394 {delta:.3f}   MDE {mde:.3f}   "
-                f"\u0394/MDE {delta / mde:.2f}", va="center", fontsize=5.8)
+                f"\u0394/MDE {ratio:.2f}", va="center", fontsize=5.8)
         labels.append((y, f"{name}  ($n^+$ = {npos})"))
     y -= 0.5
     ax.axhline(y + 0.25, color=LIGHT, lw=0.6)
@@ -567,7 +568,8 @@ def fig_threshold_sensitivity():
     ax.set_ylim(-0.6, 6.1)
     ax.set_xlabel("Best AUROC (CTransPath)")
     ax.set_title("Conclusive cut", fontsize=7, pad=10)
-    ax.legend(frameon=False, fontsize=6, loc="center right")
+    ax.legend(frameon=True, fontsize=6, loc="lower right", framealpha=1,
+              edgecolor="none")
     panel_label(ax, "a", x=-0.18, y=1.05)
 
     ax = fig.add_subplot(gs[1])
@@ -632,12 +634,12 @@ def fig_glioma():
             ax.errorbar(i + offs[j], m[j], yerr=s[j], fmt="o", ms=3.6,
                         color=COND_COL[c], mew=0, lw=0.8,
                         label=COND_LABEL[c] if i == 0 else None)
-            ax.text(i + offs[j], 0.2, f"{m[j]:.3f}", rotation=90, ha="center",
+            ax.text(i + offs[j], 0.03, f"{m[j]:.3f}", rotation=90, ha="center",
                     va="bottom", fontsize=5.2, color=COND_COL[c])
     ax.set_xticks(range(4))
     ax.set_xticklabels([r[0] for r in rows])
     ax.set_xlim(-0.5, 3.5)
-    ax.set_ylim(0.18, 1.12)
+    ax.set_ylim(0.0, 1.12)
     ax.set_ylabel("AUROC (mean $\\pm$ SD)")
     ax.legend(ncol=4, frameon=False, fontsize=6, loc="upper center",
               bbox_to_anchor=(0.5, -0.16))

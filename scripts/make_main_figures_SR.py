@@ -123,7 +123,7 @@ def fig_luad():
                         capsize=0, label=COND_LABEL[c])
         ax.set_xticks(range(len(GENES)))
         ax.set_xticklabels(GENES, style="italic")
-        ax.set_ylim(0.37, 0.74)
+        ax.set_ylim(0.34, 0.74)
         ax.set_xlim(-0.6, len(GENES) - 0.4)
         ax.set_title(f"{PROTO_LABEL[proto].capitalize()} outer folds")
         if i == 0:
@@ -230,8 +230,8 @@ def fig_crossdomain():
     ax.set_xlim(-0.55, 3.55)
     ax.set_ylim(0.40, 0.95)
     ax.set_ylabel("Pooled out-of-fold AUROC\n(95% hierarchical CI)")
-    ax.legend(ncol=4, loc="upper left", frameon=False, handletextpad=0.2,
-              columnspacing=0.9)
+    ax.legend(ncol=4, loc="lower left", frameon=False, handletextpad=0.2,
+              columnspacing=0.9, bbox_to_anchor=(0.02, 1.0))
     ax.text(3.52, 0.705, "0.70", ha="right", va="bottom", fontsize=6,
             color="#c5221f")
     for ti, verdict in enumerate(["Inconclusive\nregime (iii) by level",
@@ -270,7 +270,7 @@ def fig_crossdomain():
         else:
             ax.set_yticklabels([])
         ax.axhline(0.5, color="#dadce0", lw=0.6)
-    fig.subplots_adjust(left=0.095, right=0.99, top=0.97, bottom=0.09)
+    fig.subplots_adjust(left=0.095, right=0.99, top=0.935, bottom=0.09)
     fig.savefig(OUT / "fig_crossdomain.pdf")
     fig.savefig(OUT / "fig_crossdomain.png", dpi=200)
     plt.close(fig)

@@ -101,17 +101,17 @@ REG = [
      "the embedding already carries what\nthe vocabulary names"),
     (30.5, 55.5, AMBER, "amber", True, "Regime (ii)   complementarity",
      "the pattern channel carries what\nthe embedding does not"),
-    (59.5, 97.5, RED, "red", False, "Regime (iii)   out-of-ontology",
-     "no exploitable footprint inside the simplex"),
+    (59.5, 84.5, RED, "red", False, "Regime (iii)   out-of-ontology",
+     "no exploitable footprint\ninside the simplex"),
 ]
 for x0, x1, edge, fk, dash, head, sub in REG:
-    box(x0, x1, 73.0, 81.5, edge, FILL[fk] if not dash else FILL["grey"], dashed=dash)
-    txt((x0 + x1) / 2, 79.6, head, size=9, weight="bold",
+    box(x0, x1, 71.5, 82.5, edge, FILL[fk] if not dash else FILL["grey"], dashed=dash)
+    txt((x0 + x1) / 2, 80.6, head, size=9, weight="bold",
         color=edge if not dash else GREY)
-    txt((x0 + x1) / 2, 77.0, sub, size=7.4, color="#5f6368" if not dash else GREY)
-    elbow((x0 + x1) / 2, 81.5, 50, 84.5, edge if not dash else GREY, dash)
+    txt((x0 + x1) / 2, 77.4, sub, size=7.4, color="#5f6368" if not dash else GREY)
+    elbow((x0 + x1) / 2, 82.5, 50, 84.5, edge if not dash else GREY, dash)
     if dash:
-        txt((x0 + x1) / 2, 74.5,
+        txt((x0 + x1) / 2, 73.6,
             "EMPTY: no sub-form populated", size=6.6, weight="bold",
             color=GREY)
 
@@ -122,18 +122,20 @@ SUB = [
     (44.0, 55.5, GREY, "grey", True, "(ii-b) non-additive",
      "synergy: FC > PI and\n$I_{jk}>0$ on a stratum"),
     (59.5, 71.5, RED, "red", False, "label-space\nmismatch",
-     "encoder sees it,\nvocabulary cannot name it"),
+     "encoder sees it;\nthe vocabulary\ncannot name it"),
     (73.0, 84.5, RED, "red", False, "null below\nthe regime",
-     "invisible to the vocabulary\n$\\it{and}$ to CTransPath"),
-    (86.0, 97.5, RED, "red", False, "collapse\nto prior",
-     "too few positives to\nestimate anything"),
+     "invisible to the\nvocabulary $\\it{and}$\nto CTransPath"),
+    (86.0, 97.5, GREY, "grey", True, "estimation floor\n(no regime)",
+     "too few positives\nto estimate;\ncollapse to prior"),
 ]
 for x0, x1, edge, fk, dash, head, sub in SUB:
-    box(x0, x1, 60.0, 69.5, edge, FILL[fk], dashed=dash)
-    txt((x0 + x1) / 2, 67.2, head, size=7.6, weight="bold", color=edge)
-    txt((x0 + x1) / 2, 62.7, sub, size=6.6, color="#5f6368" if not dash else GREY)
-    parent = 43 if x1 <= 56 else 78.5
-    elbow((x0 + x1) / 2, 69.5, parent, 73.0, edge, dash)
+    box(x0, x1, 58.5, 69.5, edge, FILL[fk], dashed=dash)
+    txt((x0 + x1) / 2, 67.3, head, size=7.6, weight="bold", color=edge)
+    txt((x0 + x1) / 2, 62.0, sub, size=6.6, color="#5f6368" if not dash else GREY)
+    if head.startswith("estimation"):
+        continue
+    parent = 43 if x1 <= 56 else 72.0
+    elbow((x0 + x1) / 2, 69.5, parent, 71.5, edge, dash)
 
 # ---------------------------------------------------------------- genes
 def gene_box(x0, x1, name, edge, fk, note, dashed=False, parent=None):
@@ -151,14 +153,14 @@ def gene_box(x0, x1, name, edge, fk, note, dashed=False, parent=None):
     txt(cx, 40.6, note, size=6.4, style="italic",
         color=edge if not dashed else GREY)
     if parent is not None:
-        elbow(cx, 56.5, parent, 60.0, edge, dashed)
+        elbow(cx, 56.5, parent, 58.5, edge, dashed)
 
 
 gene_box(2.5, 13.5, "TP53", GREEN, "green", "directional,\nnot adjudicated")
 gene_box(15.5, 26.5, "EGFR", AMBER, "amber",
          "read contradicted:\nFC $-$0.062 below B2,\ninterval excludes zero")
-elbow(8.0, 56.5, 14.5, 73.0, GREEN)
-elbow(21.0, 56.5, 14.5, 73.0, AMBER)
+elbow(8.0, 56.5, 14.5, 71.5, GREEN)
+elbow(21.0, 56.5, 14.5, 71.5, AMBER)
 
 gene_box(44.0, 55.5, "KRAS", GREY, "grey",
          "conditional test on\nterciles: high$-$low\n"
@@ -168,8 +170,8 @@ gene_box(59.5, 71.5, "STK11", RED, "red", "directional,\nnot adjudicated",
          parent=65.5)
 gene_box(73.0, 84.5, "KEAP1", RED, "red", "all four conditions\n$\\leq$ 0.49, "
          "both protocols", parent=78.75)
-gene_box(86.0, 97.5, "RBM10", RED, "red", "$n_+$ = 30 $<$ 32,\nthe estimation "
-         "floor", parent=91.75)
+gene_box(86.0, 97.5, "RBM10", GREY, "grey", "$n_+$ = 30 $<$ 32,\nthe estimation "
+         "floor", dashed=True, parent=91.75)
 
 # ---------------------------------------------------------------- verdict
 txt(50, 33.0, "Cohort verdict   (mean AUROC over five seeds, threshold 0.70)",
@@ -194,7 +196,7 @@ txt(65.25, 21.4, "all six targets, under both split protocols", size=6.8,
 # ---------------------------------------------------------------- footnote
 txt(50, 14.0,
     "Values are pooled out-of-fold AUROC, mean over five seeds "
-    "(main Table 2, patient-preserved panel; CTransPath). B2 = ABMIL on embeddings; "
+    "(patient-preserved folds; CTransPath). B2 = ABMIL on embeddings; "
     "B3 = ABMIL on patterns;\nPI = concat fusion; FC = 2-additive Choquet. "
     "The contrasts that resolve are B3$-$B2 on TP53, EGFR and STK11, and "
     "FC$-$B2 on EGFR, which is negative;\nno other fusion contrast resolves, "
@@ -203,6 +205,29 @@ txt(50, 14.0,
     "whose (i) read the resolved FC loss contradicts.",
     size=6.9, color="#5f6368")
 
+def check_fit(pad_px=4):
+    fig.canvas.draw()
+    r = fig.canvas.get_renderer()
+    boxes = [q.get_window_extent(r) for q in ax.patches if isinstance(q, FancyBboxPatch)]
+    bad = 0
+    for t in ax.texts:
+        if not t.get_text().strip():
+            continue
+        tb = t.get_window_extent(r)
+        cx, cy = (tb.x0 + tb.x1) / 2, (tb.y0 + tb.y1) / 2
+        inside = [b for b in boxes if b.x0 <= cx <= b.x1 and b.y0 <= cy <= b.y1]
+        if not inside:
+            continue
+        b = min(inside, key=lambda b: b.width * b.height)
+        if (tb.x0 < b.x0 + pad_px or tb.x1 > b.x1 - pad_px
+                or tb.y0 < b.y0 + pad_px or tb.y1 > b.y1 - pad_px):
+            bad += 1
+            print("  text does not fit its box:", repr(t.get_text()))
+    if not bad:
+        print("  all texts fit their boxes")
+
+
+check_fit()
 fig.savefig("figures/signal_tree.png", bbox_inches="tight", facecolor="white")
 fig.savefig("figures/signal_tree.pdf", bbox_inches="tight", facecolor="white")
 print("escrito figures/signal_tree.png y .pdf")
