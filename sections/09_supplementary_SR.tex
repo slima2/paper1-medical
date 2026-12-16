@@ -76,29 +76,31 @@ without the S prefix refer to the main article.
 \end{figure}
 
 % --- Supplementary Fig. 2: the KRAS premise beside what was measured
-% (redrawn from data by scripts/make_supp_figures_SR.py) ---
+% (schematic premise plus the four steps tested in S10/S11) ---
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\linewidth]{fig_kras_premise}
-  \caption{\textbf{The pattern pair the literature predicts for KRAS,
-  beside what the cohort and the fitted measure show.} \textbf{a}, the
-  textbook premise, drawn for illustration and not from data: in invasive
-  mucinous adenocarcinoma, the KRAS-enriched
-  subtype,\cite{rekhtman2013krassolid} a tumour-cell layer growing along
-  alveoli (lepidic) co-occurs with dense sheet-like masses (solid), and the
-  extracellular mucin that defines the subtype has no ANORAK pattern. This
-  is the pair a synergy claim on KRAS would have to name. \textbf{b}, what
-  TCGA-LUAD shows. The pair is present in almost every slide, but at
-  fractions far below those of the archetype in panel~a. Its co-activation
-  nevertheless tracks KRAS on its own (\cref{tab:kras_coactivation}), so
-  the morphological premise holds in direction. The $2$-additive measure
-  does not name it: it assigns the pair a \emph{negative} index under both
-  cross-validation protocols, with all five seeds agreeing in sign, and the
-  pair it does select differs between the two
-  (\cref{tab:kras_interactions}). The conditional test, which stratifies on
-  the premise independently of the measure, returns empty at this cohort
-  size (\cref{tab:kras_coactivation}). What fails is the aggregator step,
-  not the morphology.}
+  \caption{\textbf{The pattern pair the literature predicts for KRAS, and
+  the four steps at which TCGA-LUAD tests it.} \textbf{a}, the textbook
+  premise as a schematic, with no data and no scale: in invasive mucinous
+  adenocarcinoma, the KRAS-enriched subtype,\cite{rekhtman2013krassolid} a
+  tumour-cell layer growing along alveoli (lepidic) co-occurs with dense
+  sheet-like masses (solid), and the extracellular mucin that defines the
+  subtype has no ANORAK pattern. This is the pair a synergy claim on KRAS
+  would have to name; it is drawn in the orange that marks it in
+  \cref{tab:kras_interactions}. \textbf{b}, the premise taken one step at
+  a time. (1) The pair is present in almost every slide, but at fractions
+  far below those of the archetype. (2) Its co-activation nevertheless
+  tracks KRAS on its own (\cref{tab:kras_coactivation}a), so the
+  morphological premise holds in direction. (3) The $2$-additive measure
+  does not name it: the pair receives a negative index under both
+  cross-validation protocols, with all five seeds agreeing in sign, and
+  the pair the measure does select differs between the two
+  (\cref{tab:kras_interactions}). (4) The conditional test, which
+  stratifies on the premise independently of the measure, returns no gain
+  at this cohort size (\cref{tab:kras_coactivation}b). Steps 1 and 2 hold
+  and steps 3 and 4 do not: what fails is the aggregator step, not the
+  morphology. The values behind steps 2 to 4 are in the two figures cited.}
   \label{fig:kras_lepidic_solid_proxy}
 \end{figure}
 

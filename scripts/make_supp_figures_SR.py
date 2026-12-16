@@ -63,65 +63,68 @@ def fmt(v, d=3):
 # KRAS premise (replaces the illustration-only Supplementary Fig. 2)
 # --------------------------------------------------------------------------
 def fig_kras_premise():
-    fig = plt.figure(figsize=(180 * MM, 88 * MM))
-    gs = fig.add_gridspec(1, 2, width_ratios=[1.0, 1.25], wspace=0.10)
+    fig = plt.figure(figsize=(180 * MM, 74 * MM))
+    gs = fig.add_gridspec(1, 2, width_ratios=[0.85, 1.3], wspace=0.16)
 
     ax = fig.add_subplot(gs[0])
     pats = ["lepidic", "acinar", "papillary", "cribriform", "micropap.",
             "solid"]
-    vals = [0.45, 0.04, 0.03, 0.02, 0.02, 0.42]
-    cols = [ORANGE, LIGHT, LIGHT, LIGHT, LIGHT, "#7E57C2"]
+    level = [1.0, 0.1, 0.07, 0.05, 0.05, 0.93]
+    cols = [ORANGE, LIGHT, LIGHT, LIGHT, LIGHT, ORANGE]
     x = np.arange(len(pats))
-    ax.bar(x, vals, color=cols, width=0.7, edgecolor="none")
-    ax.add_patch(Rectangle((len(pats) - 0.35, 0), 0.7, 0.45, fill=False,
-                           ec=RED, ls="--", lw=0.9))
-    ax.text(len(pats), 0.47, "mucin:\nno pattern", ha="center", va="bottom",
-            fontsize=6, color=RED, linespacing=1.0)
+    ax.bar(x, level, color=cols, width=0.7, edgecolor="none")
+    ax.add_patch(Rectangle((len(pats) - 0.35, 0), 0.7, 0.95, fill=False,
+                           ec=GREY, ls="--", lw=0.9))
+    ax.text(len(pats), 0.475, "no ANORAK pattern", ha="center", va="center",
+            fontsize=5.8, color=GREY, rotation=90)
+    ax.plot([0, 0, 5, 5], [1.03, 1.08, 1.08, 1.03], color=ORANGE, lw=1.0)
+    ax.text(2.5, 1.11, "co-occur: the pair a KRAS synergy claim must name",
+            ha="center", va="bottom", fontsize=6, color=ORANGE)
     ax.set_xticks(list(x) + [len(pats)])
-    ax.set_xticklabels(pats + [""], rotation=35, ha="right")
+    ax.set_xticklabels(pats + ["mucin"], rotation=35, ha="right")
     ax.set_xlim(-0.6, len(pats) + 0.6)
-    ax.set_ylim(0, 0.62)
-    ax.set_ylabel("Pattern fraction of the slide")
-    ax.set_title("Textbook premise (illustrative, not data)\n"
-                 "invasive mucinous adenocarcinoma, the KRAS-enriched subtype",
-                 fontsize=6.8, linespacing=1.25)
-    ax.text(0.5, 0.98, "lepidic and solid co-occur;\nANORAK has no mucin channel",
-            transform=ax.transAxes, ha="center", va="top", fontsize=6.2,
-            color=GREY, linespacing=1.15)
-    panel_label(ax, "a", x=-0.14, y=1.08)
+    ax.set_ylim(0, 1.28)
+    ax.set_yticks([])
+    ax.spines["left"].set_visible(False)
+    ax.set_ylabel("share of the tumour (schematic)")
+    ax.set_title("Textbook premise, schematic (not data):\n"
+                 "invasive mucinous adenocarcinoma, KRAS-enriched",
+                 fontsize=6.8, linespacing=1.25, pad=4)
+    panel_label(ax, "a", x=-0.12, y=1.13)
 
     ax = fig.add_subplot(gs[1])
     ax.axis("off")
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1)
-    ax.text(0.0, 1.02, "Measured in TCGA-LUAD (458 slides, 444 patients)",
+    ax.text(0.0, 1.03, "The premise tested in TCGA-LUAD, step by step",
             fontsize=7.2, fontweight="bold", va="bottom")
     rows = [
-        ("The pair is present, but weakly",
-         "co-activation min($f_{lep}$, $f_{sol}$) > 0 in 452 of 458 slides;\n"
-         "median 0.005; tercile cuts at 0.0028 and 0.0098", GREY),
-        ("Co-activation tracks KRAS on its own",
-         "AUROC 0.582 [0.522, 0.641]; prevalence 22.3%, 28.4% and 33.1%\n"
-         "across terciles; risk ratio high vs low 1.48 [1.02, 2.17]", BLUE),
-        ("The fitted measure does not reward the pair",
-         "FC-MIL interaction index \u22120.053 (patient-preserved) and\n"
-         "\u22120.039 (site-preserved), all five seeds negative", RED),
-        ("The conditional test finds no gain",
-         "FC\u2212PI, high minus low tercile: \u22120.024 [\u22120.117, +0.072]\n"
-         "and +0.025 [\u22120.090, +0.141]; signs disagree", RED),
+        ("1  Is the pair present?", "Yes, at trace fractions",
+         "co-activation min($f_{lep}$, $f_{sol}$) > 0 in 452 of 458 slides,\n"
+         "median 0.005, far below the archetype in a", GREY),
+        ("2  Does its co-activation track KRAS?", "Yes, in direction",
+         "KRAS prevalence rises across co-activation terciles", BLUE),
+        ("3  Does the fitted measure reward the pair?", "No",
+         "negative index under both protocols; the measure selects\n"
+         "another pair, and a different one under each protocol", ORANGE),
+        ("4  Does stratifying on the pair add accuracy?", "No",
+         "no co-activation stratum gains at this cohort size", GREY),
     ]
-    y = 0.95
-    for head, body, col in rows:
-        ax.add_patch(FancyBboxPatch((0.005, y - 0.205), 0.99, 0.20,
+    h, gap = 0.215, 0.03
+    y = 1.0
+    for q, ans, body, col in rows:
+        ax.add_patch(FancyBboxPatch((0.005, y - h), 0.99, h,
                                     boxstyle="round,pad=0.006,rounding_size=0.015",
                                     fc="white", ec=col, lw=0.8, clip_on=False))
-        ax.text(0.03, y - 0.03, head, fontsize=6.8, fontweight="bold",
-                color=col, va="top")
-        ax.text(0.03, y - 0.085, body, fontsize=6.3, color="#202124",
+        ax.text(0.03, y - 0.035, q, fontsize=6.6, fontweight="bold",
+                color="#202124", va="top")
+        ax.text(0.97, y - 0.035, ans, fontsize=6.6, fontweight="bold",
+                color=col, va="top", ha="right")
+        ax.text(0.03, y - 0.105, body, fontsize=6.1, color="#202124",
                 va="top", linespacing=1.3)
-        y -= 0.235
-    panel_label(ax, "b", x=-0.02, y=1.02)
-    fig.subplots_adjust(left=0.08, right=0.98, top=0.86, bottom=0.17)
+        y -= h + gap
+    panel_label(ax, "b", x=-0.03, y=1.03)
+    fig.subplots_adjust(left=0.05, right=0.985, top=0.84, bottom=0.16)
     save(fig, "fig_kras_premise")
 
 
