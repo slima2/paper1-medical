@@ -137,7 +137,9 @@ the micropapillary class (mean $75\%$ per patient), which is not the
 composition of lung adenocarcinoma and is most plausibly where stroma
 and other non-tumour tiles fall; pattern names are therefore labels of
 the classifier's output rather than validated tissue composition
-(Supplementary Note~5). It combines a backbone,
+(Supplementary Note~5). The column order of the stored pattern
+probabilities was verified against the per-tile classifier output on
+all $505$ slides. It combines a backbone,
 \ctranspath{},\cite{wang2022ctranspath} with a fuzzy angular-margin head
 (FuzzyArcLoss~V2, the computational-pathology extension of the
 angular-margin loss family introduced in
