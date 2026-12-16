@@ -4,8 +4,8 @@
 % adjudicated:
 %  - every deciding contrast of the regime rule is a main display item
 %    (Fig. 2b, fig:luad_results; exact values in Supplementary Tables);
-%  - the KRAS conditional synergy test is one paragraph; its textbook
-%    morphology figure is Supplementary Fig. fig:kras_lepidic_solid_proxy;
+%  - the exploratory KRAS conditional test is one paragraph; the literature
+%    figure is Supplementary Fig. fig:kras_premise;
 %  - the signal-tree taxonomy figure and the PID-regime mapping table are
 %    Supplementary items (fig:signal_tree, tab:pid_regimes): the LUAD reads
 %    are directional, so neither belongs among the headline results;
@@ -133,41 +133,38 @@ unsupported but contradicted. The loss belongs to the Choquet model on
 this encoder, not to the gene: with UNI2-h it disappears (Supplementary
 Note~8).
 
-\paragraph{Complementarity, regime~(ii): tested on KRAS, not
-supported.} The literature expects lepidic and solid patterns to occur
-together in \textit{KRAS}-mutant tumours, as a proxy for invasive
-mucinous adenocarcinoma\cite{rekhtman2013krassolid}
-(\cref{fig:kras_lepidic_solid_proxy}). The fitted model does not support
-that premise. It gives the lepidic--solid pair a \emph{negative}
-interaction under both protocols ($-0.053$ and $-0.039$, all five seeds
-agreeing), and the pair it favours instead changes with the protocol,
-from micropapillary--solid to cribriform--micropapillary
-(\cref{fig:encoder_kras}c). We tested the predicted pair anyway.
-Because a cohort-wide difference cannot test a claim about a subgroup,
-we split the $444$ patients into thirds by how strongly both patterns
-are present, $\min(f_{\text{lep}}, f_{\text{sol}})$, a quantity computed
-without the mutation labels. The pair appears in $452$ of $458$ slides
-but weakly (median $0.005$), so there is no distinct subgroup to
-isolate. Still, this co-activation tracks \textit{KRAS} on its own
-(\auroc{} $0.582$; prevalence rising from $22.3\%$ to $33.1\%$ across
-thirds, risk ratio $1.48$ $[1.02,\,2.17]$). The subgroup test finds
-nothing (\cref{tab:kras_coactivation}): no third shows a gain whose
-interval excludes zero under either protocol, and the difference
-between the highest and lowest third is $-0.024$
-$[-0.117,\,{+}0.072]$ patient-preserved and ${+}0.025$
-$[-0.090,\,{+}0.141]$ site-preserved. Both are unresolved and they
-disagree in sign, the pattern expected from no effect rather than from
-a small one. Two limits explain this. With $444$ patients the design
-detects only $0.135$ \auroc{} ($0.165$ site-preserved) at $80\%$ power,
-several times any aggregator gain reported in this literature
-($0.008$--$0.046$, \cref{tab:literature_power_audit}); and there was no
-gain to locate, since \fcmil{} scores $0.505$ on \textit{KRAS}. What
-remains is an association the model does not use: the hand-computed
-co-activation feature tracks \textit{KRAS} better than the trained
-model. Whether this is a synergy the model fails to learn or an
-association no model would exploit, only a cohort of roughly $9{,}000$
-patients could decide (\cref{tab:design_power}); the alternative is
-untested, not excluded.
+\paragraph{Complementarity, regime~(ii): explored on KRAS, not
+supported.} No published work predicts a pattern pair for
+\textit{KRAS}. Its reported correlates are solid growth on its own and
+mucinous histology, which ANORAK does not name, while lepidic growth
+goes with \textit{EGFR}\cite{rekhtman2013krassolid}
+(\cref{fig:kras_premise}). We therefore let the fitted model name the
+pair, and it names no stable one: its two largest interactions,
+micropapillary--solid and cribriform--micropapillary, swap places
+between protocols (\cref{fig:encoder_kras}c). We tested both as
+exploratory hypotheses. Because a cohort-wide difference cannot test a
+claim about a subgroup, we split the $444$ patients into thirds by how
+strongly both patterns are present, $\min(f_j, f_k)$, a quantity
+computed without the mutation labels. Neither test finds a gain
+(\cref{tab:kras_coactivation}). The difference between the highest and
+lowest third is $-0.063$ $[-0.178,\,{+}0.056]$ patient-preserved and
+$-0.051$ $[-0.167,\,{+}0.064]$ site-preserved for micropapillary--solid,
+and ${+}0.046$ $[-0.069,\,{+}0.166]$ and ${+}0.035$
+$[-0.070,\,{+}0.142]$ for cribriform--micropapillary. Across all $15$
+pairs no interval excludes zero under either protocol. Two limits
+explain this. With $444$ patients the design detects only $0.166$
+\auroc{} ($0.171$ site-preserved) at $80\%$ power, several times any
+aggregator gain reported in this literature ($0.008$--$0.046$,
+\cref{tab:literature_power_audit}); and there was no gain to locate,
+since \fcmil{} scores $0.505$ on \textit{KRAS}. What remains is a weak
+association the model does not use: cribriform--micropapillary
+co-activation tracks \textit{KRAS} on its own (prevalence rising from
+$20.9\%$ to $33.1\%$ across thirds, risk ratio $1.58$
+$[1.07,\,2.33]$) while every trained model stays at chance. Whether
+this is a synergy the model fails to learn or an association no model
+would exploit, only a cohort of roughly $13{,}500$ patients could
+decide (\cref{tab:design_power}); the alternative is untested, not
+excluded.
 
 \paragraph{Out-of-ontology, regime~(iii): STK11, with KEAP1 and RBM10
 below it.} For these three genes the pattern channel adds nothing
@@ -193,11 +190,11 @@ both channels are at chance, so more LUAD slides will not help; what is
 missing is a better representation. \textit{RBM10} is not empty but
 unestimable: its spread across seeds ($\pm0.031$ to $\pm0.055$ with
 $30$ positives) swamps the $\pm0.02$ differences, so what is missing is
-patients. \textit{KRAS} is a third case, its pattern side tracking the
-mutation while the model stays at chance. One Inconclusive label thus
-covers three states (empty, unestimable, unused), calling for a new
-representation, a larger cohort, and a cohort twenty to thirty times
-larger (\cref{tab:design_power}).
+patients. \textit{KRAS} is a third case, a simple pattern summary
+weakly tracking the mutation while every model stays at chance. One
+Inconclusive label thus covers three states (empty, unestimable,
+unused), calling for a new representation, a larger cohort, and a
+cohort about thirty times larger (\cref{tab:design_power}).
 
 \begin{figure}[htbp]
 \centering
@@ -217,11 +214,11 @@ margin, which no contrast reaches with either encoder. The level rises
 but the widths do not shrink, so no regime reading changes.
 \textbf{c}, \fcmil{} interaction indices for \textit{KRAS}, seed mean,
 upper triangle patient-preserved and lower triangle site-preserved
-folds. The lepidic--solid pair (outlined), the morphological proxy of
-invasive mucinous adenocarcinoma, is negative under both protocols, and
-the most positive pair differs between them (micropapillary$\times$solid
-patient-preserved, cribriform$\times$micropapillary site-preserved).
-With \fcmil{} at chance on \textit{KRAS}, neither is read as a synergy.
+folds. Two pairs rank in the top two under both protocols and swap
+places between them: micropapillary$\times$solid (outlined; largest
+patient-preserved) and cribriform$\times$micropapillary (largest
+site-preserved). Both are tested in \cref{tab:kras_coactivation}. With
+\fcmil{} at chance on \textit{KRAS}, no index is read as a synergy.
 Exact values are in
 \cref{tab:e4_uni2h,tab:kras_interactions} and Supplementary Note~8.}
 \label{fig:encoder_kras}

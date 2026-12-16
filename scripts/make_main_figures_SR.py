@@ -373,8 +373,8 @@ def fig_encoder_kras():
                 ax.text(j, i, f"{v:+.2f}".replace("+0", "+").replace("-0", "$-$"),
                         ha="center", va="center", fontsize=5.0,
                         color="white" if abs(v) > 0.6 * vmax else "#202124")
-    li, si = PATTERNS.index("lepidic"), PATTERNS.index("solid")
-    for (i, j) in ((li, si), (si, li)):
+    mi, si = PATTERNS.index("micropapillary"), PATTERNS.index("solid")
+    for (i, j) in ((mi, si), (si, mi)):
         ax.add_patch(Rectangle((j - 0.5, i - 0.5), 1, 1, fill=False,
                                ec="black", lw=1.2))
     ax.set_xticks(range(n))

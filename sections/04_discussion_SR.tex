@@ -51,12 +51,15 @@ instrument named the bottleneck, and acting on it moved the gene.
 
 The model that combines patterns non-additively did not win on
 accuracy. What its interaction weights
-did provide is a model whose reasoning a pathologist can check. On
-\textit{KRAS} the textbook expectation is that lepidic and solid
-patterns co-occur, and the model failed that check twice: it gave the
-pair a negative weight, and the pair it favoured instead changed with
-the fold protocol (\cref{fig:encoder_kras}c). We report these
-failures rather than the largest cell of
+did provide is a model whose reasoning a pathologist can check. For
+\textit{KRAS} the published correlates are a single pattern, solid
+growth, and mucinous histology, which the vocabulary does not name;
+lepidic growth goes with \textit{EGFR} instead, and no pattern pair is
+predicted.\cite{rekhtman2013krassolid} The model's two largest positive
+pairs, micropapillary$\times$solid and cribriform$\times$micropapillary,
+swap places between fold protocols, and neither gains where it is
+present (\cref{fig:encoder_kras}c). We report this rather than the
+largest cell of
 \cref{tab:luad_contrasts} on purpose. The $0.025$ gain of
 \fcmil{} over \piabmil{} on \textit{KEAP1}, for example, is the size of
 difference the literature reports as a finding, and the bootstrap does
@@ -68,8 +71,10 @@ from the four ways two sources can share information about a target, so
 they apply to any problem that pairs an expert vocabulary with a learned
 encoder. This also makes them testable. The non-additive model should
 gain only on targets with synergistic information, and only in patients
-where the named pattern pair is present. \textit{KRAS} was the one case
-where this could be tested, and it returned nothing; a framework whose
+where the named pattern pair is present. Where the answer was known the
+test returned it, finding a planted pair at $n=444$ and no interacting
+pair in the electrocardiogram; on \textit{KRAS}, where no pair is
+known, the exploratory test returned nothing. A framework whose
 predictions could not fail would not be worth transferring. That the
 regimes agree with what is known about \textit{KEAP1} (a biochemical
 pathway) and \textit{STK11} (the immune microenvironment) is a
@@ -109,7 +114,7 @@ Second, the cohorts are small, which is the condition the instrument is
 built for rather than a flaw it suffers. All primary numbers come from
 cross-validation on one retrospective cohort, one to two orders of
 magnitude smaller than the proprietary cohorts behind foundation-scale
-models. No single institution holds the $9{,}000$--$13{,}400$ patients a
+models. No single institution holds the $13{,}500$--$14{,}500$ patients a
 subgroup test would need (\cref{tab:design_power}), so claims about
 pattern interactions will need multi-institutional cohorts; what one
 cohort can report is the number needed, and the instrument returns it.
@@ -129,8 +134,8 @@ the four-model protocol with its noise-aware rule certifies equivalence
 where the cohort is large enough (the electrocardiogram), returns a
 justified null and the sample size that would resolve it in small
 cohorts, and names a remedy that can be acted on
-(\textit{KEAP1}). Second, the synergy test can fail, and on
-\textit{KRAS} it returned nothing. Third, the procedure ports: across
+(\textit{KEAP1}). Second, the interaction test finds a planted pair
+and certifies the absence of one in the electrocardiogram. Third, the procedure ports: across
 three vocabularies and four encoders it returns a reading on every
 target, and in a new cohort it traces a predictor's collapse to the
 transported decision function rather than to the tissue. One further

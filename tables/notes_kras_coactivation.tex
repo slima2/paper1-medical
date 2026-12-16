@@ -1,27 +1,39 @@
-% Notes to the Supplementary figure that replaced tables/tab_kras_coactivation.tex
-% (moved verbatim from that table's footnote block).
-Terciles of patient-level lepidic$\,\times\,$solid co-activation, defined as
-$\min(f_{\text{lep}}, f_{\text{sol}})$ over the slide's hard pattern
-assignment and averaged across a patient's slides
-($n\!=\!444$ patients, $458$ slides). The cut uses only the ANORAK pattern
-head, so it is independent of every mutation-side quantity reported here and
-cannot have been chosen to favour the contrast. Strata are disjoint in
-co-activation range (low ends at $0.0028$, mid begins at $0.0028$, high begins
-at $0.0098$) and disjoint in patients, so the two bootstrap distributions in
-the high${-}$low difference are independent and their elementwise difference is a valid
-interval for the difference.
-Regime~(ii-b) predicts that FC${-}$PI grows with co-activation. It does not.
-None of the six stratum intervals excludes zero, and the high${-}$low
-difference is $-0.024$ patient-preserved against ${+}0.025$ site-preserved:
-the two protocols disagree in sign, which is what a null looks like and not
-what an effect too small to resolve looks like, since a real effect would at
-least agree on direction. In the high tercile, where the premise should hold
-best, FC${-}$PI is $-0.028$ and $-0.003$. The design could only have
-resolved a difference of $0.135$ ($0.165$ under site preservation) at
-$80\%$ power, so this is a bounded null and not a refutation
-(\cref{tab:design_power}).
-The stratifying variable is itself associated with the target, co-activation
-alone predicts KRAS at $\auroc\!=\!0.582$ $[0.522,\,0.641]$, with prevalence
-rising monotonically across terciles (risk ratio high\,vs\,low $1.48$
-$[1.02,\,2.17]$, Cochran--Armitage $p\!=\!0.038$), so the null concerns the
-aggregator, not the morphology.
+% Notes to Supplementary Fig. tab:kras_coactivation. Source:
+% data/stratified/kras_<pair>.json and data/kras_conditional_contrast_all_pairs.csv,
+% computed on the patient-level OOF of the run of record (corrected fusion
+% heads, seeds 42-442). An earlier version of this figure was computed on
+% predictions of the original fusion heads and is superseded.
+Co-activation of a pair $(j,k)$ is $\min(f_j, f_k)$ over the slide's
+hard pattern assignment, averaged across a patient's slides
+($n\!=\!444$ patients), and cut into terciles of $148$ patients. The cut
+uses only the ANORAK pattern head, so it is independent of every
+mutation-side quantity reported here. Strata are disjoint in patients,
+so the two bootstrap distributions in the high${-}$low difference are
+independent and their elementwise difference is a valid interval for
+the difference. The hard assignment places most tiles in the
+micropapillary class (mean $75\%$ per patient), so a pair that contains
+micropapillary is in practice stratified on its other pattern; the
+micropapillary$\,\times\,$solid co-activation tracks the solid fraction
+(medians $0.084$ and $0.087$). The pair is therefore read as a
+model-named hypothesis, not as a statement about micropapillary
+histology (Supplementary Note~5).
+Regime~(ii-b) predicts that FC${-}$PI grows with co-activation. It does
+not. For micropapillary$\,\times\,$solid the high${-}$low difference
+is $-0.063$ $[-0.178,\,{+}0.056]$ patient-preserved and $-0.051$
+$[-0.167,\,{+}0.064]$ site-preserved, and the co-activation does not
+track KRAS ($\auroc\!=\!0.471$ $[0.409,\,0.531]$; risk ratio high
+versus low $0.74$ $[0.51,\,1.08]$). For
+cribriform$\,\times\,$micropapillary the difference is ${+}0.046$
+$[-0.069,\,{+}0.166]$ and ${+}0.035$ $[-0.070,\,{+}0.142]$, while the
+co-activation does track KRAS ($\auroc\!=\!0.555$ $[0.495,\,0.618]$;
+prevalence $20.9\%$, $29.7\%$ and $33.1\%$ across terciles, risk ratio
+$1.58$ $[1.07,\,2.33]$, Cochran--Armitage $p\!=\!0.020$), so for that
+pair the null concerns the aggregator, not the morphology. Across all
+$15$ pairs the high${-}$low difference ranges from $-0.063$ to
+${+}0.096$ patient-preserved and from $-0.051$ to ${+}0.074$
+site-preserved, and none of the $30$ intervals excludes zero, without
+any correction for multiplicity. The largest, ${+}0.096$
+$[-0.029,\,{+}0.214]$, belongs to pairs whose co-activation reduces to
+the lepidic fraction. The design could only have resolved a difference
+of about $0.166$ ($0.171$ under site preservation) at $80\%$ power, so
+this is a bounded null and not a refutation (\cref{tab:design_power}).

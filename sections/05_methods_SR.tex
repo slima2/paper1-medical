@@ -130,7 +130,14 @@ The six-pattern classifier was trained on the Zenodo-ANORAK
 dataset\cite{anorak2024,ANORAKZenodo}, $732$ expert-annotated
 tiles spanning lepidic, acinar, papillary, micropapillary,
 solid and cribriform, reduced to $637$ after exclusion of
-``other tissue'' (class~0) tiles. It combines a backbone,
+``other tissue'' (class~0) tiles. Because the head has no class for
+non-tumour tissue, every tile of a whole slide is assigned to one of
+the six patterns. On TCGA-LUAD the hard assignment places most tiles in
+the micropapillary class (mean $75\%$ per patient), which is not the
+composition of lung adenocarcinoma and is most plausibly where stroma
+and other non-tumour tiles fall; pattern names are therefore labels of
+the classifier's output rather than validated tissue composition
+(Supplementary Note~5). It combines a backbone,
 \ctranspath{},\cite{wang2022ctranspath} with a fuzzy angular-margin head
 (FuzzyArcLoss~V2, the computational-pathology extension of the
 angular-margin loss family introduced in
@@ -401,8 +408,8 @@ must be deterministic functions of the same slide for
 \cref{eq:modality_ceiling} to hold and \ctranspath{} is the encoder the
 pattern classifier and the released tooling were built on. \emph{Scarce}
 is, correspondingly, a statement about resolution rather than about the
-field: $444$ patients is one to two orders of magnitude below the
-$9{,}000$--$13{,}400$ that \cref{tab:design_power} gives for resolving
+field: $444$ patients is about thirty times below the
+$13{,}500$--$14{,}500$ that \cref{tab:design_power} gives for resolving
 a mid-range conditional aggregator gain, and every public histology-to-genotype
 cohort is of that order. We tested the argument by re-running the four
 conditions with UNI2-h,\cite{chen2024uni} a $1{,}536$-d ViT-H/14, in
@@ -591,8 +598,8 @@ of (ii-b). Both requirements bind. Across the $180$ gene,
 protocol and pair combinations of the LUAD run the five seeds agree on
 the sign in $162$ ($90\%$), so the indices are reproducible at this
 cohort size; but on KRAS the pair the criterion selects is not the same
-under the two protocols, which is why that read is reported as failing
-on its premise (\cref{tab:kras_interactions}). Reproducibility is also
+under the two protocols, which is why that read is reported as
+exploratory (\cref{tab:kras_interactions}). Reproducibility is also
 conditional on the task being hard. The ontology ablation of
 Supplementary Note~6 fits the same measure at $n\!=\!18{,}869$ and finds
 that where the vocabulary channel saturates no pair reproduces across
@@ -620,16 +627,16 @@ with $\mathrm{SE}_{n_0}$ recovered from the bootstrap percentile interval
 as $(\mathrm{ci}_{\mathrm{hi}}-\mathrm{ci}_{\mathrm{lo}})/(2\times1.96)$.
 For the conditional contrast of \cref{tab:kras_coactivation}
 ($\mathrm{FC}-\mathrm{PI}$, high minus low co-activation tercile) the
-intervals are $[-0.117,+0.072]$ patient-preserved and $[-0.090,+0.141]$
-site-preserved, so $\mathrm{SE}_{444}\!=\!0.048$ and $0.059$. At
+median over the $15$ pattern pairs is $\mathrm{SE}_{444}\!=\!0.059$
+patient-preserved and $0.061$ site-preserved. At
 $\delta\!=\!0.03$, the mid-range of the aggregator gains this literature
-reports, \cref{eq:design_n} gives $444\,(2.80\times0.048/0.03)^2 \approx
-9{,}000$ patients patient-preserved and $444\,(2.80\times0.059/0.03)^2
-\approx 13{,}400$ site-preserved; at $\delta\!=\!0.05$, $3{,}200$ and
-$4{,}800$. The KRAS-positive column multiplies by the $27.9\%$
+reports, \cref{eq:design_n} gives $444\,(2.80\times0.059/0.03)^2 \approx
+13{,}500$ patients patient-preserved and $444\,(2.80\times0.061/0.03)^2
+\approx 14{,}500$ site-preserved; at $\delta\!=\!0.05$, $4{,}900$ and
+$5{,}200$. The KRAS-positive column multiplies by the $27.9\%$
 patient-level prevalence. Inverting \cref{eq:design_n} gives the smallest
 effect the present cohort resolves, $2.80\times\mathrm{SE}_{444}
-\!=\!0.135$ and $0.165$. The second form is the equivalence version
+\!=\!0.166$ and $0.171$. The second form is the equivalence version
 reported per gene in \cref{tab:threshold_sensitivity}c: a contrast with
 point estimate $\hat d$ and bootstrap half-width $h_{n_0}$ is certified
 inside $\pm\delta$ once $|\hat d| + h_{n_0}\sqrt{n_0/n} \le \delta$, so
@@ -697,11 +704,12 @@ head losing what a non-additive head keeps is the signature a
 synergistic atom predicts, so gating (ii) on \piabmil{} alone would
 exclude exactly the case the sub-form exists to name; the criterion is
 stated this way for that reason and not because any gene here exhibits
-it. KRAS, the gene the sub-form was tested on, fails the criterion
+it. KRAS, the gene the sub-form was explored on, fails the criterion
 before either contrast is read: the pair the rule selects is not the
-same under the two protocols, and the pair the pathology predicts
-carries a negative index under both
-(\cref{tab:kras_interactions}). It then fails on both counts as well:
+same under the two protocols (\cref{tab:kras_interactions}), so the
+conditional contrast was run, as an exploratory test, on both pairs
+that rank in the top two under both protocols,
+micropapillary$\times$solid and cribriform$\times$micropapillary. It then fails on both counts as well:
 the conditional contrast is unresolved
 (\cref{tab:kras_coactivation}), and the unconditional ordering is
 $\mathrm{FC}\!=\!0.505$ below $\mathrm{PI}\!=\!0.511$, both within a

@@ -163,8 +163,8 @@ elbow(8.0, 56.5, 14.5, 71.5, GREEN)
 elbow(21.0, 56.5, 14.5, 71.5, AMBER)
 
 gene_box(44.0, 55.5, "KRAS", GREY, "grey",
-         "conditional test on\nterciles: high$-$low\n"
-         "$-0.024$ and $+0.025$",
+         "exploratory pair tests:\nno tercile gains;\n"
+         "0 of 30 intervals",
          dashed=True, parent=49.75)
 gene_box(59.5, 71.5, "STK11", RED, "red", "directional,\nnot adjudicated",
          parent=65.5)

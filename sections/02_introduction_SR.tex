@@ -77,11 +77,13 @@ own evidence. \emph{(1)}~The four-model protocol and its decision rule;
 every difference on every target is reported with its interval
 (\cref{fig:luad_results}b), and the remedy it names is actionable:
 changing only the encoder, as it prescribed, moved \textit{KEAP1}.
-\emph{(2)}~A test of synergy that can
-fail: if two named patterns act jointly, the model that captures
-pattern interactions should gain specifically in patients where both
-patterns are present. On KRAS, the one gene where this could be tested,
-it found no such gain. \emph{(3)}~Portability of the procedure, not of a
+\emph{(2)}~A test of pattern interaction,
+checked in both directions: if two patterns act jointly, the model that
+captures pattern interactions should gain specifically in patients
+where both are present. It finds such a pair when one is planted into
+the real LUAD features at the same cohort size, and it finds none among
+the $71$ statements of the electrocardiogram, the one cohort large
+enough to certify an absence. \emph{(3)}~Portability of the procedure, not of a
 model: only the vocabulary and the encoder change when the same protocol
 runs on glioma MRI, on the electrocardiogram and on a second lung
 adenocarcinoma cohort, and the released code runs it on new problems.
@@ -94,7 +96,7 @@ patients with $30$ to $220$ positives per gene, $106$ in the external
 cohort, $577$ glioma cases. At these sizes the typical gain reported for
 a new aggregation method (median $0.016$ \auroc{}) cannot be resolved
 (\cref{tab:literature_power_audit}), and resolving a mid-range gain
-within a patient subgroup would take $9{,}000$--$13{,}400$ patients
+within a patient subgroup would take $13{,}500$--$14{,}500$ patients
 (\cref{tab:design_power}). A stronger encoder does not change this,
 because each reading depends on the \emph{width} of a difference's
 interval, which shrinks only with more patients, not on the
@@ -131,8 +133,8 @@ differences of $0.04$--$0.10$ \auroc{} per gene and no deciding
 difference is that large. It still separates failures that one average
 would merge: what the vocabulary leaves out (\textit{TP53},
 \textit{EGFR}), a gene invisible to both channels under \ctranspath{} (\textit{KEAP1}), one
-with too few positives (\textit{RBM10}) and a pattern synergy the data do
-not support (\textit{KRAS}). In glioma MRI and the electrocardiogram it
+with too few positives (\textit{RBM10}) and an exploratory pattern
+pair the data do not support (\textit{KRAS}). In glioma MRI and the electrocardiogram it
 settles its verdicts with enough cases, and in a new cohort it reports
 Inconclusive rather than a confident wrong call. We conclude that
 cross-domain medical prediction should be reported with a per-target

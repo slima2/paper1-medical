@@ -67,48 +67,45 @@ def fig_kras_premise():
     gs = fig.add_gridspec(1, 2, width_ratios=[0.85, 1.3], wspace=0.16)
 
     ax = fig.add_subplot(gs[0])
-    pats = ["lepidic", "acinar", "papillary", "cribriform", "micropap.",
-            "solid"]
-    level = [1.0, 0.1, 0.07, 0.05, 0.05, 0.93]
-    cols = [ORANGE, LIGHT, LIGHT, LIGHT, LIGHT, ORANGE]
-    x = np.arange(len(pats))
-    ax.bar(x, level, color=cols, width=0.7, edgecolor="none")
-    ax.add_patch(Rectangle((len(pats) - 0.35, 0), 0.7, 0.95, fill=False,
-                           ec=GREY, ls="--", lw=0.9))
-    ax.text(len(pats), 0.475, "no ANORAK pattern", ha="center", va="center",
-            fontsize=5.8, color=GREY, rotation=90)
-    ax.plot([0, 0, 5, 5], [1.03, 1.08, 1.08, 1.03], color=ORANGE, lw=1.0)
-    ax.text(2.5, 1.11, "co-occur: the pair a KRAS synergy claim must name",
-            ha="center", va="bottom", fontsize=6, color=ORANGE)
-    ax.set_xticks(list(x) + [len(pats)])
-    ax.set_xticklabels(pats + ["mucin"], rotation=35, ha="right")
-    ax.set_xlim(-0.6, len(pats) + 0.6)
-    ax.set_ylim(0, 1.28)
-    ax.set_yticks([])
-    ax.spines["left"].set_visible(False)
-    ax.set_ylabel("share of the tumour (schematic)")
-    ax.set_title("Textbook premise, schematic (not data):\n"
-                 "invasive mucinous adenocarcinoma, KRAS-enriched",
+    amount = ["0%", ">5%", ">20%", ">50%"]
+    rate = [26, 46, 55, 61]
+    x = np.arange(len(amount))
+    ax.bar(x, rate, color=["#c6dbef", "#6baed6", "#2171b5", "#08519c"],
+           width=0.62, edgecolor="none")
+    for xi, r in zip(x, rate):
+        ax.text(xi, r + 1.5, f"{r}%", ha="center", va="bottom", fontsize=6.2)
+    ax.set_xticks(x)
+    ax.set_xticklabels(amount)
+    ax.set_xlabel("Amount of solid pattern in the tumour")
+    ax.set_ylabel("KRAS-mutant (% of tumours)")
+    ax.set_ylim(0, 92)
+    ax.text(-0.45, 88, "Lepidic: opposite trend, goes with EGFR\n"
+            "Mucinous: KRAS-enriched, not an ANORAK pattern\n"
+            "No pattern pair is predicted",
+            fontsize=5.8, color=GREY, va="top", linespacing=1.35)
+    ax.set_title("What the literature reports\n"
+                 "(Rekhtman et al. 2013, 180 resected LUAD)",
                  fontsize=6.8, linespacing=1.25, pad=4)
-    panel_label(ax, "a", x=-0.12, y=1.13)
+    panel_label(ax, "a", x=-0.14, y=1.08)
 
     ax = fig.add_subplot(gs[1])
     ax.axis("off")
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1)
-    ax.text(0.0, 1.03, "The premise tested in TCGA-LUAD, step by step",
+    ax.text(0.0, 1.03, "What TCGA-LUAD can test, step by step",
             fontsize=7.2, fontweight="bold", va="bottom")
     rows = [
-        ("1  Is the pair present?", "Yes, at trace fractions",
-         "co-activation min($f_{lep}$, $f_{sol}$) > 0 in 452 of 458 slides,\n"
-         "median 0.005, far below the archetype in a", GREY),
-        ("2  Does its co-activation track KRAS?", "Yes, in direction",
-         "KRAS prevalence rises across co-activation terciles", BLUE),
-        ("3  Does the fitted measure reward the pair?", "No",
-         "negative index under both protocols; the measure selects\n"
-         "another pair, and a different one under each protocol", ORANGE),
-        ("4  Does stratifying on the pair add accuracy?", "No",
-         "no co-activation stratum gains at this cohort size", GREY),
+        ("1  Does the literature name a pattern pair?", "No",
+         "solid growth on its own; mucin lies outside the vocabulary", GREY),
+        ("2  Does the fitted measure name a stable pair?", "No",
+         "micropapillary $\\times$ solid and cribriform $\\times$ micropapillary\n"
+         "swap the top two places between protocols (Fig. S11)", ORANGE),
+        ("3  Does stratifying on either pair add accuracy?", "No",
+         "high $-$ low FC$-$PI unresolved for both; 0 of 30 intervals\n"
+         "exclude zero across all 15 pairs (Fig. S10)", ORANGE),
+        ("4  Could this cohort resolve such a gain?", "No",
+         "smallest resolvable difference 0.166 AUROC; about 13,500\n"
+         "patients for a 0.03 gain (Fig. S12)", GREY),
     ]
     h, gap = 0.215, 0.03
     y = 1.0
@@ -124,7 +121,7 @@ def fig_kras_premise():
                 va="top", linespacing=1.3)
         y -= h + gap
     panel_label(ax, "b", x=-0.03, y=1.03)
-    fig.subplots_adjust(left=0.05, right=0.985, top=0.84, bottom=0.16)
+    fig.subplots_adjust(left=0.09, right=0.985, top=0.84, bottom=0.16)
     save(fig, "fig_kras_premise")
 
 
@@ -285,60 +282,113 @@ def fig_mutation_prevalence():
 # --------------------------------------------------------------------------
 # KRAS conditional test and interaction indices
 # --------------------------------------------------------------------------
-def fig_kras_coactivation():
-    strata = ["Low", "Mid", "High"]
-    pos = [33, 42, 49]
-    prev = [22.3, 28.4, 33.1]
-    pat = [(-0.004, -0.072, 0.062), (-0.000, -0.078, 0.086),
-           (-0.028, -0.095, 0.041), (-0.024, -0.117, 0.072)]
-    site = [(-0.028, -0.102, 0.042), (0.021, -0.044, 0.095),
-            (-0.003, -0.095, 0.079), (0.025, -0.090, 0.141)]
-    fig = plt.figure(figsize=(180 * MM, 64 * MM))
-    gs = fig.add_gridspec(1, 2, width_ratios=[0.8, 1.4], wspace=0.30)
-    ax = fig.add_subplot(gs[0])
-    ax.bar(range(3), prev, color=["#c6dbef", "#6baed6", "#2171b5"], width=0.6)
-    for i in range(3):
-        ax.text(i, prev[i] + 0.8, f"{prev[i]:.1f}%\n{pos[i]}/148",
-                ha="center", fontsize=6, linespacing=1.1)
-    ax.set_xticks(range(3))
-    ax.set_xticklabels([f"{s}\ntercile" for s in strata])
-    ax.set_ylim(0, 45)
-    ax.set_ylabel("KRAS prevalence (%)")
-    ax.set_title("Co-activation tracks KRAS\nRR 1.48 [1.02, 2.17]; AUROC 0.582",
-                 fontsize=6.8, linespacing=1.2)
-    panel_label(ax, "a", x=-0.22)
+KRAS_PAIRS = [("micropapillary", "solid"), ("cribriform", "micropapillary")]
 
-    ax = fig.add_subplot(gs[1])
+
+def _kras_pair(a, b):
+    import json
+    return json.loads((DATA / "stratified" / f"kras_{a}_{b}.json").read_text())
+
+
+def fig_kras_coactivation():
+    res = [_kras_pair(a, b) for a, b in KRAS_PAIRS]
+    names = [f"{a} $\\times$ {b}" for a, b in KRAS_PAIRS]
+    strata = ["low", "mid", "high"]
+    fig = plt.figure(figsize=(180 * MM, 135 * MM))
+    gs = fig.add_gridspec(2, 2, width_ratios=[0.7, 1.45], height_ratios=[1.35, 1],
+                          wspace=0.62, hspace=0.62)
+
+    ax = fig.add_subplot(gs[0, 0])
+    w = 0.36
+    pair_col = ["#1b9e77", "#7570b3"]
+    for k, (r, col) in enumerate(zip(res, pair_col)):
+        prev = [100 * r["strata"][s]["prevalence"] for s in strata]
+        xs = np.arange(3) + (k - 0.5) * w
+        ax.bar(xs, prev, width=w * 0.92, color=col, alpha=0.85)
+        for xi, p in zip(xs, prev):
+            ax.text(xi, p + 0.8, f"{p:.0f}", ha="center", fontsize=5.4)
+    ax.set_xticks(range(3))
+    ax.set_xticklabels([f"{s.capitalize()}\ntercile" for s in strata])
+    ax.set_ylim(0, 46)
+    ax.set_ylabel("KRAS prevalence (%)")
+    rr = [r["risk_ratio_high_low"] for r in res]
+    ax.set_title("Does co-activation track KRAS?", fontsize=6.8)
+    ax.legend(handles=[
+        Patch(color=pair_col[0], label=f"mic $\\times$ sol, RR {rr[0]['rr']:.2f} "
+              f"[{rr[0]['ci_lo']:.2f}, {rr[0]['ci_hi']:.2f}]"),
+        Patch(color=pair_col[1], label=f"cri $\\times$ mic, RR {rr[1]['rr']:.2f} "
+              f"[{rr[1]['ci_lo']:.2f}, {rr[1]['ci_hi']:.2f}]")],
+        loc="upper left", frameon=False, fontsize=5.4)
+    panel_label(ax, "a", x=-0.26)
+
+    ax = fig.add_subplot(gs[0, 1])
     ax.axvspan(-MARGIN, MARGIN, color=BAND, lw=0, zorder=0)
     ax.axvline(0, color=GREY, lw=0.6)
-    labels = ["Low", "Mid", "High", "High $-$ Low"]
-    for k in range(4):
-        yb = 3 - k
-        for proto, vals, dy in (("patient", pat, 0.15), ("site", site, -0.15)):
-            p, lo, hi = vals[k]
-            ci_point(ax, yb + dy, p, lo, hi, PROTO_COL[proto],
-                     marker="o" if proto == "patient" else "s",
+    rows, ylab = [], []
+    for name, r in zip(["mic $\\times$ sol", "cri $\\times$ mic"], res):
+        for s in strata:
+            rows.append({p: r["strata"][s][f"fc_pi_{p}"] for p in ("patient", "site")})
+            ylab.append(f"{name}, {s}")
+        rows.append(r["high_minus_low"])
+        ylab.append(f"{name}, high $-$ low")
+    n = len(rows)
+    for k, row in enumerate(rows):
+        yb = n - 1 - k
+        for proto, dy in (("patient", 0.19), ("site", -0.19)):
+            v = row[proto]
+            ci_point(ax, yb + dy, v["point"], v["ci_lo"], v["ci_hi"],
+                     PROTO_COL[proto], marker="o" if proto == "patient" else "s",
                      filled=False)
-            ax.text(0.175, yb + dy, f"{fmt(p)} [{fmt(lo)}, {fmt(hi)}]",
-                    va="center", fontsize=5.6, color=PROTO_COL[proto])
-    ax.axhline(0.5, color=LIGHT, lw=0.6)
-    ax.set_yticks(range(4))
-    ax.set_yticklabels(labels[::-1])
-    ax.set_xlim(-0.13, 0.30)
-    ax.set_ylim(-0.6, 3.6)
+            ax.text(0.33, yb + dy, f"{fmt(v['point'])} [{fmt(v['ci_lo'])}, {fmt(v['ci_hi'])}]",
+                    va="center", fontsize=5.2, color=PROTO_COL[proto])
+    ax.axhline(3.5, color=LIGHT, lw=0.6)
+    ax.set_yticks(range(n))
+    ax.set_yticklabels(ylab[::-1], fontsize=5.6)
+    for t in ax.get_yticklabels():
+        if "high $-$ low" in t.get_text():
+            t.set_fontweight("bold")
+    ax.set_xlim(-0.2, 0.52)
+    ax.set_xticks([-0.2, -0.1, 0, 0.1, 0.2])
+    ax.spines["bottom"].set_bounds(-0.2, 0.2)
+    ax.set_ylim(-0.6, n - 0.4)
     ax.set_xlabel("FC$-$PI, $\\Delta$AUROC (95% hierarchical CI)")
-    ax.set_title("Conditional test of (ii-b): no stratum gains", fontsize=7)
+    ax.set_title("FC$-$PI by co-activation tercile: no stratum gains", fontsize=6.8)
     ax.spines["left"].set_visible(False)
     ax.tick_params(axis="y", length=0)
+    panel_label(ax, "b", x=-0.30)
+
+    ax = fig.add_subplot(gs[1, :])
+    t = pd.read_csv(DATA / "kras_conditional_contrast_all_pairs.csv").sort_values("patient")
+    x = np.arange(len(t))
+    ax.axhspan(-MARGIN, MARGIN, color=BAND, lw=0, zorder=0)
+    ax.axhline(0, color=GREY, lw=0.6)
+    for proto, dx in (("patient", -0.15), ("site", 0.15)):
+        ax.errorbar(x + dx, t[proto], yerr=[t[proto] - t[f"{proto}_lo"], t[f"{proto}_hi"] - t[proto]],
+                    fmt="o" if proto == "patient" else "s", ms=3, mfc="white",
+                    color=PROTO_COL[proto], lw=0.8, capsize=0)
+    tested = {"micropapillary x solid", "cribriform x micropapillary"}
+    ax.set_xticks(x)
+    labs = [p.replace(" x ", " \u00d7 ") for p in t.pair]
+    ax.set_xticklabels(labs, rotation=35, ha="right", fontsize=5.6)
+    for tl, p in zip(ax.get_xticklabels(), t.pair):
+        if p in tested:
+            tl.set_fontweight("bold")
+    ax.set_ylabel("High $-$ low FC$-$PI\n$\\Delta$AUROC (95% CI)")
+    ax.set_xlim(-0.6, len(t) - 0.4)
+    ax.set_title("All 15 pairs: none of the 30 intervals excludes zero "
+                 "(tested pairs in bold)", fontsize=6.8)
     ax.legend(handles=[
         Line2D([], [], marker="o", ls="-", color=BLUE, mfc="white", ms=4,
                label="patient-preserved"),
         Line2D([], [], marker="s", ls="-", color=ORANGE, mfc="white", ms=4,
-               label="site-preserved")], loc="upper center", frameon=False,
-        fontsize=6, ncol=2, bbox_to_anchor=(0.4, -0.2))
-    panel_label(ax, "b", x=-0.17)
-    fig.subplots_adjust(left=0.09, right=0.99, top=0.86, bottom=0.27)
+               label="site-preserved")], loc="upper left", frameon=False,
+        fontsize=6, ncol=2)
+    panel_label(ax, "c", x=-0.07)
+    fig.subplots_adjust(left=0.08, right=0.99, top=0.95, bottom=0.17)
     save(fig, "sfig_kras_coactivation")
+
+
+TESTED_PAIR = "micropapillary × solid"
 
 
 def fig_kras_interactions():
@@ -353,7 +403,7 @@ def fig_kras_interactions():
         y = np.arange(len(order))
         cols = []
         for pair, r in s.iterrows():
-            if pair == "lepidic × solid":
+            if pair == TESTED_PAIR:
                 cols.append(ORANGE)
             elif pair == top:
                 cols.append(RED)
@@ -378,10 +428,10 @@ def fig_kras_interactions():
         ax.spines["left"].set_visible(False)
     axes[0].set_yticks(range(len(order)))
     axes[0].set_yticklabels(order)
-    axes[0].get_yticklabels()[order.index("lepidic × solid")].set_fontweight("bold")
+    axes[0].get_yticklabels()[order.index(TESTED_PAIR)].set_fontweight("bold")
     fig.legend(handles=[
-        Patch(color=ORANGE, label="lepidic \u00d7 solid, the pair the literature predicts"),
-        Patch(color=RED, label="largest positive index (what the (ii-b) criterion selects)")],
+        Patch(color=ORANGE, label="micropapillary \u00d7 solid, tested in Supplementary Fig. S10"),
+        Patch(color=RED, label="largest positive index under that protocol")],
         loc="lower center", ncol=2, frameon=False, fontsize=6,
         bbox_to_anchor=(0.55, 0.0))
     fig.subplots_adjust(left=0.20, right=0.99, top=0.93, bottom=0.2, wspace=0.08)
@@ -392,15 +442,16 @@ def fig_kras_interactions():
 # Power and threshold figures
 # --------------------------------------------------------------------------
 def fig_design_power():
-    se = {"patient": 0.048108, "site": 0.058770}
+    pairs = pd.read_csv(DATA / "kras_conditional_contrast_all_pairs.csv")
+    se = {"patient": pairs.patient_se.median(), "site": pairs.site_se.median()}
     k = 2.801582
     fig = plt.figure(figsize=(180 * MM, 62 * MM))
     gs = fig.add_gridspec(1, 2, wspace=0.30)
     ax = fig.add_subplot(gs[0])
     deltas = np.array([0.02, 0.03, 0.05, 0.08, 0.10])
-    tab = {"patient": [20200, 9000, 3200, 1300, 810],
-           "site": [30100, 13400, 4800, 1900, 1200]}
-    kras = [5600, 2500, 900, 350, 230]
+    tab = {p: [int(round(444 * (k * se[p] / d) ** 2, -2)) for d in deltas]
+           for p in ("patient", "site")}
+    kras = [int(round(0.279 * n, -1)) for n in tab["patient"]]
     for proto in ("patient", "site"):
         ax.plot(deltas, tab[proto], "o-", ms=3.5, lw=0.9,
                 color=PROTO_COL[proto], label=f"patients, {proto}-preserved")

@@ -51,7 +51,7 @@ without the S prefix refer to the main article.
   $0.062$ below the encoder with an interval excluding zero under
   \ctranspath{}; under UNI2-h it does not resolve (\cref{tab:e4_uni2h}).
   Regime~(ii), complementarity: its additive sub-form (ii-a) is
-  empty in LUAD, and its non-additive sub-form (ii-b), tested on
+  empty in LUAD, and its non-additive sub-form (ii-b), explored on
   \textit{KRAS} by the conditional co-activation contrast, returns
   empty (\cref{tab:kras_coactivation}). Regime~(iii), out-of-ontology
   (\textit{STK11}, \textit{KEAP1}): the vocabulary converts into no
@@ -64,8 +64,8 @@ without the S prefix refer to the main article.
   conditional test in \cref{tab:design_power}. Each read implies a
   different next step: for \textit{TP53} a stronger encoder, the
   vocabulary not being the deficit; for \textit{EGFR} an aggregator that
-  stops discarding encoder signal; for \textit{KRAS} a cohort some twenty to
-  thirty times larger before the conditional test can resolve; for
+  stops discarding encoder signal; for \textit{KRAS} a cohort about thirty
+  times larger before the conditional test can resolve; for
   \textit{STK11} micro-environment channels (tumour-infiltrating
   lymphocytes, budding, tumour--stroma ratio); for \textit{KEAP1} a
   stronger representation first, then a vocabulary that names what it
@@ -75,33 +75,32 @@ without the S prefix refer to the main article.
   \label{fig:signal_tree}
 \end{figure}
 
-% --- Supplementary Fig. 2: the KRAS premise beside what was measured
-% (schematic premise plus the four steps tested in S10/S11) ---
+% --- Supplementary Fig. 2: what the literature reports for KRAS morphology
+% and the four steps the cohort can test ---
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\linewidth]{fig_kras_premise}
-  \caption{\textbf{The pattern pair the literature predicts for KRAS, and
-  the four steps at which TCGA-LUAD tests it.} \textbf{a}, the textbook
-  premise as a schematic, with no data and no scale: in invasive mucinous
-  adenocarcinoma, the KRAS-enriched subtype,\cite{rekhtman2013krassolid} a
-  tumour-cell layer growing along alveoli (lepidic) co-occurs with dense
-  sheet-like masses (solid), and the extracellular mucin that defines the
-  subtype has no ANORAK pattern. This is the pair a synergy claim on KRAS
-  would have to name; it is drawn in the orange that marks it in
-  \cref{tab:kras_interactions}. \textbf{b}, the premise taken one step at
-  a time. (1) The pair is present in almost every slide, but at fractions
-  far below those of the archetype. (2) Its co-activation nevertheless
-  tracks KRAS on its own (\cref{tab:kras_coactivation}a), so the
-  morphological premise holds in direction. (3) The $2$-additive measure
-  does not name it: the pair receives a negative index under both
-  cross-validation protocols, with all five seeds agreeing in sign, and
-  the pair the measure does select differs between the two
-  (\cref{tab:kras_interactions}). (4) The conditional test, which
-  stratifies on the premise independently of the measure, returns no gain
-  at this cohort size (\cref{tab:kras_coactivation}b). Steps 1 and 2 hold
-  and steps 3 and 4 do not: what fails is the aggregator step, not the
-  morphology. The values behind steps 2 to 4 are in the two figures cited.}
-  \label{fig:kras_lepidic_solid_proxy}
+  \caption{\textbf{What the literature reports for KRAS morphology, and
+  what TCGA-LUAD can test.} \textbf{a}, the published association, from
+  the data of Rekhtman et al.:\cite{rekhtman2013krassolid} the share of
+  KRAS-mutant tumours rises with the amount of solid pattern, from $26\%$
+  in tumours without solid growth to $61\%$ in those with more than
+  $50\%$. Lepidic growth has the opposite effect and goes with EGFR;
+  mucinous carcinomas are KRAS-enriched but rarely solid, and mucin has
+  no ANORAK pattern. The literature therefore names a single pattern,
+  not a pair, so no pair-level synergy is predicted for KRAS.
+  \textbf{b}, the steps at which the cohort can test a pair-level claim.
+  (1) No pair is given by the literature. (2) The $2$-additive measure
+  does not supply a stable one: micropapillary$\,\times\,$solid and
+  cribriform$\,\times\,$micropapillary exchange the two largest positive
+  indices between cross-validation protocols
+  (\cref{tab:kras_interactions}). (3) Stratifying on either pair, as an
+  exploratory test, returns no gain, and neither does any of the $15$
+  pairs (\cref{tab:kras_coactivation}). (4) The cohort could not have
+  resolved a gain of the size this literature reports
+  (\cref{tab:design_power}). Synergy on KRAS is therefore neither
+  predicted nor detected at this cohort size.}
+  \label{fig:kras_premise}
 \end{figure}
 
 % --- Supplementary Fig. 3: the released per-slide tooling ---
@@ -125,9 +124,9 @@ without the S prefix refer to the main article.
   the strip ($0.609$) is the earlier single-split estimate served by the
   deployment at the time of capture (Supplementary Note~2) and differs
   from the nested cross-validation values of \cref{tab:mutation_luad_resultssec}.
-  The same applies to the L4 panel, whose positive lepidic$\times$solid
-  index predates the run of record (negative under both protocols,
-  \cref{tab:kras_interactions}), and to the attention display, which
+  The same applies to the L4 panel, whose interaction indices predate
+  the run of record (\cref{tab:kras_interactions}), and to the attention
+  display, which
   renders the 200 highest-attention tiles while the model scores every
   tile of the slide.}
   \label{fig:ui_stack}
@@ -250,18 +249,22 @@ adjudication under the noise-aware rule are set out below the figure.}
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{sfig_kras_coactivation}
-\caption{\textbf{The conditional test of regime~(ii-b) on KRAS.} If a
-lepidic$\,\times\,$solid synergy were driving the Choquet head, its
+\caption{\textbf{The exploratory conditional test of regime~(ii-b) on
+KRAS.} If a pattern-pair synergy were driving the Choquet head, its
 advantage over additive fusion would concentrate where the two patterns
-co-occur. We stratify on that co-occurrence even though the fitted
-measure does not name the pair (\cref{tab:kras_interactions}), because
-it is the hypothesis the pathology literature makes and the one a reader
-would want tested. \textbf{a}, KRAS prevalence across terciles of
-patient-level co-activation ($148$ patients each). \textbf{b}, FC${-}$PI
-per tercile and the high${-}$low difference under both protocols, with
-hierarchical bootstrap $95\%$ intervals; the blue band is the $\pm0.02$
-margin. The contrast is flat across strata while the stratifying
-variable tracks KRAS (panel~a); the Notes give the numbers.}
+co-occur. No pair is predicted by the literature
+(\cref{fig:kras_premise}), so we test the two pairs that exchange the
+largest positive indices of the fitted measure between protocols,
+micropapillary$\,\times\,$solid (mic$\,\times\,$sol) and
+cribriform$\,\times\,$micropapillary (cri$\,\times\,$mic;
+\cref{tab:kras_interactions}). \textbf{a}, KRAS prevalence across
+terciles of patient-level co-activation ($148$ patients each), with the
+high-versus-low risk ratio. \textbf{b}, FC${-}$PI per tercile and the
+high${-}$low difference under both protocols, with hierarchical
+bootstrap $95\%$ intervals; the shaded band is the $\pm0.02$ margin.
+\textbf{c}, the high${-}$low difference for all $15$ pairs, ordered by
+the patient-preserved estimate. No interval in any panel excludes zero;
+the Notes give the numbers.}
 \label{tab:kras_coactivation}
 \end{figure}
 {\footnotesize\noindent\textit{Notes.} \input{tables/notes_kras_coactivation}\par}
@@ -276,27 +279,32 @@ pairwise interaction indices (mean $\pm$ SD across seeds), which are
 parameters of the fitted measure and shared by every slide the model
 scores rather than estimated per case. The numbers at the right of each
 panel are the mean index and how many of the five seeds agree on its
-sign, which establishes that what follows is not sampling noise. Orange
-marks the pair the pathology literature predicts for KRAS,
-lepidic$\,\times\,$solid: the measure gives it a negative index, that is
-redundancy rather than synergy, and unanimously so under both protocols.
-Red marks the largest positive index under each protocol, which is what
+sign, which establishes that what follows is not sampling noise. Red
+marks the largest positive index under each protocol, which is what
 the (ii-b) criterion of Methods selects, and it is not the same pair:
 micropapillary$\,\times\,$solid (${+}.113$) under patient-preserved folds,
 cribriform$\,\times\,$micropapillary (${+}.152$) under site-preserved
-folds. The three largest positive indices involve micropapillary under
-both protocols, but they are parameters of a model that does not predict
+folds. The two pairs swap the first two places between protocols
+(${+}.113$ and ${+}.110$ for micropapillary$\,\times\,$solid, ${+}.110$
+and ${+}.152$ for cribriform$\,\times\,$micropapillary, five seeds of
+five positive in every case), so the criterion has no single answer and
+both are tested in \cref{tab:kras_coactivation}. Orange marks
+micropapillary$\,\times\,$solid, the one of the two that contains the
+pattern the literature associates with KRAS. No published work predicts a pattern pair
+for KRAS: the reported correlates are solid growth on its own and
+mucinous histology, which ANORAK does not name, while lepidic growth
+goes with EGFR,\cite{rekhtman2013krassolid} and the fitted measure
+gives lepidic$\,\times\,$solid a negative index under both protocols.
+The leading indices are parameters of a model that does not predict
 KRAS (\fcmil{} $0.505$) and whose gain over additive fusion does not
-resolve, so they are not synergies either; at most they name the pairs a
-larger cohort would test next.
-Note how little separates the leading pairs: under the patient-preserved
-protocol the two sit at ${+}.113$ and ${+}.110$, a gap far inside the
-across-seed SD of $.037$, so which one the criterion returns is itself
-arbitrary. An interpretability read-out that names a different
-morphological hypothesis depending on how the folds were drawn does not
-support a structural claim, which is why the KRAS synergy cell is
-reported empty on the premise and not only on the conditional contrast
-of \cref{tab:kras_coactivation}.}
+resolve, so none is read as a synergy; at most they name the pairs a
+larger cohort would test next. Little separates them: under the
+patient-preserved protocol the two largest sit at ${+}.113$ and
+${+}.110$, a gap far inside the across-seed SD of $.037$, so which one
+the criterion returns is itself arbitrary. An interpretability read-out
+that names a different morphological hypothesis depending on how the
+folds were drawn does not support a structural claim, which is why the
+pair is tested as an exploratory hypothesis and not as a prediction.}
 \label{tab:kras_interactions}
 \end{figure}
 
@@ -956,6 +964,28 @@ confound on regime~(iii) (Supplementary Note~5).
 \subsection*{Supplementary Note 5: extended limitations}
 % ----------------------------------------------------------------------
 
+\paragraph{The pattern channel on whole slides.}
+The pattern classifier was trained on annotated tumour tiles with the
+``other tissue'' class removed, so on a whole slide it must place every
+tile, stroma and non-tumour tissue included, in one of the six growth
+patterns. Its hard assignment on TCGA-LUAD is dominated by the
+micropapillary class (mean $75\%$ of tiles per patient, median $81\%$),
+with solid at $14\%$ and lepidic at $1.3\%$, which is not the
+composition of lung adenocarcinoma. The pattern channel still carries
+tissue information (it separates tumour from normal sections at
+$\auroc\!=\!0.80$, \cref{tab:controls}), but its class names are labels
+of the classifier's output, not validated proportions, and on its own
+no single pattern fraction tracks any of the six genes beyond
+$\auroc$ $0.39$--$0.61$. Two consequences follow. A pair that contains
+micropapillary is, in practice, a read-out of its other pattern, which
+is why the KRAS conditional test is reported as exploratory
+(\cref{tab:kras_coactivation}); and the directions of the single-pattern
+associations need not match the pathology literature, in which solid
+growth goes with KRAS and lepidic growth with EGFR.\cite{rekhtman2013krassolid}
+A classifier with an explicit non-tumour class, or tumour masking before
+pattern assignment, would remove the first and is the natural next step
+before any pair-level morphological claim.
+
 \paragraph{Cohort and scale.}
 All primary results are cross-validation on a single
 retrospective cohort. At $458$ slides from $444$ patients TCGA-LUAD is
@@ -972,11 +1002,11 @@ analysis makes the bound explicit rather than rhetorical. A regime-(ii-b)
 assignment asks whether an aggregator gain concentrates inside a
 stratum, which spends the cohort twice: once on the stratification and
 once on the contrast. At the variance observed here, $444$ patients
-resolve a stratified FC${-}$PI difference of $0.135$ \auroc{} at $80\%$
-power, and $0.165$ once folds respect tissue-source site. Detecting the
+resolve a stratified FC${-}$PI difference of $0.166$ \auroc{} at $80\%$
+power, and $0.171$ once folds respect tissue-source site. Detecting the
 $0.03$ mid-range of the aggregator gains this literature reports
-requires on the order of $9{,}000$ patients patient-preserved and
-$13{,}400$ site-preserved, with roughly $2{,}500$ KRAS-positive patients
+requires on the order of $13{,}500$ patients patient-preserved and
+$14{,}500$ site-preserved, with roughly $3{,}800$ KRAS-positive patients
 at the observed $27.9\%$ patient-level prevalence
 (\cref{tab:design_power}). We therefore report the KRAS conditional
 result as a bounded null and recommend that interaction-level claims be
@@ -1009,13 +1039,12 @@ estimator of the synergistic atom, and we use the correspondence
 qualitatively and in one direction only; a quantitative bridge between
 the two would be a separate contribution, which nothing claimed here
 depends on. The KRAS result puts a number on how far apart the two
-objects can sit, and it does so twice over. The pathologically expected
-pair carries a negative index under both protocols, so the measure does
-not even point where the morphology does; the pair it does point to is
-not the same under the two protocols, so it points nowhere stable
-(\cref{tab:kras_interactions}); and the predictive gain the index is
-supposed to signal does not appear where the expected pair co-activates
-either (\cref{tab:kras_coactivation}). Reading $I_{jk}$ as evidence of
+objects can sit. The pair with the largest index is not the same under
+the two protocols, so the measure points nowhere stable
+(\cref{tab:kras_interactions}), and the predictive gain the index is
+supposed to signal does not appear where either of its two leading
+pairs co-activates, nor for any of the $15$ pairs
+(\cref{tab:kras_coactivation}). Reading $I_{jk}$ as evidence of
 $\Isyn$ without the conditional contrast is therefore not a
 conservative approximation but a distinct claim, and one that failed
 here at every step that could be checked.
@@ -1084,7 +1113,7 @@ $\pm0.02$ equivalence margin sits well above them and the gate is
 reachable for the first time in this work. That is not a lucky draw: certifying
 equivalence on a LUAD gene needs about $1{,}200$ to $21{,}400$ patients
 by \cref{tab:threshold_sensitivity}c, and the conditional regime test
-$9{,}000$ to $13{,}400$ by \cref{tab:design_power}; PTB-XL has
+$13{,}500$ to $14{,}500$ by \cref{tab:design_power}; PTB-XL has
 $18{,}869$. The claim that
 the framework is adjudicable but not at LUAD scale is therefore a
 measured property of the design rather than an inference from its own
