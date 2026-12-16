@@ -103,7 +103,7 @@ pattern channel also succeeds at this task ($0.800\pm0.022$), so its
 near-chance results on mutations reflect missing signal, not a broken
 classifier. On the same three seeds \textit{TP53} reaches
 $0.672\pm0.032$. Features that separate tumour from normal tissue at
-$0.98$ stop at about $0.66$ for genotype.
+$0.98$ stop at about $0.67$ for genotype.
 
 \subsection*{One Inconclusive label, three different failures}
 
@@ -172,7 +172,7 @@ untested, not excluded.
 \paragraph{Out-of-ontology, regime~(iii): STK11, with KEAP1 and RBM10
 below it.} For these three genes the pattern channel adds nothing
 useful, for three different reasons, and only \textit{STK11} is
-out-of-ontology in the intended sense. \textit{STK11} (best $0.591$) is
+out-of-ontology in the intended sense. \textit{STK11} (best $0.591$--$0.605$) is
 a \emph{label-space mismatch}: the encoder carries signal the vocabulary
 lacks, with B3 $0.092$ below B2 and the interval excluding zero. Its
 hallmark is an immune-cold tumour
@@ -196,7 +196,7 @@ $30$ positives) swamps the $\pm0.02$ differences, so what is missing is
 patients. \textit{KRAS} is a third case, its pattern side tracking the
 mutation while the model stays at chance. One Inconclusive label thus
 covers three states (empty, unestimable, unused), calling for a new
-representation, a larger cohort, and a cohort some twenty times
+representation, a larger cohort, and a cohort twenty to thirty times
 larger (\cref{tab:design_power}).
 
 \begin{figure}[htbp]
@@ -236,8 +236,8 @@ vocabulary and the encoder change.
 
 In \textbf{glioma MRI}, the VASARI terminology\cite{gutman2013vasari}
 replaces ANORAK, and the target is MGMT-promoter methylation, which a
-decade of work has failed to predict. This is a test of the encoder's
-ceiling. The BraTS cohort is large and balanced ($n\!=\!577$,
+decade of work has failed to predict. It tests whether MRI carries the
+target at all. The BraTS cohort is large and balanced ($n\!=\!577$,
 about $52\%$ methylated), so a shortage of positives cannot explain a
 failure, and every model sits at chance ($0.52$--$0.55$ over five seeds;
 the upper bound of the best, $0.59$, is below the $0.70$ threshold). The
@@ -272,9 +272,8 @@ literature claims for a new aggregator. No pair among all $\binom{71}{2}$
 statements moves \fcmil{} away from additive combination
 (\fcmil{}$-$\piabmil{} $-0.003$ and $-0.000$): the negative result the
 synergy test is designed to report. The same cohort also reproduces the
-LUAD combination loss in mirror image. When the target is a family of
-diagnoses, so that the vocabulary rather than the encoder carries the
-signal, both combination models trail the vocabulary-only model by
+LUAD combination loss in mirror image. Where the vocabulary rather than the encoder carries the
+signal (the three saturated arms of the ontology ablation), both combination models trail the vocabulary-only model by
 $0.025$--$0.069$, on five seeds of five (Supplementary Note~6). A
 combination model that degrades the stronger channel is thus measured
 in a cohort that is not small; in LUAD it depends on the encoder.
@@ -305,7 +304,8 @@ CPTAC-LUAD; the four conditions, the decision rule and the $0.70$
 threshold are identical throughout, which is the precise sense in which
 the procedure rather than the model transfers.
 \textbf{a}, Pooled out-of-fold \auroc{} with its $95\%$ hierarchical
-bootstrap interval (five seeds, then patients; $2{,}000$ draws).
+bootstrap interval (five seeds, then patients; $2{,}000$ draws; for
+the frozen CPTAC arm, patients only).
 MGMT (VASARI vocabulary, BraTS~2021): every condition sits at chance
 and the verdict is resolved at full power, so the modality-ceiling form
 of regime~(iii) is read from levels. ECG sex and age $\geq65$ ($71$

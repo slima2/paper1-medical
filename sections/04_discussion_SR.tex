@@ -33,8 +33,8 @@ that from the differences between four models trained on the same data.
 The vocabulary alone against the encoder alone shows what the
 vocabulary leaves out; the combined models against the encoder show
 whether combining helps; and the two combined models against each other
-show whether patterns act jointly. Two genes with similar \auroc{} and
-equally wide intervals can thus receive opposite prescriptions, as
+show whether patterns act jointly. Two genes with similar \auroc{} can
+thus receive opposite prescriptions, as
 \textit{KEAP1} and \textit{RBM10} do.
 
 The clearest evidence that such a prescription is useful is
@@ -86,8 +86,9 @@ stated at the right level. The verdict is a threshold on a cohort mean,
 a property of the cohort and not of any slide, so reading a low mean as
 ``this mutation cannot be seen in this tissue'' is an error: it discards
 exactly the cases where morphology does carry signal. The stronger
-claim, that the source data say nothing about the target, requires the
-vocabulary-side information to be empty. When a gene meets it, the right
+claim, that the vocabulary says nothing about the target, requires its
+information to be empty; that the tissue says nothing requires every
+model, the encoder included, to sit at chance. When a gene meets it, the right
 output is not a low probability presented as a confident call but a
 statement that the mutation cannot be described in morphological terms,
 and why. An Inconclusive gene supports no diagnostic use, not even a
@@ -106,24 +107,19 @@ is the one cell the instrument can detect but no real cohort has yet
 filled.
 Second, the cohorts are small, which is the condition the instrument is
 built for rather than a flaw it suffers. All primary numbers come from
-cross-validation on one retrospective cohort. With $458$ slides from
-$444$ patients, TCGA-LUAD is one to two orders of magnitude smaller than
-the proprietary cohorts behind foundation-scale models, and every public
-histology-to-genotype cohort is of that size. At that size the design
-resolves $0.04$--$0.10$ \auroc{} per gene, and detecting a $0.03$ gain
-within a patient subgroup, mid-range for this literature, would need
-roughly $9{,}000$ patients patient-preserved and $13{,}400$
-site-preserved (\cref{tab:design_power}). No single institution holds
-that many, so claims about pattern interactions will need
-multi-institutional cohorts; what one cohort can report is the number
-needed, and the instrument returns it.
+cross-validation on one retrospective cohort, one to two orders of
+magnitude smaller than the proprietary cohorts behind foundation-scale
+models. No single institution holds the $9{,}000$--$13{,}400$ patients a
+subgroup test would need (\cref{tab:design_power}), so claims about
+pattern interactions will need multi-institutional cohorts; what one
+cohort can report is the number needed, and the instrument returns it.
 
 The encoder limits the numbers too. Shuffled labels return chance and
 tumour-versus-normal reaches $0.98$ while \textit{TP53} stops at $0.67$:
 the pipeline works, but its ceiling is low. Replacing \ctranspath{} with
 UNI2-h,\cite{chen2024uni} everything else fixed (\cref{fig:encoder_kras}a,b), raised B2 by up to
 $0.095$ and carried \textit{TP53} across the Conclusive threshold, but
-interval widths stayed near $0.06$ and no regime reading changed. A
+interval half-widths stayed near $0.06$ and no regime reading changed. A
 regime assignment is therefore a property of the vocabulary, the encoder
 and the cohort together, not of the gene alone; calling one intrinsic to
 a gene would require agreement across cohorts.

@@ -457,8 +457,11 @@ def fig_literature_power_audit():
             ("KRAS", 184, 0.017, 0.033, 0.51), ("METex14", 88, 0.023, 0.047, 0.49),
             ("architecture (six-task mean)", 94, 0.014, 0.045, 0.31),
             ("tissue stratification (six-task mean)", 94, 0.008, 0.045, 0.18)]
-    ours = [("This work, TP53 (best powered)", 220, 0.037),
-            ("This work, RBM10 (worst)", 30, 0.105)]
+    # 95% CI half-width of PI-B2 (luad_hierarchical_contrasts.csv) rescaled to
+    # 80% power, the convention of the audited rows: x (1.96 + 0.84) / 1.96
+    k = (1.959964 + 0.841621) / 1.959964
+    ours = [("This work, TP53 (best powered)", 220, round(0.036999 * k, 3)),
+            ("This work, RBM10 (worst)", 30, round(0.104703 * k, 3))]
     fig, ax = plt.subplots(figsize=(180 * MM, 72 * MM))
     labels = []
     y = len(rows) + len(ours) + 0.5
@@ -467,7 +470,7 @@ def fig_literature_power_audit():
         ax.plot([0, mde], [y, y], color=LIGHT, lw=3.5, solid_capstyle="butt")
         ax.plot(mde, y, "|", ms=8, color=GREY, mew=1.2)
         ax.plot(delta, y, "o", ms=4.5, color=BLUE, mew=0)
-        ax.text(0.122, y, f"\u0394 {delta:.3f}   MDE {mde:.3f}   "
+        ax.text(0.162, y, f"\u0394 {delta:.3f}   MDE {mde:.3f}   "
                 f"\u0394/MDE {ratio:.2f}", va="center", fontsize=5.8)
         labels.append((y, f"{name}  ($n^+$ = {npos})"))
     y -= 0.5
@@ -476,13 +479,13 @@ def fig_literature_power_audit():
         y -= 1
         ax.plot([0, mde], [y, y], color=LIGHT, lw=3.5, solid_capstyle="butt")
         ax.plot(mde, y, "|", ms=8, color=GREY, mew=1.2)
-        ax.text(0.122, y, f"MDE {mde:.3f}", va="center", fontsize=5.8)
+        ax.text(0.162, y, f"MDE {mde:.3f}", va="center", fontsize=5.8)
         labels.append((y, f"{name}  ($n^+$ = {npos})"))
     ax.set_yticks([l[0] for l in labels])
     ax.set_yticklabels([l[1] for l in labels], fontsize=6)
-    ax.set_xlim(0, 0.17)
-    ax.set_xticks([0, 0.02, 0.04, 0.06, 0.08, 0.10])
-    ax.spines["bottom"].set_bounds(0, 0.11)
+    ax.set_xlim(0, 0.215)
+    ax.set_xticks([0, 0.05, 0.10, 0.15])
+    ax.spines["bottom"].set_bounds(0, 0.155)
     ax.set_xlabel("AUROC difference")
     ax.text(0.0, len(rows) + len(ours) + 0.1,
             "Brattoli et al., AsymTransDec vs ABMIL, 1,223 WSI, 5-fold CV",

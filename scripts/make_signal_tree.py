@@ -168,8 +168,8 @@ gene_box(44.0, 55.5, "KRAS", GREY, "grey",
          dashed=True, parent=49.75)
 gene_box(59.5, 71.5, "STK11", RED, "red", "directional,\nnot adjudicated",
          parent=65.5)
-gene_box(73.0, 84.5, "KEAP1", RED, "red", "all four conditions\n$\\leq$ 0.49, "
-         "both protocols", parent=78.75)
+gene_box(73.0, 84.5, "KEAP1", RED, "red", "directional; $\\leq$ 0.49\nwith CTransPath,\n"
+         "above chance, UNI2-h", parent=78.75)
 gene_box(86.0, 97.5, "RBM10", GREY, "grey", "$n_+$ = 30 $<$ 32,\nthe estimation "
          "floor", dashed=True, parent=91.75)
 

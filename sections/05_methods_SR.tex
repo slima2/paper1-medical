@@ -195,8 +195,8 @@ test tiles). Without that step the six pattern dimensions enter in
 their raw $[0,1]$ scale beside a $512$-d embedding and the head does
 not read them; the semi-synthetic benchmark of Supplementary Note~7
 found this and the rescaling, which leaves the architecture untouched,
-was validated there before the LUAD arm
-was scored. Hidden dimension $256$, attention dimension $128$, two-layer
+was validated there before the LUAD fusion conditions
+were re-scored with it. Hidden dimension $256$, attention dimension $128$, two-layer
 attention; about $199{,}553$ parameters total.
 
 \paragraph{FC-MIL (2-additive fuzzy Choquet).}
@@ -227,7 +227,7 @@ record, shared with the released tooling so that the interaction indices
 it serves are the ones reported here. It is a squashed $2$-additive score
 rather than a normalised capacity: $g(\emptyset)\neq0$, $g(N)\neq1$ and
 monotonicity is not imposed, and the training loss is the class-weighted
-cross-entropy alone, with no sparsity or monotonicity term; the runner
+cross-entropy alone, with no sparsity or monotonicity term; the training code
 records each fitted measure's departure from a capacity ($g(\emptyset)$,
 $g(N)$ and the total monotonicity violation over the subset lattice)
 rather than correcting it. What the reads use survives this: $I_{jk}$
@@ -355,8 +355,9 @@ left-hand side of \cref{eq:modality_ceiling}, and a total near the floor
 licenses the statement about $I(W;Y)$ only insofar as neither frozen
 channel is itself discarding the relevant signal. We therefore report a
 modality ceiling as the strongest evidence currently obtainable that one
-has been reached rather than as a proof, and its remedy (a source
-outside the modality altogether) follows from the evidence either way.
+has been reached rather than as a proof, and its remedy (a different representation first and, if none moves
+the target, a source outside the modality) follows from the evidence
+either way.
 Glioma MGMT is the only target in this work whose total sits at the
 floor under every condition. For \textit{KEAP1} the case that the limit
 is the modality rather than the vocabulary rested on the biochemical
@@ -406,7 +407,7 @@ a mid-range conditional aggregator gain, and every public histology-to-genotype
 cohort is of that order. We tested the argument by re-running the four
 conditions with UNI2-h,\cite{chen2024uni} a $1{,}536$-d ViT-H/14, in
 place of \ctranspath{}, with tiles, pattern channel, labels, folds,
-seeds and runner unchanged (Supplementary Note~8,
+seeds and training code unchanged (Supplementary Note~8,
 \cref{tab:e4_uni2h}). It moved what the argument says it moves: B2
 rose by up to $0.095$ and \textit{TP53} crossed the Conclusive
 threshold under both protocols. It left what the argument says it
@@ -601,7 +602,7 @@ index earns least trust where the model is most accurate.
 
 \emph{Sample-size calculation.} Every cohort size quoted in this paper
 comes from one of two closed forms, both anchored on the hierarchical
-bootstrap at $n_0\!=\!444$ patients and both rescaling its standard error
+bootstrap at $n_0\!=\!444$ patients ($n_0\!=\!577$ for glioma MGMT) and both rescaling its standard error
 as $n^{-1/2}$, which is the one assumption they make, and an optimistic
 one: the between-seed component of the hierarchical variance does not
 shrink with patient count, so every cohort size below is a lower bound

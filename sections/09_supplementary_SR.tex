@@ -47,7 +47,7 @@ without the S prefix refer to the main article.
   Regime~(i), encoder saturation (\textit{TP53}): the embedding already
   carries what the vocabulary names. \textit{EGFR} shows the same
   directional signature but is excluded from the read, the one fusion
-  contrast in the table that resolves being \fcmil{}$-$B2 on that gene,
+  contrast of \cref{tab:luad_contrasts} that resolves being \fcmil{}$-$B2 on that gene,
   $0.062$ below the encoder with an interval excluding zero under
   \ctranspath{}; under UNI2-h it does not resolve (\cref{tab:e4_uni2h}).
   Regime~(ii), complementarity: its additive sub-form (ii-a) is
@@ -213,7 +213,7 @@ Diamonds, the TCGA value; filled circles with bars, the CPTAC
 patient-level \auroc{} with its $2000$-sample bootstrap $95\%$ CI; open
 circles, the same read-out after Reinhard stain normalisation; crosses,
 the slide-level read-out. Shaded genes fall below the $n_+\!=\!32$
-estimation floor; the TCGA regime of each gene is given in
+estimation floor; the directional TCGA read of each gene is given in
 \cref{tab:cptac_power}. Read this way the TCGA values do not transfer; the
 verdict, Inconclusive, is unchanged. What fails, however, is the
 transported decision function and not the tissue, so no assignment is
@@ -260,12 +260,8 @@ would want tested. \textbf{a}, KRAS prevalence across terciles of
 patient-level co-activation ($148$ patients each). \textbf{b}, FC${-}$PI
 per tercile and the high${-}$low difference under both protocols, with
 hierarchical bootstrap $95\%$ intervals; the blue band is the $\pm0.02$
-margin. Cutting the cohort by a model-independent measure of the
-co-occurrence does not reproduce the prediction: the contrast is flat
-across strata and the high${-}$low difference disagrees in sign between
-the two protocols. The stratifying variable is itself associated with
-KRAS (panel~a), so what fails is the aggregator step, not the
-morphological premise.}
+margin. The contrast is flat across strata while the stratifying
+variable tracks KRAS (panel~a); the Notes give the numbers.}
 \label{tab:kras_coactivation}
 \end{figure}
 {\footnotesize\noindent\textit{Notes.} \input{tables/notes_kras_coactivation}\par}
@@ -318,9 +314,7 @@ $\alpha\!=\!0.05$ and $80\%$ power. \textbf{b}, the smallest $\delta$
 resolvable as the cohort grows; the shaded band is the range of
 aggregator gains reported in the audited benchmark
 (\cref{tab:literature_power_audit}). At TCGA-LUAD scale only implausibly
-large effects are resolvable, which is why we report the KRAS conditional
-result as a bounded null and why we recommend that interaction-level
-claims be pre-registered against a size target of this kind.}
+large effects are resolvable.}
 \label{tab:design_power}
 \end{figure}
 {\footnotesize\noindent\textit{Notes.} \input{tables/notes_design_power}\par}
@@ -340,10 +334,8 @@ calculation to the eight gains reported by one recent benchmark that
 publishes its class counts (Brattoli et al.\cite{brattoli2025asymtransdec}),
 using its own AUROCs and class counts, places every audited gain below
 the minimum effect its design could detect, and the study reports no
-interval or test. Two independent lines from within the field agree:
-where comparisons are formally tested most are not significant, and the
-same aggregator varies more between reimplementations than any claimed
-improvement.}
+interval or test. The two rows of this study use the same $80\%$-power
+convention, from the interval of its \piabmil{}$-$B2 contrast.}
 \label{tab:literature_power_audit}
 \end{figure}
 {\footnotesize\noindent\textit{Notes.} \input{tables/notes_literature_power_audit}\par}
@@ -432,7 +424,7 @@ floor and \textit{KRAS} sits at it.}
 pilot with expert-scored VASARI (IDH, 1p/19q and a patient-sex control)
 and on the full-power MGMT test on BraTS~2021 ($n\!=\!577$). Only the MGMT
 read-out enters the main text (\cref{fig:crossdomain}a; values in
-panel~(a) of \cref{tab:crossdomain_merged}),
+the MGMT row of \cref{tab:crossdomain_merged}),
 Inconclusive, with regime~(iii), a modality ceiling, read from the levels.
 The pilot targets are directional reads at a cohort size that cannot
 adjudicate a regime (Supplementary Note~1): the point estimates suggest
@@ -452,7 +444,7 @@ Note~6. Three families, each run with its statement columns zeroed
 (\emph{ablated}: the test) and intact (\emph{full}: a positive control
 whose label is by construction a function of the vocabulary), five
 seeds, $21{,}799$ records from $18{,}869$ patients, the same protocol
-as panel~(b) of \cref{tab:crossdomain_merged}. \textbf{a}, pooled
+as the electrocardiogram rows of \cref{tab:crossdomain_merged}. \textbf{a}, pooled
 \auroc{} of the four conditions: the vocabulary (B3) beats the encoder in
 five of the six conditions, which is the situation LUAD never presents.
 \textbf{b}, the same decider taken against the encoder alone (circles,
@@ -569,7 +561,7 @@ Values come from the same bootstrap output as the B3$-$B2 row of
 width.} Supplementary Note~8. The four conditions of
 \cref{tab:mutation_luad_resultssec} re-run with UNI2-h in place of
 \ctranspath{}, everything else fixed: tiles, pattern channel, labels,
-outer and inner folds, seeds and runner. \textbf{a}, seed-mean pooled
+outer and inner folds, seeds and training code. \textbf{a}, seed-mean pooled
 out-of-fold \auroc{} of the encoder baseline B2 and of the best of the
 four conditions (named in small type) under each encoder (CTP,
 \ctranspath{}; UNI, UNI2-h). B3 does not use the encoder and reproduces
@@ -588,19 +580,14 @@ interval lies inside the $\pm0.02$ margin.}
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{sfig_crossdomain_levels}
-\caption{\textbf{The procedure run unchanged in two further modalities
-and across cohorts.} Glioma MRI to MGMT
-promoter methylation with the VASARI vocabulary: the verdict is resolved
-at full power and the regime is read from levels.
-Electrocardiogram to physiological
-state with the graded SCP-ECG statements: the one cohort in which the
-equivalence condition of the rule is met. Cohort transfer from
-TCGA-LUAD to CPTAC-LUAD. Only the vocabulary and the encoder change
-between the glioma and electrocardiogram rows, and only the cohort in the
-CPTAC rows; the four conditions, the directional regime rule and the
-Conclusive/Inconclusive threshold are identical throughout, which is the
-precise sense in which the procedure rather than the model transfers.
-The contrasts from which the regimes are read are
+\caption{\textbf{Exact values behind \cref{fig:crossdomain}a: level,
+verdict and regime of every cross-domain target.} One row per target and
+cohort, with the pooled out-of-fold \auroc{} and its interval printed in
+each cell. Glioma MGMT: the verdict is resolved at full power and the
+regime is read from levels. Electrocardiogram: the one cohort in which
+the equivalence condition of the rule is met. CPTAC-LUAD: the frozen
+TCGA pipeline and the four conditions re-fitted inside CPTAC. The
+contrasts from which the regimes are read are
 \cref{tab:crossdomain_contrasts}.}
 \label{tab:crossdomain_merged}
 \end{figure}
@@ -638,10 +625,8 @@ slide-level and tile-level objects; neither transfers to the other. KRAS is the
 canonical illustration, and in both directions: a confident per-slide
 call does not lift the population verdict, and a population-level
 interaction weight does not descend into per-case evidence
-(\cref{tab:kras_interactions}). Only the name of the unit and whether it is a bag
-or a single instance change when the framework moves to glioma MRI or to
-the electrocardiogram, which is the precise sense in which the framework,
-and not the model weights, transfers.}
+(\cref{tab:kras_interactions}). \Cref{tab:levels_crossdomain} instantiates
+the same four levels in the other two modalities.}
 \label{tab:levels_of_analysis}
 \end{table}
 
@@ -676,9 +661,7 @@ Note~2.}
 \caption{\textbf{How each atom of \cref{eq:pid} is read from the model.}
 Every atom is mapped to the model-side signature that evidences it, the
 directional decision rule on the four training conditions, the
-interpretability level(s) that expose it, and the regime it drives. The
-signatures are read, not numerically estimated; atom names follow the
-Bertschinger convention.\cite{bertschinger2014unique}}
+interpretability level(s) that expose it, and the regime it drives.}
 \label{tab:atom_operationalization}
 \end{table}
 
@@ -777,8 +760,9 @@ readings of the modality in the way expert VASARI on the glioma seed,
 or the pattern head on LUAD, makes them. The strict two-source atom
 separation therefore does not hold for MGMT, and the negative rests on
 the unconstrained encoder staying at chance across every condition at
-$n\!=\!577$. That is an \emph{encoder-ceiling} test: the target is not
-reachable from this modality by this encoder at this cohort size, which
+$n\!=\!577$. That is a \emph{modality-ceiling} test: the target is not
+reachable from this modality by any of the four conditions at this
+cohort size, which
 is the statement the field has lacked a convention for, and it is a
 full-power null. Full power attaches to the verdict, not to the
 contrasts: with $2{,}000$ hierarchical resamples over five seeds and
@@ -965,10 +949,8 @@ its model-side evidence rather than the verdict alone. The conditional
 co-activation test of the Results is the readout state~\emph{(b)}
 prescribes, and on KRAS it returns empty
 (\cref{tab:kras_coactivation,tab:design_power}). State \emph{(d)} is not
-separable at the positive-set sizes available here (splitting
-\textit{EGFR} by variant leaves every subset below the estimation
-floor) and is flagged in \cref{tab:levels_of_analysis} as an untested
-confound on regime~(iii).
+separable at the positive-set sizes available here and is an untested
+confound on regime~(iii) (Supplementary Note~5).
 
 % ----------------------------------------------------------------------
 \subsection*{Supplementary Note 5: extended limitations}
@@ -1240,7 +1222,7 @@ empty cell in LUAD could not have been attributed to the data.
 \paragraph{The calibration, validated here first.} Two changes, both
 to how the vocabulary channel enters the fusion heads and neither to
 the architecture: the attention module, the fuzzy measure, the
-parameter count, B2, B3 and every other line of the runner are
+parameter count, B2, B3 and every other line of the training code are
 unchanged, and the Methods description of the heads is of the
 calibrated form. They are the scaling steps any practitioner applies
 when a six-dimensional input in $[0,1]$ is placed beside a $512$-d
@@ -1273,8 +1255,8 @@ without inventing a synergy. B2 and B3 reproduce the first run to
 three decimals, as they must, since the correction does not touch them.
 
 \paragraph{The LUAD null, re-scored with heads that read.} Only then
-were the two fusion columns of the LUAD arm retrained, with the
-corrected runner and the identical outer and inner folds and seeds, so
+were the two fusion conditions of the LUAD arm retrained, with the
+corrected training code and the identical outer and inner folds and seeds, so
 that the published B2 and B3 arms are reused rather than recomputed.
 \Cref{tab:p1_semisynthetic}c sets the two fusion-versus-encoder
 contrasts side by side under both head versions. No reading changes.
@@ -1307,7 +1289,7 @@ returned a false (ii) in three of fifteen seed-level units, near the
 nominal rate but a reminder that a one-seed interval omits training
 variance; this is one reason every contrast in the main text is
 adjudicated by a hierarchical bootstrap over seeds and patients rather
-than by the per-seed interval used here. The runner hashes of both head
+than by the per-seed interval used here. The checksums of the training code for both head
 versions are released with the data.
 
 \subsection*{Supplementary Note 8: the encoder ablation with UNI2-h,
@@ -1336,11 +1318,11 @@ row with the published pattern probabilities; a slide whose tile count
 differed from its pattern file would have been refused, and none was.
 The pattern channel and the labels are the published files, linked
 rather than recomputed; the outer and inner folds, the five seeds and
-the two protocols are the published ones; and the runner is
-byte-identical to the one that produced the fusion columns of
+the two protocols are the published ones; and the training code is
+identical, to the byte, to the code that produced the fusion conditions of
 \cref{tab:mutation_luad_resultssec} (Supplementary Note~7): it is
-released with the code, its sha256 is released with the data, and the
-same hash is recorded for every gene--seed--protocol run in the released
+released with the code, its checksum is released with the data, and the
+same checksum is recorded for every gene--seed--protocol run in the released
 bootstrap receipt.
 The four conditions were retrained in full ($1{,}200$
 seed--protocol--gene--condition--fold units) and adjudicated with the same hierarchical bootstrap. B3, which

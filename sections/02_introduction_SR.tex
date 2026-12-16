@@ -50,8 +50,8 @@ vocabulary carries something the encoder misses, either additively or
 only through combinations of patterns, which an additive model cannot
 express; here a model combining the two should gain. Under
 \emph{out-of-ontology}, regime~(iii), the vocabulary carries nothing
-about the target, and only a new kind of data or representation will
-help.
+about the target, and only a different vocabulary, representation or
+kind of data will help.
 
 We do not estimate these information terms directly. With
 $512$-dimensional features and a few hundred patients that is not
@@ -130,7 +130,7 @@ instrument assigns no regime, because at this cohort size it resolves
 differences of $0.04$--$0.10$ \auroc{} per gene and no deciding
 difference is that large. It still separates failures that one average
 would merge: what the vocabulary leaves out (\textit{TP53},
-\textit{EGFR}), a gene invisible to both channels (\textit{KEAP1}), one
+\textit{EGFR}), a gene invisible to both channels under \ctranspath{} (\textit{KEAP1}), one
 with too few positives (\textit{RBM10}) and a pattern synergy the data do
 not support (\textit{KRAS}). In glioma MRI and the electrocardiogram it
 settles its verdicts with enough cases, and in a new cohort it reports
