@@ -17,9 +17,13 @@
 \usepackage[T1]{fontenc}
 \usepackage[english]{babel}
 \usepackage{lmodern}
+% Latin Modern has no bold small caps; take them from the EC fonts so that
+% the \textsc model names stay small caps inside bold headings.
+\input{t1lmr.fd}
+\DeclareFontShape{T1}{lmr}{bx}{sc}{<->ssub*cmr/bx/sc}{}
 \usepackage{microtype}
 
-\usepackage[a4paper,top=25mm,bottom=25mm,left=25mm,right=25mm]{geometry}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=25mm,right=25mm,headheight=14pt]{geometry}
 \usepackage{setspace}
 \onehalfspacing
 % Unjustified single-column text, as the journal asks of revised files.
