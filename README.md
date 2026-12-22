@@ -1,4 +1,4 @@
-# A translatability verdict for cross-domain medical prediction that reports what a scarce cohort can adjudicate/bolola
+# A translatability verdict for cross-domain medical prediction that reports what a scarce cohort can adjudicate/bolola brat jan  /bolola
 
 Manuscript source, tables, figures, analysis scripts and released bootstrap
 outputs for the article submitted to *Scientific Reports* (transferred from
